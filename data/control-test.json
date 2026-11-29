@@ -1,48 +1,48 @@
 {
-  "ts": 1795915862613,
-  "isoTime": "2026-11-29T01:31:02.613Z",
+  "ts": 1795943694073,
+  "isoTime": "2026-11-29T09:14:54.073Z",
   "randomEntries": {
     "n": 4000,
-    "avgR": -0.04,
+    "avgR": -0.013,
     "ci": [
-      -0.075,
-      -0.001
+      -0.049,
+      0.026
     ],
-    "episodeAvgR": -0.036,
-    "behavesAsNull": false
+    "episodeAvgR": 0.015,
+    "behavesAsNull": true
   },
   "measuredOn": "every signal, not episode averages — collapsing overlapping signals hides clustered losses",
   "perStrategy": {
     "RSI mean reversion": {
-      "n": 3931,
-      "avgR": -0.061,
+      "n": 3933,
+      "avgR": -0.06,
       "ci": [
-        -0.097,
+        -0.095,
         -0.024
       ],
-      "episodeAvgR": 0.19,
+      "episodeAvgR": 0.193,
       "episodeCi": [
-        0.141,
+        0.143,
         0.241
       ],
-      "episodes": 1674,
-      "edgeOverRandom": -0.021,
+      "episodes": 1676,
+      "edgeOverRandom": -0.047,
       "passes": false
     },
     "RSI trend filter": {
       "n": 2898,
       "avgR": -0.065,
       "ci": [
-        -0.106,
-        -0.019
+        -0.107,
+        -0.02
       ],
       "episodeAvgR": 0.034,
       "episodeCi": [
-        -0.03,
+        -0.027,
         0.092
       ],
       "episodes": 1183,
-      "edgeOverRandom": -0.025,
+      "edgeOverRandom": -0.052,
       "passes": false
     },
     "Bollinger reversion": {
@@ -50,34 +50,34 @@
       "avgR": -0.03,
       "ci": [
         -0.065,
-        0.004
+        0.003
       ],
-      "episodeAvgR": 0.108,
+      "episodeAvgR": 0.109,
       "episodeCi": [
         0.066,
-        0.15
+        0.149
       ],
-      "episodes": 2357,
-      "edgeOverRandom": 0.01,
+      "episodes": 2358,
+      "edgeOverRandom": -0.017,
       "passes": false
     },
     "MACD cross": {
       "n": 4469,
       "avgR": -0.009,
       "ci": [
-        -0.045,
-        0.025
+        -0.044,
+        0.027
       ],
       "episodeAvgR": 0.109,
       "episodeCi": [
-        0.071,
-        0.15
+        0.065,
+        0.153
       ],
       "episodes": 2641,
-      "edgeOverRandom": 0.031,
+      "edgeOverRandom": 0.003,
       "passes": false
     }
   },
   "passes": false,
-  "verdict": "CONTROL FAILED — random entries did not score about zero, so the simulator is producing the number rather than any strategy. No claim may be shown."
+  "verdict": "Random entries score -0.013R with the interval straddling zero, as they must. 0 of 4 strategies clear it."
 }
