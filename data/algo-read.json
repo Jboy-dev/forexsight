@@ -1,55 +1,80 @@
 {
   "ok": true,
   "version": "v375-algo-read",
-  "timestamp": "2026-11-29T20:58:18.636Z",
+  "timestamp": "2026-11-30T01:22:06.539Z",
   "algoWindow": {
-    "utcTime": "20:58",
-    "activeWindow": {
-      "name": "NY close volume spike",
-      "start": 1200,
-      "end": 1260,
-      "algo": "high"
-    },
-    "algoIntensity": "high",
-    "note": "🕒 Active: NY close volume spike (high algo activity)"
+    "utcTime": "01:22",
+    "activeWindow": null,
+    "algoIntensity": "normal",
+    "note": "No specific algo window"
   },
-  "overallBias": "balanced",
+  "overallBias": "net-SELL",
   "pairsScanned": 9,
   "marketState": {
-    "buyBiased": 4,
-    "sellBiased": 4,
-    "neutral": 0
+    "buyBiased": 2,
+    "sellBiased": 5,
+    "neutral": 2
   },
   "pairs": [
     {
       "pair": "XAU/USD",
-      "ok": false,
-      "error": "no bars"
-    },
-    {
-      "pair": "BTC/USD",
       "ok": true,
-      "price": 60168.30859375,
-      "atr": 504.55887,
+      "price": 3705.39990234375,
+      "atr": 28.14997,
       "vwap": {
-        "vwap": 59481.57574,
-        "price": 60168.30859375,
-        "distanceATR": 1.36,
-        "position": "above",
-        "bias": "institutional-BUY",
-        "bars": 22
+        "vwap": 3711.355,
+        "price": 3705.39990234375,
+        "distanceATR": -0.21,
+        "position": "at",
+        "bias": "neutral",
+        "bars": 3
       },
       "absorption": {
         "detected": false
       },
       "wick": null,
       "roundNumber": {
+        "roundBelow": 3705,
+        "roundAbove": 3710,
+        "nearestLevel": 3705,
+        "distanceATR": 0.01,
+        "isMagnetized": true,
+        "note": "⚡ Price magnetized to roundBelow 3705 (0.01× ATR away)"
+      },
+      "rangeCompression": null,
+      "algoBias": "NEUTRAL",
+      "algoStrength": 0,
+      "votes": {
+        "BUY": 0,
+        "SELL": 0
+      }
+    },
+    {
+      "pair": "BTC/USD",
+      "ok": true,
+      "price": 60176.6,
+      "atr": 603.92143,
+      "vwap": {
+        "vwap": 59540.33924,
+        "price": 60176.6,
+        "distanceATR": 1.05,
+        "position": "above",
+        "bias": "institutional-BUY",
+        "bars": 24
+      },
+      "absorption": {
+        "detected": false
+      },
+      "wick": {
+        "detected": false
+      },
+      "roundNumber": {
         "roundBelow": 60000,
         "roundAbove": 60500,
         "nearestLevel": 60000,
-        "distanceATR": 0.33,
-        "isMagnetized": false,
-        "note": "Nearest round: 60000 (0.33× ATR away)"
+        "distanceATR": 0.29,
+        "isMagnetized": true,
+        "note": "⚡ Price magnetized to roundBelow 60000 (0.29× ATR away)"
       },
       "rangeCompression": null,
       "algoBias": "BUY",
@@ -62,15 +87,15 @@
     {
       "pair": "EUR/USD",
       "ok": true,
-      "price": 1.0938525199890137,
-      "atr": 0.00076,
+      "price": 1.0915838479995728,
+      "atr": 0.00074,
       "vwap": {
-        "vwap": 1.09603,
-        "price": 1.0938525199890137,
-        "distanceATR": -2.86,
+        "vwap": 1.09223,
+        "price": 1.0915838479995728,
+        "distanceATR": -0.88,
         "position": "below",
         "bias": "institutional-SELL",
-        "bars": 24
+        "bars": 3
       },
       "absorption": {
         "detected": false
@@ -80,9 +105,9 @@
         "roundBelow": 1.09,
         "roundAbove": 1.1,
         "nearestLevel": 1.09,
-        "distanceATR": 5.05,
+        "distanceATR": 2.15,
         "isMagnetized": false,
-        "note": "Nearest round: 1.09 (5.05× ATR away)"
+        "note": "Nearest round: 1.09 (2.15× ATR away)"
       },
       "rangeCompression": null,
       "algoBias": "SELL",
@@ -95,15 +120,15 @@
     {
       "pair": "GBP/USD",
       "ok": true,
-      "price": 1.3098949193954468,
-      "atr": 0.00093,
+      "price": 1.3075141906738281,
+      "atr": 0.00089,
       "vwap": {
-        "vwap": 1.31129,
-        "price": 1.3098949193954468,
-        "distanceATR": -1.49,
+        "vwap": 1.30808,
+        "price": 1.3075141906738281,
+        "distanceATR": -0.64,
         "position": "below",
         "bias": "institutional-SELL",
-        "bars": 24
+        "bars": 3
       },
       "absorption": {
         "detected": false
@@ -113,9 +138,9 @@
         "roundBelow": 1.3,
         "roundAbove": 1.31,
         "nearestLevel": 1.31,
-        "distanceATR": 0.11,
-        "isMagnetized": true,
-        "note": "⚡ Price magnetized to roundAbove 1.31 (0.11× ATR away)"
+        "distanceATR": 2.8,
+        "isMagnetized": false,
+        "note": "Nearest round: 1.31 (2.80× ATR away)"
       },
       "rangeCompression": null,
       "algoBias": "SELL",
@@ -128,48 +153,48 @@
     {
       "pair": "USD/JPY",
       "ok": true,
-      "price": 159.51499938964844,
-      "atr": 0.08993,
+      "price": 159.47799682617188,
+      "atr": 0.092,
       "vwap": {
-        "vwap": 159.40745,
-        "price": 159.51499938964844,
-        "distanceATR": 1.2,
-        "position": "above",
-        "bias": "institutional-BUY",
-        "bars": 24
+        "vwap": 159.51117,
+        "price": 159.47799682617188,
+        "distanceATR": -0.36,
+        "position": "below",
+        "bias": "institutional-SELL",
+        "bars": 3
       },
       "absorption": {
         "detected": false
       },
       "wick": null,
       "roundNumber": {
-        "roundBelow": 159.5,
-        "roundAbove": 160,
+        "roundBelow": 159,
+        "roundAbove": 159.5,
         "nearestLevel": 159.5,
-        "distanceATR": 0.17,
+        "distanceATR": 0.24,
         "isMagnetized": true,
-        "note": "⚡ Price magnetized to roundBelow 159.5 (0.17× ATR away)"
+        "note": "⚡ Price magnetized to roundAbove 159.5 (0.24× ATR away)"
       },
       "rangeCompression": null,
-      "algoBias": "BUY",
+      "algoBias": "SELL",
       "algoStrength": 2,
       "votes": {
-        "BUY": 2,
-        "SELL": 0
+        "BUY": 0,
+        "SELL": 2
       }
     },
     {
       "pair": "AUD/USD",
       "ok": true,
-      "price": 0.6650704741477966,
-      "atr": 0.00063,
+      "price": 0.663658082485199,
+      "atr": 0.00065,
       "vwap": {
-        "vwap": 0.66593,
-        "price": 0.6650704741477966,
-        "distanceATR": -1.36,
+        "vwap": 0.66393,
+        "price": 0.663658082485199,
+        "distanceATR": -0.42,
         "position": "below",
         "bias": "institutional-SELL",
-        "bars": 24
+        "bars": 3
       },
       "absorption": {
         "detected": false
@@ -178,10 +203,10 @@
       "roundNumber": {
         "roundBelow": 0.66,
         "roundAbove": 0.67,
-        "nearestLevel": 0.67,
-        "distanceATR": 7.82,
+        "nearestLevel": 0.66,
+        "distanceATR": 5.65,
         "isMagnetized": false,
-        "note": "Nearest round: 0.67 (7.82× ATR away)"
+        "note": "Nearest round: 0.66 (5.65× ATR away)"
       },
       "rangeCompression": null,
       "algoBias": "SELL",
@@ -194,15 +219,15 @@
     {
       "pair": "NZD/USD",
       "ok": true,
-      "price": 0.5463585257530212,
-      "atr": 0.00053,
+      "price": 0.5450482368469238,
+      "atr": 0.00058,
       "vwap": {
-        "vwap": 0.54785,
-        "price": 0.5463585257530212,
-        "distanceATR": -2.82,
+        "vwap": 0.54554,
+        "price": 0.5450482368469238,
+        "distanceATR": -0.85,
         "position": "below",
         "bias": "institutional-SELL",
-        "bars": 24
+        "bars": 3
       },
       "absorption": {
         "detected": false
@@ -212,9 +237,9 @@
         "roundBelow": 0.54,
         "roundAbove": 0.55,
         "nearestLevel": 0.55,
-        "distanceATR": 6.89,
+        "distanceATR": 8.59,
         "isMagnetized": false,
-        "note": "Nearest round: 0.55 (6.89× ATR away)"
+        "note": "Nearest round: 0.55 (8.59× ATR away)"
       },
       "rangeCompression": null,
       "algoBias": "SELL",
@@ -227,15 +252,15 @@
     {
       "pair": "USD/CAD",
       "ok": true,
-      "price": 1.4248000383377075,
-      "atr": 0.00146,
+      "price": 1.4272500276565552,
+      "atr": 0.00138,
       "vwap": {
-        "vwap": 1.42416,
-        "price": 1.4248000383377075,
-        "distanceATR": 0.44,
+        "vwap": 1.42657,
+        "price": 1.4272500276565552,
+        "distanceATR": 0.5,
         "position": "above",
         "bias": "institutional-BUY",
-        "bars": 24
+        "bars": 3
       },
       "absorption": {
         "detected": false
@@ -244,10 +269,10 @@
       "roundNumber": {
         "roundBelow": 1.42,
         "roundAbove": 1.43,
-        "nearestLevel": 1.42,
-        "distanceATR": 3.28,
+        "nearestLevel": 1.43,
+        "distanceATR": 2,
         "isMagnetized": false,
-        "note": "Nearest round: 1.42 (3.28× ATR away)"
+        "note": "Nearest round: 1.43 (2.00× ATR away)"
       },
       "rangeCompression": null,
       "algoBias": "BUY",
@@ -260,15 +285,15 @@
     {
       "pair": "USD/CHF",
       "ok": true,
-      "price": 0.8356999754905701,
-      "atr": 0.00112,
+      "price": 0.8375099897384644,
+      "atr": 0.00102,
       "vwap": {
-        "vwap": 0.83513,
-        "price": 0.8356999754905701,
-        "distanceATR": 0.51,
-        "position": "above",
-        "bias": "institutional-BUY",
-        "bars": 24
+        "vwap": 0.83721,
+        "price": 0.8375099897384644,
+        "distanceATR": 0.29,
+        "position": "at",
+        "bias": "neutral",
+        "bars": 3
       },
       "absorption": {
         "detected": false
@@ -278,19 +303,19 @@
         "roundBelow": 0.83,
         "roundAbove": 0.84,
         "nearestLevel": 0.84,
-        "distanceATR": 3.84,
+        "distanceATR": 2.44,
         "isMagnetized": false,
-        "note": "Nearest round: 0.8400000000000001 (3.84× ATR away)"
+        "note": "Nearest round: 0.8400000000000001 (2.44× ATR away)"
       },
       "rangeCompression": null,
-      "algoBias": "BUY",
-      "algoStrength": 2,
+      "algoBias": "NEUTRAL",
+      "algoStrength": 0,
       "votes": {
-        "BUY": 2,
+        "BUY": 0,
         "SELL": 0
       }
     }
   ],
-  "interpretation": "Algo footprints across 8 pairs · 4 showing institutional BUY bias, 4 SELL. Currently in \"NY close volume spike\" window with high algo activity.",
+  "interpretation": "Algo footprints across 9 pairs · 2 showing institutional BUY bias, 5 SELL. Currently in \"no specific\" window with normal algo activity.",
   "honestNote": "These are FOOTPRINTS visible in OHLC data — approximations of real order flow (which requires L2 data we do not have). Correlated with real institutional activity but not identical. Best used as bias confirmation alongside chart pattern signals."
 }
