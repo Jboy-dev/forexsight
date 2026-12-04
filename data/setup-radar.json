@@ -1,32 +1,32 @@
 {
   "ok": true,
   "version": "v379-setup-radar",
-  "timestamp": "2026-12-03T18:30:28.460Z",
+  "timestamp": "2026-12-04T08:21:18.436Z",
   "scanned": 15,
-  "setupsFound": 4,
+  "setupsFound": 2,
   "passedMainGate": 0,
-  "heldBackButValid": 4,
+  "heldBackButValid": 2,
   "minStrengthFilter": 30,
   "radar": [
     {
       "pair": "ETH/USD",
       "direction": "SELL",
-      "confidence": 80,
-      "strength": 78,
-      "verdict": "STRONG SHORT — 80% conviction",
-      "timeHorizon": "2-4 hours",
-      "entry": 1578.17,
-      "sl": 1617.62,
-      "tp1": 1527.49,
-      "tp3": 1400.77,
-      "slPips": 395,
-      "tp1Pips": 507,
-      "tp3Pips": 1774,
+      "confidence": 87,
+      "strength": 91,
+      "verdict": "STRONG SHORT — 87% conviction",
+      "timeHorizon": "30 min",
+      "entry": 1540.59,
+      "sl": 1579.1,
+      "tp1": 1491.35,
+      "tp3": 1368.25,
+      "slPips": 385,
+      "tp1Pips": 492,
+      "tp3Pips": 1723,
       "rrTP1": 1.28,
-      "rrTP3": 4.5,
+      "rrTP3": 4.47,
       "passedMainGate": false,
       "mainTier": null,
-      "heldBackReason": "only lagging strategies fired () — no predictive edge · only 0 strategies (need ≥2 with 1 leading)",
+      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
       "topFactors": [
         {
           "name": "Correlation basket supports SELL (100/100)",
@@ -39,59 +39,6 @@
           "note": ""
         },
         {
-          "name": "Market structure — downtrend (LL+LH)",
-          "weight": 15,
-          "note": ""
-        },
-        {
-          "name": "Price < EMA20 < EMA50 (bearish stack)",
-          "weight": 15,
-          "note": ""
-        },
-        {
-          "name": "News flow bearish for ETH vs USD",
-          "weight": 15,
-          "note": ""
-        }
-      ],
-      "bullVsBear": {
-        "bull": 15,
-        "bear": 100,
-        "marginPct": 74
-      },
-      "reasoning": "Weighted consensus favors SHORT with 80% conviction. Top drivers: Correlation basket supports SELL (100/100); Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH). HTF down. Structure downtrend. Manage risk with the levels below."
-    },
-    {
-      "pair": "BTC/USD",
-      "direction": "SELL",
-      "confidence": 72,
-      "strength": 67,
-      "verdict": "MODERATE SHORT — 72% conviction",
-      "timeHorizon": "2-4 hours",
-      "entry": 51797.85,
-      "sl": 52833.81,
-      "tp1": 49677.18,
-      "tp3": 44375.48,
-      "slPips": 1036,
-      "tp1Pips": 2121,
-      "tp3Pips": 7422,
-      "rrTP1": 2.05,
-      "rrTP3": 7.16,
-      "passedMainGate": false,
-      "mainTier": null,
-      "heldBackReason": "multi-source VETO -10",
-      "topFactors": [
-        {
-          "name": "Higher timeframe (4H) trend DOWN",
-          "weight": 20,
-          "note": ""
-        },
-        {
-          "name": "Market structure — downtrend (LL+LH)",
-          "weight": 15,
-          "note": ""
-        },
-        {
           "name": "Price < EMA20 < EMA50 (bearish stack)",
           "weight": 15,
           "note": ""
@@ -102,113 +49,60 @@
           "note": ""
         },
         {
-          "name": "News flow bearish for BTC vs USD",
-          "weight": 15,
-          "note": ""
-        }
-      ],
-      "bullVsBear": {
-        "bull": 25,
-        "bear": 90,
-        "marginPct": 57
-      },
-      "reasoning": "Weighted consensus favors SHORT with 72% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH); Price < EMA20 < EMA50 (bearish stack). HTF down. Structure downtrend. Manage risk with the levels below."
-    },
-    {
-      "pair": "XAU/USD",
-      "direction": "BUY",
-      "confidence": 61,
-      "strength": 52,
-      "verdict": "WEAK LONG — 61% conviction",
-      "timeHorizon": "2-4 hours",
-      "entry": 3764.5,
-      "sl": 3734.38,
-      "tp1": 3809.94,
-      "tp3": 3923.55,
-      "slPips": 301,
-      "tp1Pips": 454,
-      "tp3Pips": 1591,
-      "rrTP1": 1.51,
-      "rrTP3": 5.28,
-      "passedMainGate": false,
-      "mainTier": null,
-      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
-      "topFactors": [
-        {
-          "name": "Higher timeframe (4H) trend UP",
-          "weight": 20,
-          "note": ""
-        },
-        {
-          "name": "Market structure — uptrend (HH+HL)",
-          "weight": 15,
-          "note": ""
-        },
-        {
-          "name": "Price > EMA20 > EMA50 (bullish stack)",
-          "weight": 15,
-          "note": ""
-        },
-        {
-          "name": "MACD histogram positive (bullish momentum)",
-          "weight": 15,
-          "note": ""
-        },
-        {
-          "name": "RSI 61.9 — bullish momentum zone",
+          "name": "RSI 37.0 — bearish momentum zone",
           "weight": 10,
           "note": ""
         }
       ],
       "bullVsBear": {
-        "bull": 75,
-        "bear": 40,
-        "marginPct": 30
+        "bull": 0,
+        "bear": 85,
+        "marginPct": 100
       },
-      "reasoning": "Weighted consensus favors LONG with 61% conviction. Top drivers: Higher timeframe (4H) trend UP; Market structure — uptrend (HH+HL); Price > EMA20 > EMA50 (bullish stack). HTF up. Structure uptrend. Manage risk with the levels below."
+      "reasoning": "Weighted consensus favors SHORT with 87% conviction. Top drivers: Correlation basket supports SELL (100/100); Higher timeframe (4H) trend DOWN; Price < EMA20 < EMA50 (bearish stack). HTF down. Structure range. Manage risk with the levels below."
     },
     {
-      "pair": "US30",
+      "pair": "BTC/USD",
       "direction": "SELL",
-      "confidence": 57,
-      "strength": 50,
-      "verdict": "WEAK SHORT — 57% conviction",
-      "timeHorizon": "1-2 hours",
-      "entry": 51091.7,
-      "sl": 51347.2,
-      "tp1": 50726.3,
-      "tp3": 49812.9,
-      "slPips": 255,
-      "tp1Pips": 365,
-      "tp3Pips": 1279,
-      "rrTP1": 1.43,
-      "rrTP3": 5.01,
+      "confidence": 65,
+      "strength": 56,
+      "verdict": "MODERATE SHORT — 65% conviction",
+      "timeHorizon": "2-4 hours",
+      "entry": 50456.5,
+      "sl": 51465.63,
+      "tp1": 48229.25,
+      "tp3": 42661.12,
+      "slPips": 1009,
+      "tp1Pips": 2227,
+      "tp3Pips": 7795,
+      "rrTP1": 2.21,
+      "rrTP3": 7.72,
       "passedMainGate": false,
       "mainTier": null,
-      "heldBackReason": "only lagging strategies fired () — no predictive edge · only 0 strategies (need ≥2 with 1 leading) · honest confidence 47% < 58%",
+      "heldBackReason": "multi-source VETO -10",
       "topFactors": [
+        {
+          "name": "Correlation basket supports SELL (100/100)",
+          "weight": 25,
+          "note": ""
+        },
         {
           "name": "Higher timeframe (4H) trend DOWN",
           "weight": 20,
           "note": ""
         },
         {
-          "name": "Market structure — downtrend (LL+LH)",
-          "weight": 15,
-          "note": ""
-        },
-        {
-          "name": "MACD histogram negative (bearish momentum)",
+          "name": "Price < EMA20 < EMA50 (bearish stack)",
           "weight": 15,
           "note": ""
         }
       ],
       "bullVsBear": {
-        "bull": 25,
-        "bear": 50,
+        "bull": 30,
+        "bear": 60,
         "marginPct": 33
       },
-      "reasoning": "Weighted consensus favors SHORT with 57% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH); MACD histogram negative (bearish momentum). HTF down. Structure downtrend. Manage risk with the levels below."
+      "reasoning": "Weighted consensus favors SHORT with 65% conviction. Top drivers: Correlation basket supports SELL (100/100); Higher timeframe (4H) trend DOWN; Price < EMA20 < EMA50 (bearish stack). HTF down. Structure range. Manage risk with the levels below."
     }
   ],
   "note": "Every pair with meaningful directional bias appears here. mainTier is set if it passed the strict signal gate. Otherwise heldBackReason explains why — the setup is still real."
