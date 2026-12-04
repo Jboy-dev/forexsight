@@ -1,13 +1,66 @@
 {
   "ok": true,
   "version": "v379-setup-radar",
-  "timestamp": "2026-12-04T09:47:57.205Z",
+  "timestamp": "2026-12-04T17:16:42.716Z",
   "scanned": 15,
-  "setupsFound": 3,
+  "setupsFound": 6,
   "passedMainGate": 0,
-  "heldBackButValid": 3,
+  "heldBackButValid": 6,
   "minStrengthFilter": 30,
   "radar": [
+    {
+      "pair": "XAU/USD",
+      "direction": "BUY",
+      "confidence": 87,
+      "strength": 91,
+      "verdict": "STRONG LONG — 87% conviction",
+      "timeHorizon": "2-4 hours",
+      "entry": 3792.9,
+      "sl": 3762.56,
+      "tp1": 3838.03,
+      "tp3": 3950.85,
+      "slPips": 303,
+      "tp1Pips": 451,
+      "tp3Pips": 1580,
+      "rrTP1": 1.49,
+      "rrTP3": 5.21,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
+      "topFactors": [
+        {
+          "name": "Correlation basket supports BUY (100/100)",
+          "weight": 25,
+          "note": ""
+        },
+        {
+          "name": "Higher timeframe (4H) trend UP",
+          "weight": 20,
+          "note": ""
+        },
+        {
+          "name": "Price > EMA20 > EMA50 (bullish stack)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "MACD histogram positive (bullish momentum)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "RSI 68.0 — bullish momentum zone",
+          "weight": 10,
+          "note": ""
+        }
+      ],
+      "bullVsBear": {
+        "bull": 85,
+        "bear": 0,
+        "marginPct": 100
+      },
+      "reasoning": "Weighted consensus favors LONG with 87% conviction. Top drivers: Correlation basket supports BUY (100/100); Higher timeframe (4H) trend UP; Price > EMA20 > EMA50 (bullish stack). HTF up. Structure range. Manage risk with the levels below."
+    },
     {
       "pair": "ETH/USD",
       "direction": "SELL",
@@ -15,18 +68,18 @@
       "strength": 91,
       "verdict": "STRONG SHORT — 87% conviction",
       "timeHorizon": "30 min",
-      "entry": 1547.06,
-      "sl": 1585.74,
-      "tp1": 1497.43,
-      "tp3": 1373.37,
+      "entry": 1548.77,
+      "sl": 1587.49,
+      "tp1": 1502.33,
+      "tp3": 1386.22,
       "slPips": 387,
-      "tp1Pips": 496,
-      "tp3Pips": 1737,
-      "rrTP1": 1.28,
-      "rrTP3": 4.49,
+      "tp1Pips": 464,
+      "tp3Pips": 1626,
+      "rrTP1": 1.2,
+      "rrTP3": 4.2,
       "passedMainGate": false,
       "mainTier": null,
-      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
+      "heldBackReason": "ADX 16 < 20 (choppy)",
       "topFactors": [
         {
           "name": "Correlation basket supports SELL (100/100)",
@@ -49,7 +102,7 @@
           "note": ""
         },
         {
-          "name": "RSI 38.8 — bearish momentum zone",
+          "name": "RSI 40.7 — bearish momentum zone",
           "weight": 10,
           "note": ""
         }
@@ -62,25 +115,78 @@
       "reasoning": "Weighted consensus favors SHORT with 87% conviction. Top drivers: Correlation basket supports SELL (100/100); Higher timeframe (4H) trend DOWN; Price < EMA20 < EMA50 (bearish stack). HTF down. Structure range. Manage risk with the levels below."
     },
     {
-      "pair": "BTC/USD",
+      "pair": "SPX500",
       "direction": "SELL",
-      "confidence": 66,
-      "strength": 64,
-      "verdict": "MODERATE SHORT — 66% conviction",
-      "timeHorizon": "2-4 hours",
-      "entry": 50827.41,
-      "sl": 51843.96,
-      "tp1": 48795.9,
-      "tp3": 43717.11,
-      "slPips": 1017,
-      "tp1Pips": 2032,
-      "tp3Pips": 7110,
-      "rrTP1": 2,
-      "rrTP3": 6.99,
+      "confidence": 73,
+      "strength": 81,
+      "verdict": "MODERATE SHORT — 73% conviction",
+      "timeHorizon": "30 min",
+      "entry": 7326.5,
+      "sl": 7355.8,
+      "tp1": 7264.4,
+      "tp3": 7109.3,
+      "slPips": 29,
+      "tp1Pips": 62,
+      "tp3Pips": 217,
+      "rrTP1": 2.12,
+      "rrTP3": 7.41,
       "passedMainGate": false,
       "mainTier": null,
-      "heldBackReason": "only lagging strategies fired () — no predictive edge · only 0 strategies (need ≥2 with 1 leading) · honest confidence 45% < 58%",
+      "heldBackReason": "only lagging strategies fired () — no predictive edge · only 0 strategies (need ≥2 with 1 leading) · honest confidence 47% < 58%",
       "topFactors": [
+        {
+          "name": "Higher timeframe (4H) trend DOWN",
+          "weight": 20,
+          "note": ""
+        },
+        {
+          "name": "Market structure — downtrend (LL+LH)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "MACD histogram negative (bearish momentum)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "RSI 42.6 — bearish momentum zone",
+          "weight": 10,
+          "note": ""
+        }
+      ],
+      "bullVsBear": {
+        "bull": 0,
+        "bear": 60,
+        "marginPct": 100
+      },
+      "reasoning": "Weighted consensus favors SHORT with 73% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH); MACD histogram negative (bearish momentum). HTF down. Structure downtrend. Manage risk with the levels below."
+    },
+    {
+      "pair": "BTC/USD",
+      "direction": "SELL",
+      "confidence": 78,
+      "strength": 76,
+      "verdict": "MODERATE SHORT — 78% conviction",
+      "timeHorizon": "1-2 hours",
+      "entry": 50510.3,
+      "sl": 51520.51,
+      "tp1": 48364.21,
+      "tp3": 42998.97,
+      "slPips": 1010,
+      "tp1Pips": 2146,
+      "tp3Pips": 7511,
+      "rrTP1": 2.12,
+      "rrTP3": 7.44,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "multi-source VETO -10",
+      "topFactors": [
+        {
+          "name": "Correlation basket supports SELL (100/100)",
+          "weight": 25,
+          "note": ""
+        },
         {
           "name": "Higher timeframe (4H) trend DOWN",
           "weight": 20,
@@ -97,55 +203,103 @@
           "note": ""
         },
         {
-          "name": "RSI 34.0 — bearish momentum zone",
+          "name": "RSI 36.4 — bearish momentum zone",
           "weight": 10,
           "note": ""
         }
       ],
       "bullVsBear": {
         "bull": 15,
-        "bear": 60,
-        "marginPct": 60
+        "bear": 85,
+        "marginPct": 70
       },
-      "reasoning": "Weighted consensus favors SHORT with 66% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH); Price < EMA20 < EMA50 (bearish stack). HTF down. Structure downtrend. Manage risk with the levels below."
+      "reasoning": "Weighted consensus favors SHORT with 78% conviction. Top drivers: Correlation basket supports SELL (100/100); Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH). HTF down. Structure downtrend. Manage risk with the levels below."
     },
     {
-      "pair": "XAU/USD",
-      "direction": "BUY",
-      "confidence": 55,
-      "strength": 47,
-      "verdict": "WEAK LONG — 55% conviction",
-      "timeHorizon": "1-2 hours",
-      "entry": 3659.9,
-      "sl": 3630.62,
-      "tp1": 3698.71,
-      "tp3": 3795.72,
-      "slPips": 293,
-      "tp1Pips": 388,
-      "tp3Pips": 1358,
-      "rrTP1": 1.33,
-      "rrTP3": 4.64,
+      "pair": "US30",
+      "direction": "SELL",
+      "confidence": 64,
+      "strength": 61,
+      "verdict": "WEAK SHORT — 64% conviction",
+      "timeHorizon": "30 min",
+      "entry": 51076.7,
+      "sl": 51332,
+      "tp1": 50749.2,
+      "tp3": 49930.7,
+      "slPips": 255,
+      "tp1Pips": 327,
+      "tp3Pips": 1146,
+      "rrTP1": 1.28,
+      "rrTP3": 4.49,
       "passedMainGate": false,
       "mainTier": null,
-      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
+      "heldBackReason": "only lagging strategies fired () — no predictive edge · only 0 strategies (need ≥2 with 1 leading) · honest confidence 47% < 58%",
       "topFactors": [
         {
-          "name": "Correlation basket supports BUY (100/100)",
-          "weight": 25,
+          "name": "Higher timeframe (4H) trend DOWN",
+          "weight": 20,
           "note": ""
         },
         {
-          "name": "Higher timeframe (4H) trend UP",
-          "weight": 20,
+          "name": "Market structure — downtrend (LL+LH)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "MACD histogram negative (bearish momentum)",
+          "weight": 15,
           "note": ""
         }
       ],
       "bullVsBear": {
-        "bull": 45,
-        "bear": 25,
-        "marginPct": 29
+        "bull": 15,
+        "bear": 50,
+        "marginPct": 54
       },
-      "reasoning": "Weighted consensus favors LONG with 55% conviction. Top drivers: Correlation basket supports BUY (100/100); Higher timeframe (4H) trend UP. HTF up. Structure range. Manage risk with the levels below."
+      "reasoning": "Weighted consensus favors SHORT with 64% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH); MACD histogram negative (bearish momentum). HTF down. Structure downtrend. Manage risk with the levels below."
+    },
+    {
+      "pair": "NAS100",
+      "direction": "SELL",
+      "confidence": 62,
+      "strength": 58,
+      "verdict": "WEAK SHORT — 62% conviction",
+      "timeHorizon": "30 min",
+      "entry": 27041.2,
+      "sl": 27203.5,
+      "tp1": 26664.1,
+      "tp3": 25721.1,
+      "slPips": 162,
+      "tp1Pips": 377,
+      "tp3Pips": 1320,
+      "rrTP1": 2.32,
+      "rrTP3": 8.14,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "only lagging strategies fired () — no predictive edge · only 0 strategies (need ≥2 with 1 leading) · honest confidence 47% < 58%",
+      "topFactors": [
+        {
+          "name": "Higher timeframe (4H) trend DOWN",
+          "weight": 20,
+          "note": ""
+        },
+        {
+          "name": "MACD histogram negative (bearish momentum)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "RSI 43.7 — bearish momentum zone",
+          "weight": 10,
+          "note": ""
+        }
+      ],
+      "bullVsBear": {
+        "bull": 15,
+        "bear": 45,
+        "marginPct": 50
+      },
+      "reasoning": "Weighted consensus favors SHORT with 62% conviction. Top drivers: Higher timeframe (4H) trend DOWN; MACD histogram negative (bearish momentum); RSI 43.7 — bearish momentum zone. HTF down. Structure uptrend. Manage risk with the levels below."
     }
   ],
   "note": "Every pair with meaningful directional bias appears here. mainTier is set if it passed the strict signal gate. Otherwise heldBackReason explains why — the setup is still real."
