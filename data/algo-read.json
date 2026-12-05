@@ -1,38 +1,49 @@
 {
   "ok": true,
   "version": "v375-algo-read",
-  "timestamp": "2026-12-05T01:17:21.027Z",
+  "timestamp": "2026-12-05T07:50:47.508Z",
   "algoWindow": {
-    "utcTime": "01:17",
+    "utcTime": "07:50",
     "activeWindow": null,
     "algoIntensity": "normal",
     "note": "No specific algo window"
   },
-  "overallBias": "net-SELL",
+  "overallBias": "balanced",
   "pairsScanned": 9,
   "marketState": {
     "buyBiased": 3,
-    "sellBiased": 4,
-    "neutral": 2
+    "sellBiased": 3,
+    "neutral": 3
   },
   "pairs": [
     {
       "pair": "XAU/USD",
       "ok": true,
       "price": 3820.10009765625,
-      "atr": 22.32856,
+      "atr": 25.32856,
       "vwap": {
-        "vwap": 3730.71049,
+        "vwap": 3734.38825,
         "price": 3820.10009765625,
-        "distanceATR": 4,
+        "distanceATR": 3.38,
         "position": "above",
         "bias": "institutional-BUY",
         "bars": 24
       },
       "absorption": {
-        "detected": false
+        "detected": true,
+        "rangeATR": 1.52,
+        "bodyPct": 23,
+        "closePosPct": 96,
+        "direction": "BUY",
+        "note": "Absorption bar — big range (1.52× ATR), tiny body (23% of range). Close at 96% = institutional BUY"
       },
-      "wick": null,
+      "wick": {
+        "detected": true,
+        "side": "lower",
+        "wickToBodyRatio": 3.1,
+        "direction": "BUY",
+        "note": "Long lower wick (3.1× body) — buyers defended below 3783.300048828125"
+      },
       "roundNumber": {
         "roundBelow": 3820,
         "roundAbove": 3825,
@@ -43,45 +54,43 @@
       },
       "rangeCompression": null,
       "algoBias": "BUY",
-      "algoStrength": 2,
+      "algoStrength": 7,
       "votes": {
-        "BUY": 2,
+        "BUY": 7,
         "SELL": 0
       }
     },
     {
       "pair": "BTC/USD",
       "ok": true,
-      "price": 44439.2,
-      "atr": 1593.92143,
+      "price": 44656.30859375,
+      "atr": 1525.32087,
       "vwap": {
-        "vwap": 48859.62415,
-        "price": 44439.2,
-        "distanceATR": -2.77,
-        "position": "below",
-        "bias": "institutional-SELL",
-        "bars": 24
+        "vwap": 44262.34302,
+        "price": 44656.30859375,
+        "distanceATR": 0.26,
+        "position": "at",
+        "bias": "neutral",
+        "bars": 9
       },
       "absorption": {
         "detected": false
       },
-      "wick": {
-        "detected": false
-      },
+      "wick": null,
       "roundNumber": {
-        "roundBelow": 44000,
-        "roundAbove": 44500,
+        "roundBelow": 44500,
+        "roundAbove": 45000,
         "nearestLevel": 44500,
-        "distanceATR": 0.04,
+        "distanceATR": 0.1,
         "isMagnetized": true,
-        "note": "⚡ Price magnetized to roundAbove 44500 (0.04× ATR away)"
+        "note": "⚡ Price magnetized to roundBelow 44500 (0.10× ATR away)"
       },
       "rangeCompression": null,
-      "algoBias": "SELL",
-      "algoStrength": 2,
+      "algoBias": "NEUTRAL",
+      "algoStrength": 0,
       "votes": {
         "BUY": 0,
-        "SELL": 2
+        "SELL": 0
       }
     },
     {
@@ -320,6 +329,6 @@
       }
     }
   ],
-  "interpretation": "Algo footprints across 9 pairs · 3 showing institutional BUY bias, 4 SELL. Currently in \"no specific\" window with normal algo activity.",
+  "interpretation": "Algo footprints across 9 pairs · 3 showing institutional BUY bias, 3 SELL. Currently in \"no specific\" window with normal algo activity.",
   "honestNote": "These are FOOTPRINTS visible in OHLC data — approximations of real order flow (which requires L2 data we do not have). Correlated with real institutional activity but not identical. Best used as bias confirmation alongside chart pattern signals."
 }
