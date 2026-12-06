@@ -1,20 +1,20 @@
 {
-  "ts": 1796510755532,
-  "isoTime": "2026-12-05T22:45:55.532Z",
-  "count": 1,
+  "ts": 1796528724837,
+  "isoTime": "2026-12-06T03:45:24.837Z",
+  "count": 2,
   "signals": [
     {
-      "pair": "SOL/USD",
+      "pair": "ETH/USD",
       "direction": "SELL",
       "confidence": 47,
       "tier": "best",
       "chartStudy": {
-        "score": 59,
+        "score": 72,
         "reasons": [
-          "Trend clean: 7/20 bars in direction (+10)",
-          "Pullback to EMA20 (+4)",
-          "Candle conviction: 55% body (+12)",
-          "Compression 20% (+10)",
+          "Trend clean: 8/20 bars in direction (+11)",
+          "Pullback to EMA20 (+15)",
+          "Candle conviction: 60% body (+13)",
+          "Compression 15% (+10)",
           "HTF alignment (EMA50 vs EMA200) (+20)",
           "Rejection wicks (+3)",
           "Momentum (RSI) (+0)"
@@ -39,16 +39,16 @@
       },
       "regime": {
         "label": "MIXED",
-        "adx": 51,
-        "atrRatio": 0.81,
-        "compression": 0.81
+        "adx": 34,
+        "atrRatio": 0.6,
+        "compression": 0.6
       },
-      "entry": 57.17,
-      "sl": 61.90021,
-      "tp1": 51.49374,
-      "tp2": 47.70956,
-      "tp3": 40.61424,
-      "adx": 51,
+      "entry": 1368.06006,
+      "sl": 1471.29997,
+      "tp1": 1244.17216,
+      "tp2": 1161.58023,
+      "tp3": 1006.72036,
+      "adx": 34,
       "agreement": 50,
       "indicators": 2,
       "strategies": 0,
@@ -65,12 +65,12 @@
       "bigMove": false,
       "bigMoveHunt": false,
       "atrExpansion": 0.88,
-      "pipPotential": 1656,
-      "pipsToTp1": 568,
-      "pipsToTp2": 946,
-      "pipsToTp3": 1656,
-      "pipsToSl": 473,
-      "atrV": 1.5767388979125216,
+      "pipPotential": 3613,
+      "pipsToTp1": 1239,
+      "pipsToTp2": 2065,
+      "pipsToTp3": 3613,
+      "pipsToSl": 1032,
+      "atrV": 34.41330477741928,
       "slDistAtr": 3,
       "tp1DistAtr": 3.6,
       "tp2DistAtr": 6,
@@ -78,19 +78,132 @@
       "slMethod": "atr-floor",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 57.17,
-        "afterTp2": 51.49374,
+        "afterTp1": 1368.06006,
+        "afterTp2": 1244.17216,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-05T22:45:55.241Z",
+      "detectedAt": "2026-12-06T03:45:24.444Z",
+      "monteCarloOutcome": {
+        "runs": 1000,
+        "expectedR": 0.03,
+        "hitTp1Pct": 41,
+        "hitTp2Pct": 23,
+        "hitTp3Pct": 5,
+        "hitSlPct": 51,
+        "undecidedPct": 24,
+        "winProbability": 41,
+        "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
+      },
+      "generatedOffline": true,
+      "barAgeMinutes": 0,
+      "brainNote": "no resolved history for this setup yet",
+      "newsCheck": {
+        "verdict": "uncovered",
+        "note": "the economic calendar only publishes the current week and its last high-impact release was 38h ago — news risk beyond that point is unverified, not confirmed clear",
+        "coverageUntil": 1796391000000,
+        "events": [],
+        "windows": {
+          "BLOCK_MIN": 30,
+          "WARN_MIN": 120
+        }
+      },
+      "costProfile": {
+        "spreadPips": 15,
+        "riskPips": 1032.4,
+        "spreadAsPctOfRisk": 1.5,
+        "tp1NetR": 1.17,
+        "grade": "low",
+        "note": "The spread costs 1.5% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+      }
+    },
+    {
+      "pair": "XRP/USD",
+      "direction": "SELL",
+      "confidence": 47,
+      "tier": "best",
+      "chartStudy": {
+        "score": 71,
+        "reasons": [
+          "Trend clean: 12/20 bars in direction (+17)",
+          "Pullback to EMA20 (+4)",
+          "Candle conviction: 60% body (+13)",
+          "Compression 17% (+10)",
+          "HTF alignment (EMA50 vs EMA200) (+20)",
+          "Rejection wicks (+3)",
+          "Momentum (RSI) (+4)"
+        ]
+      },
+      "htfStudy": {
+        "direction": "SELL",
+        "strength": 100,
+        "alignment": "aligned",
+        "score": 100,
+        "adx4h": 59,
+        "reasons": [
+          "4H trend DOWN (price < EMA20 < EMA50, ADX 59)",
+          "✓ Signal direction matches 4H trend (+50)"
+        ]
+      },
+      "dailyHtf": {
+        "aligned": "aligned",
+        "trend": "down",
+        "bias": 10,
+        "daysAnalysed": 20
+      },
+      "regime": {
+        "label": "MIXED",
+        "adx": 32,
+        "atrRatio": 0.67,
+        "compression": 0.67
+      },
+      "entry": 0.7408,
+      "sl": 0.79087,
+      "tp1": 0.68072,
+      "tp2": 0.64066,
+      "tp3": 0.56556,
+      "adx": 32,
+      "agreement": 50,
+      "indicators": 2,
+      "strategies": 0,
+      "namedStrategies": [],
+      "comboKey": "SELL_",
+      "independentFamilies": 0,
+      "familyBreakdown": {},
+      "dominantFamily": null,
+      "redundantCount": 0,
+      "isEliteBrainPattern": false,
+      "eliteBrainWR": null,
+      "inKillzone": false,
+      "weakSignal": true,
+      "bigMove": false,
+      "bigMoveHunt": false,
+      "atrExpansion": 0.8,
+      "pipPotential": 1752,
+      "pipsToTp1": 601,
+      "pipsToTp2": 1001,
+      "pipsToTp3": 1752,
+      "pipsToSl": 501,
+      "atrV": 0.01668990846207191,
+      "slDistAtr": 3,
+      "tp1DistAtr": 3.6,
+      "tp2DistAtr": 6,
+      "tp3DistAtr": 10.5,
+      "slMethod": "atr-floor",
+      "slSavedPips": 0,
+      "trailStops": {
+        "afterTp1": 0.7408,
+        "afterTp2": 0.68072,
+        "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
+      },
+      "detectedAt": "2026-12-06T03:45:24.546Z",
       "monteCarloOutcome": {
         "runs": 1000,
         "expectedR": 0.09,
         "hitTp1Pct": 45,
-        "hitTp2Pct": 24,
-        "hitTp3Pct": 5,
-        "hitSlPct": 49,
-        "undecidedPct": 25,
+        "hitTp2Pct": 25,
+        "hitTp3Pct": 6,
+        "hitSlPct": 50,
+        "undecidedPct": 24,
         "winProbability": 45,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
@@ -99,7 +212,7 @@
       "brainNote": "no resolved history for this setup yet",
       "newsCheck": {
         "verdict": "uncovered",
-        "note": "the economic calendar only publishes the current week and its last high-impact release was 33h ago — news risk beyond that point is unverified, not confirmed clear",
+        "note": "the economic calendar only publishes the current week and its last high-impact release was 38h ago — news risk beyond that point is unverified, not confirmed clear",
         "coverageUntil": 1796391000000,
         "events": [],
         "windows": {
@@ -109,40 +222,40 @@
       },
       "costProfile": {
         "spreadPips": 1.5,
-        "riskPips": 47302.1,
-        "spreadAsPctOfRisk": 0,
-        "tp1NetR": 1.2,
+        "riskPips": 500.7,
+        "spreadAsPctOfRisk": 0.3,
+        "tp1NetR": 1.19,
         "grade": "low",
-        "note": "The spread costs 0.0% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "note": "The spread costs 0.3% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
       },
       "repeatOf": {
         "count": 1,
-        "runningForHours": 15.3,
+        "runningForHours": 20.3,
         "stillOpen": 1,
         "alreadyResolved": 0,
         "alreadyLost": 0,
-        "note": "Same SOL/USD SELL has been signalled 1 time(s) over the last 15.3h and 1 is still open. This is that setup continuing, not a new one."
+        "note": "Same XRP/USD SELL has been signalled 1 time(s) over the last 20.3h and 1 is still open. This is that setup continuing, not a new one."
       }
     }
   ],
   "source": "offline-generator",
-  "correlationFiltered": 2,
+  "correlationFiltered": 1,
   "note": "Generated by tools/generate-signals.mjs (GitHub Actions) using the same strictAnalyze() the live endpoint uses. Produced independently of Cloudflare so signals stay current when Functions are unavailable.",
   "errors": [
-    "US30: market closed for the weekend (last bar 26h old) — not a fault",
-    "NAS100: market closed for the weekend (last bar 26h old) — not a fault",
-    "USD/JPY: market closed for the weekend (last bar 26h old) — not a fault",
-    "XAG/USD: market closed for the weekend (last bar 26h old) — not a fault",
-    "XAU/USD: market closed for the weekend (last bar 26h old) — not a fault",
-    "EUR/JPY: market closed for the weekend (last bar 25h old) — not a fault",
-    "NZD/USD: market closed for the weekend (last bar 24h old) — not a fault",
-    "GBP/JPY: market closed for the weekend (last bar 25h old) — not a fault",
-    "AUD/USD: market closed for the weekend (last bar 24h old) — not a fault",
-    "AUD/JPY: market closed for the weekend (last bar 25h old) — not a fault",
-    "EUR/USD: market closed for the weekend (last bar 25h old) — not a fault",
-    "USD/CAD: market closed for the weekend (last bar 24h old) — not a fault",
-    "GBP/USD: market closed for the weekend (last bar 25h old) — not a fault",
-    "USD/CHF: market closed for the weekend (last bar 26h old) — not a fault",
-    "EUR/GBP: market closed for the weekend (last bar 25h old) — not a fault"
+    "NAS100: market closed for the weekend (last bar 31h old) — not a fault",
+    "US30: market closed for the weekend (last bar 31h old) — not a fault",
+    "USD/JPY: market closed for the weekend (last bar 31h old) — not a fault",
+    "USD/CHF: market closed for the weekend (last bar 31h old) — not a fault",
+    "EUR/GBP: market closed for the weekend (last bar 30h old) — not a fault",
+    "GBP/USD: market closed for the weekend (last bar 30h old) — not a fault",
+    "AUD/USD: market closed for the weekend (last bar 28h old) — not a fault",
+    "GBP/JPY: market closed for the weekend (last bar 30h old) — not a fault",
+    "XAU/USD: market closed for the weekend (last bar 31h old) — not a fault",
+    "AUD/JPY: market closed for the weekend (last bar 30h old) — not a fault",
+    "EUR/JPY: market closed for the weekend (last bar 28h old) — not a fault",
+    "NZD/USD: market closed for the weekend (last bar 28h old) — not a fault",
+    "XAG/USD: market closed for the weekend (last bar 31h old) — not a fault",
+    "USD/CAD: market closed for the weekend (last bar 28h old) — not a fault",
+    "EUR/USD: market closed for the weekend (last bar 30h old) — not a fault"
   ]
 }
