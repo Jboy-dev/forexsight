@@ -1,31 +1,31 @@
 {
-  "ts": 1796562023451,
-  "isoTime": "2026-12-06T13:00:23.451Z",
+  "ts": 1796562335136,
+  "isoTime": "2026-12-06T13:05:35.136Z",
   "source": "offline-brain",
   "builtBy": "tools/build-brain.mjs",
   "headline": {
-    "w": 111,
+    "w": 110,
     "l": 70,
-    "samples": 181,
-    "winRate": 0.6133,
-    "avgR": 0.487,
+    "samples": 180,
+    "winRate": 0.6111,
+    "avgR": 0.477,
     "ci": [
-      0.296,
-      0.686
+      0.28,
+      0.67
     ],
     "usable": true,
     "proven": true
   },
   "measures": {
     "everySignal": {
-      "w": 111,
+      "w": 110,
       "l": 70,
-      "samples": 181,
-      "winRate": 0.6133,
-      "avgR": 0.487,
+      "samples": 180,
+      "winRate": 0.6111,
+      "avgR": 0.477,
       "ci": [
-        0.296,
-        0.686
+        0.28,
+        0.67
       ],
       "usable": true,
       "proven": true
@@ -35,9 +35,9 @@
       "l": 15,
       "samples": 26,
       "winRate": 0.4231,
-      "avgR": -0.064,
+      "avgR": -0.066,
       "ci": [
-        -0.392,
+        -0.387,
         0.267
       ],
       "usable": true,
@@ -50,8 +50,8 @@
       "winRate": 0.7368,
       "avgR": 0.792,
       "ci": [
-        0.209,
-        1.384
+        0.208,
+        1.361
       ],
       "usable": false,
       "proven": false
@@ -59,17 +59,17 @@
     "note": "These disagree because republications cluster. Whichever way the clustering runs, collapsing changes the answer — so all three are published."
   },
   "totalSamples": 26,
-  "rawPublications": 181,
-  "inflationFactor": 6.96,
-  "uncorrectedAvgR": 0.487,
+  "rawPublications": 180,
+  "inflationFactor": 6.92,
+  "uncorrectedAvgR": 0.477,
   "overall": {
     "w": 11,
     "l": 15,
     "samples": 26,
     "winRate": 0.4231,
-    "avgR": -0.064,
+    "avgR": -0.066,
     "ci": [
-      -0.392,
+      -0.387,
       0.267
     ],
     "usable": true,
@@ -77,16 +77,6 @@
   },
   "minSamplesForUse": 20,
   "byCombo": {
-    "SELL_ICHIMOKU+MACD+TREND+VWAP": {
-      "w": 1,
-      "l": 0,
-      "samples": 1,
-      "winRate": 1,
-      "avgR": 1.008,
-      "ci": null,
-      "usable": false,
-      "proven": false
-    },
     "SELL_ICHIMOKU+ICT+MOMENTUM+TREND+VWAP": {
       "w": 2,
       "l": 0,
@@ -103,6 +93,16 @@
       "samples": 1,
       "winRate": 1,
       "avgR": 0.451,
+      "ci": null,
+      "usable": false,
+      "proven": false
+    },
+    "SELL_ICHIMOKU+ICT+TREND": {
+      "w": 1,
+      "l": 0,
+      "samples": 1,
+      "winRate": 1,
+      "avgR": 0.943,
       "ci": null,
       "usable": false,
       "proven": false
@@ -299,16 +299,6 @@
     }
   },
   "byPair": {
-    "BTC/USD": {
-      "w": 2,
-      "l": 1,
-      "samples": 3,
-      "winRate": 0.6667,
-      "avgR": 0.136,
-      "ci": null,
-      "usable": false,
-      "proven": false
-    },
     "NZD/USD": {
       "w": 1,
       "l": 1,
@@ -325,6 +315,16 @@
       "samples": 2,
       "winRate": 0.5,
       "avgR": 0.005,
+      "ci": null,
+      "usable": false,
+      "proven": false
+    },
+    "BTC/USD": {
+      "w": 2,
+      "l": 1,
+      "samples": 3,
+      "winRate": 0.6667,
+      "avgR": 0.114,
       "ci": null,
       "usable": false,
       "proven": false
@@ -412,11 +412,11 @@
       "proven": false
     },
     "1": {
-      "w": 1,
+      "w": 0,
       "l": 1,
-      "samples": 2,
-      "winRate": 0.5,
-      "avgR": 0.004,
+      "samples": 1,
+      "winRate": 0,
+      "avgR": -1,
       "ci": null,
       "usable": false,
       "proven": false
@@ -442,11 +442,11 @@
       "proven": false
     },
     "8": {
-      "w": 3,
+      "w": 4,
       "l": 0,
-      "samples": 3,
+      "samples": 4,
       "winRate": 1,
-      "avgR": 0.458,
+      "avgR": 0.579,
       "ci": null,
       "usable": false,
       "proven": false
@@ -533,41 +533,54 @@
     }
   },
   "byStrategy": {
+    "MOMENTUM": {
+      "w": 5,
+      "l": 4,
+      "samples": 9,
+      "winRate": 0.5556,
+      "avgR": -0.028,
+      "ci": [
+        -0.544,
+        0.471
+      ],
+      "usable": false,
+      "proven": false
+    },
+    "ICT": {
+      "w": 5,
+      "l": 2,
+      "samples": 7,
+      "winRate": 0.7143,
+      "avgR": 0.147,
+      "ci": [
+        -0.331,
+        0.589
+      ],
+      "usable": false,
+      "proven": false
+    },
     "TREND": {
       "w": 9,
       "l": 2,
       "samples": 11,
       "winRate": 0.8182,
-      "avgR": 0.51,
+      "avgR": 0.504,
       "ci": [
-        -0.03,
-        0.966
-      ],
-      "usable": false,
-      "proven": false
-    },
-    "MACD": {
-      "w": 2,
-      "l": 9,
-      "samples": 11,
-      "winRate": 0.1818,
-      "avgR": -0.474,
-      "ci": [
-        -0.818,
-        -0.057
+        -0.008,
+        0.961
       ],
       "usable": false,
       "proven": false
     },
     "VWAP": {
-      "w": 11,
+      "w": 10,
       "l": 12,
-      "samples": 23,
-      "winRate": 0.4783,
-      "avgR": 0.018,
+      "samples": 22,
+      "winRate": 0.4545,
+      "avgR": -0.027,
       "ci": [
-        -0.333,
-        0.377
+        -0.372,
+        0.338
       ],
       "usable": true,
       "proven": false
@@ -577,38 +590,12 @@
       "l": 9,
       "samples": 20,
       "winRate": 0.55,
-      "avgR": 0.148,
+      "avgR": 0.145,
       "ci": [
-        -0.219,
-        0.521
+        -0.24,
+        0.517
       ],
       "usable": true,
-      "proven": false
-    },
-    "MOMENTUM": {
-      "w": 5,
-      "l": 4,
-      "samples": 9,
-      "winRate": 0.5556,
-      "avgR": -0.028,
-      "ci": [
-        -0.528,
-        0.471
-      ],
-      "usable": false,
-      "proven": false
-    },
-    "ICT": {
-      "w": 4,
-      "l": 2,
-      "samples": 6,
-      "winRate": 0.6667,
-      "avgR": 0.014,
-      "ci": [
-        -0.487,
-        0.443
-      ],
-      "usable": false,
       "proven": false
     },
     "BOLLINGER": {
@@ -619,7 +606,7 @@
       "avgR": -0.465,
       "ci": [
         -0.796,
-        -0.092
+        -0.099
       ],
       "usable": false,
       "proven": false
@@ -631,8 +618,21 @@
       "winRate": 0.1429,
       "avgR": -0.46,
       "ci": [
-        -0.776,
-        -0.122
+        -0.76,
+        -0.12
+      ],
+      "usable": false,
+      "proven": false
+    },
+    "MACD": {
+      "w": 1,
+      "l": 9,
+      "samples": 10,
+      "winRate": 0.1,
+      "avgR": -0.622,
+      "ci": [
+        -0.875,
+        -0.329
       ],
       "usable": false,
       "proven": false
@@ -680,14 +680,14 @@
       "proven": false
     },
     "3": {
-      "w": 2,
+      "w": 3,
       "l": 3,
-      "samples": 5,
-      "winRate": 0.4,
-      "avgR": -0.06,
+      "samples": 6,
+      "winRate": 0.5,
+      "avgR": 0.107,
       "ci": [
-        -1,
-        0.94
+        -0.676,
+        0.983
       ],
       "usable": false,
       "proven": false
@@ -706,15 +706,12 @@
       "proven": false
     },
     "5": {
-      "w": 2,
+      "w": 1,
       "l": 3,
-      "samples": 5,
-      "winRate": 0.4,
-      "avgR": 0.024,
-      "ci": [
-        -0.585,
-        0.687
-      ],
+      "samples": 4,
+      "winRate": 0.25,
+      "avgR": -0.221,
+      "ci": null,
       "usable": false,
       "proven": false
     },
@@ -740,19 +737,6 @@
     }
   },
   "byRegime": {
-    "TRENDING": {
-      "w": 3,
-      "l": 2,
-      "samples": 5,
-      "winRate": 0.6,
-      "avgR": 0.572,
-      "ci": [
-        0.01,
-        1.116
-      ],
-      "usable": false,
-      "proven": false
-    },
     "MIXED": {
       "w": 6,
       "l": 8,
@@ -760,8 +744,21 @@
       "winRate": 0.4286,
       "avgR": -0.141,
       "ci": [
-        -0.534,
-        0.289
+        -0.553,
+        0.29
+      ],
+      "usable": false,
+      "proven": false
+    },
+    "TRENDING": {
+      "w": 3,
+      "l": 2,
+      "samples": 5,
+      "winRate": 0.6,
+      "avgR": 0.559,
+      "ci": [
+        0.01,
+        1.103
       ],
       "usable": false,
       "proven": false
@@ -792,36 +789,36 @@
   },
   "currentRegime": {
     "label": "unfavourable",
-    "recentAvgR": -0.064,
+    "recentAvgR": -0.066,
     "basedOn": 26,
     "note": "Describes how recent setups resolved. It is not a forecast."
   },
-  "standardDeviation": 0.863,
+  "standardDeviation": 0.86,
   "episodesPerDay": 1.8,
   "evidenceNeeded": [
     {
       "edge": 0.05,
-      "episodesNeeded": 2334,
-      "stillToGo": 2308,
-      "daysAtCurrentRate": 1282
+      "episodesNeeded": 2318,
+      "stillToGo": 2292,
+      "daysAtCurrentRate": 1246
     },
     {
       "edge": 0.1,
-      "episodesNeeded": 584,
-      "stillToGo": 558,
-      "daysAtCurrentRate": 310
+      "episodesNeeded": 580,
+      "stillToGo": 554,
+      "daysAtCurrentRate": 301
     },
     {
       "edge": 0.2,
-      "episodesNeeded": 146,
-      "stillToGo": 120,
-      "daysAtCurrentRate": 67
+      "episodesNeeded": 145,
+      "stillToGo": 119,
+      "daysAtCurrentRate": 65
     },
     {
       "edge": 0.3,
       "episodesNeeded": 65,
       "stillToGo": 39,
-      "daysAtCurrentRate": 22
+      "daysAtCurrentRate": 21
     },
     {
       "edge": 0.5,
