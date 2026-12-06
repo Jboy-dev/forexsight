@@ -1,11 +1,11 @@
 {
   "ok": true,
   "version": "v379-setup-radar",
-  "timestamp": "2026-12-06T03:49:06.429Z",
+  "timestamp": "2026-12-06T07:46:54.657Z",
   "scanned": 15,
-  "setupsFound": 4,
+  "setupsFound": 5,
   "passedMainGate": 0,
-  "heldBackButValid": 4,
+  "heldBackButValid": 5,
   "minStrengthFilter": 30,
   "radar": [
     {
@@ -150,19 +150,19 @@
     {
       "pair": "XAU/USD",
       "direction": "BUY",
-      "confidence": 58,
-      "strength": 48,
-      "verdict": "WEAK LONG — 58% conviction",
+      "confidence": 62,
+      "strength": 56,
+      "verdict": "WEAK LONG — 62% conviction",
       "timeHorizon": "2-4 hours",
       "entry": 3783.3,
       "sl": 3753.03,
-      "tp1": 3831.91,
-      "tp3": 3953.44,
+      "tp1": 3828.44,
+      "tp3": 3941.29,
       "slPips": 303,
-      "tp1Pips": 486,
-      "tp3Pips": 1701,
-      "rrTP1": 1.61,
-      "rrTP3": 5.62,
+      "tp1Pips": 451,
+      "tp3Pips": 1580,
+      "rrTP1": 1.49,
+      "rrTP3": 5.22,
       "passedMainGate": false,
       "mainTier": null,
       "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
@@ -190,10 +190,48 @@
       ],
       "bullVsBear": {
         "bull": 60,
-        "bear": 35,
-        "marginPct": 26
+        "bear": 25,
+        "marginPct": 41
       },
-      "reasoning": "Weighted consensus favors LONG with 58% conviction. Top drivers: Higher timeframe (4H) trend UP; Price > EMA20 > EMA50 (bullish stack); MACD histogram positive (bullish momentum). HTF up. Structure range. Manage risk with the levels below."
+      "reasoning": "Weighted consensus favors LONG with 62% conviction. Top drivers: Higher timeframe (4H) trend UP; Price > EMA20 > EMA50 (bullish stack); MACD histogram positive (bullish momentum). HTF up. Structure range. Manage risk with the levels below."
+    },
+    {
+      "pair": "ETH/USD",
+      "direction": "SELL",
+      "confidence": 56,
+      "strength": 45,
+      "verdict": "WEAK SHORT — 56% conviction",
+      "timeHorizon": "30 min",
+      "entry": 1392.92,
+      "sl": 1427.74,
+      "tp1": 1338.67,
+      "tp3": 1203.06,
+      "slPips": 348,
+      "tp1Pips": 542,
+      "tp3Pips": 1899,
+      "rrTP1": 1.56,
+      "rrTP3": 5.45,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
+      "topFactors": [
+        {
+          "name": "Correlation basket supports SELL (100/100)",
+          "weight": 25,
+          "note": ""
+        },
+        {
+          "name": "Higher timeframe (4H) trend DOWN",
+          "weight": 20,
+          "note": ""
+        }
+      ],
+      "bullVsBear": {
+        "bull": 30,
+        "bear": 45,
+        "marginPct": 20
+      },
+      "reasoning": "Weighted consensus favors SHORT with 56% conviction. Top drivers: Correlation basket supports SELL (100/100); Higher timeframe (4H) trend DOWN. HTF down. Structure uptrend. Manage risk with the levels below."
     }
   ],
   "note": "Every pair with meaningful directional bias appears here. mainTier is set if it passed the strict signal gate. Otherwise heldBackReason explains why — the setup is still real."
