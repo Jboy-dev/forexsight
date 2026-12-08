@@ -1,46 +1,36 @@
 {
   "ok": true,
   "version": "v379-setup-radar",
-  "timestamp": "2026-12-08T04:39:29.819Z",
+  "timestamp": "2026-12-08T14:02:11.420Z",
   "scanned": 15,
   "setupsFound": 1,
-  "passedMainGate": 1,
-  "heldBackButValid": 0,
+  "passedMainGate": 0,
+  "heldBackButValid": 1,
   "minStrengthFilter": 30,
   "radar": [
     {
       "pair": "XAU/USD",
       "direction": "BUY",
-      "confidence": 66,
-      "strength": 59,
-      "verdict": "MODERATE LONG — 66% conviction",
-      "timeHorizon": "1-2 hours",
-      "entry": 3799.1,
-      "sl": 3768.71,
-      "tp1": 3836.64,
-      "tp3": 3930.48,
-      "slPips": 304,
-      "tp1Pips": 375,
-      "tp3Pips": 1314,
-      "rrTP1": 1.24,
-      "rrTP3": 4.32,
-      "passedMainGate": true,
-      "mainTier": "best",
-      "heldBackReason": null,
+      "confidence": 59,
+      "strength": 53,
+      "verdict": "WEAK LONG — 59% conviction",
+      "timeHorizon": "30 min",
+      "entry": 3793.7,
+      "sl": 3763.35,
+      "tp1": 3826.46,
+      "tp3": 3908.37,
+      "slPips": 303,
+      "tp1Pips": 328,
+      "tp3Pips": 1147,
+      "rrTP1": 1.08,
+      "rrTP3": 3.78,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
       "topFactors": [
-        {
-          "name": "Correlation basket supports BUY (100/100)",
-          "weight": 25,
-          "note": ""
-        },
         {
           "name": "Higher timeframe (4H) trend UP",
           "weight": 20,
-          "note": ""
-        },
-        {
-          "name": "Price > EMA20 > EMA50 (bullish stack)",
-          "weight": 15,
           "note": ""
         },
         {
@@ -50,11 +40,11 @@
         }
       ],
       "bullVsBear": {
-        "bull": 75,
-        "bear": 30,
-        "marginPct": 43
+        "bull": 35,
+        "bear": 15,
+        "marginPct": 40
       },
-      "reasoning": "Weighted consensus favors LONG with 66% conviction. Top drivers: Correlation basket supports BUY (100/100); Higher timeframe (4H) trend UP; Price > EMA20 > EMA50 (bullish stack). HTF up. Structure downtrend. Manage risk with the levels below."
+      "reasoning": "Weighted consensus favors LONG with 59% conviction. Top drivers: Higher timeframe (4H) trend UP; News flow bullish for XAU vs USD. HTF up. Structure range. Manage risk with the levels below."
     }
   ],
   "note": "Every pair with meaningful directional bias appears here. mainTier is set if it passed the strict signal gate. Otherwise heldBackReason explains why — the setup is still real."
