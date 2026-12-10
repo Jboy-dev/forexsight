@@ -1,83 +1,83 @@
 {
-  "ts": 1796873376926,
-  "isoTime": "2026-12-10T03:29:36.926Z",
+  "ts": 1796928420601,
+  "isoTime": "2026-12-10T18:47:00.601Z",
   "randomEntries": {
     "n": 4000,
-    "avgR": -0.043,
+    "avgR": 0.018,
     "ci": [
-      -0.077,
-      -0.005
+      -0.021,
+      0.054
     ],
-    "episodeAvgR": -0.039,
-    "behavesAsNull": false
+    "episodeAvgR": -0.002,
+    "behavesAsNull": true
   },
   "measuredOn": "every signal, not episode averages — collapsing overlapping signals hides clustered losses",
   "perStrategy": {
     "RSI mean reversion": {
-      "n": 3907,
-      "avgR": -0.06,
+      "n": 3904,
+      "avgR": -0.059,
       "ci": [
-        -0.097,
-        -0.024
+        -0.096,
+        -0.021
       ],
-      "episodeAvgR": 0.196,
+      "episodeAvgR": 0.197,
       "episodeCi": [
         0.147,
-        0.244
+        0.248
       ],
-      "episodes": 1667,
-      "edgeOverRandom": -0.018,
+      "episodes": 1668,
+      "edgeOverRandom": -0.077,
       "passes": false
     },
     "RSI trend filter": {
-      "n": 2907,
-      "avgR": -0.064,
+      "n": 2909,
+      "avgR": -0.067,
       "ci": [
-        -0.107,
-        -0.022
+        -0.108,
+        -0.024
       ],
-      "episodeAvgR": 0.032,
+      "episodeAvgR": 0.03,
       "episodeCi": [
         -0.028,
-        0.094
+        0.09
       ],
-      "episodes": 1176,
-      "edgeOverRandom": -0.022,
+      "episodes": 1174,
+      "edgeOverRandom": -0.085,
       "passes": false
     },
     "Bollinger reversion": {
-      "n": 4668,
-      "avgR": -0.027,
+      "n": 4672,
+      "avgR": -0.026,
       "ci": [
-        -0.06,
-        0.009
-      ],
-      "episodeAvgR": 0.113,
-      "episodeCi": [
-        0.071,
-        0.157
-      ],
-      "episodes": 2348,
-      "edgeOverRandom": 0.016,
-      "passes": false
-    },
-    "MACD cross": {
-      "n": 4450,
-      "avgR": -0.008,
-      "ci": [
-        -0.043,
-        0.027
+        -0.061,
+        0.007
       ],
       "episodeAvgR": 0.114,
       "episodeCi": [
-        0.071,
-        0.156
+        0.072,
+        0.157
       ],
-      "episodes": 2627,
-      "edgeOverRandom": 0.035,
+      "episodes": 2352,
+      "edgeOverRandom": -0.044,
+      "passes": false
+    },
+    "MACD cross": {
+      "n": 4448,
+      "avgR": -0.007,
+      "ci": [
+        -0.042,
+        0.03
+      ],
+      "episodeAvgR": 0.114,
+      "episodeCi": [
+        0.074,
+        0.155
+      ],
+      "episodes": 2626,
+      "edgeOverRandom": -0.025,
       "passes": false
     }
   },
   "passes": false,
-  "verdict": "CONTROL FAILED — random entries did not score about zero, so the simulator is producing the number rather than any strategy. No claim may be shown."
+  "verdict": "Random entries score 0.018R with the interval straddling zero, as they must. 0 of 4 strategies clear it."
 }
