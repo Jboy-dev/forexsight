@@ -1,21 +1,21 @@
 {
-  "ts": 1796933983348,
-  "isoTime": "2026-12-10T20:19:43.348Z",
+  "ts": 1796980910992,
+  "isoTime": "2026-12-11T09:21:50.992Z",
   "measuredOn": "every signal, not episode averages",
-  "signalsAnalysed": 178,
-  "won": 85,
-  "lost": 93,
-  "slicesClearingZero": 6,
+  "signalsAnalysed": 177,
+  "won": 82,
+  "lost": 95,
+  "slicesClearingZero": 8,
   "chanceBaseline": {
-    "mean": 0.9,
-    "sd": 0.8,
+    "mean": 1.4,
+    "sd": 1.6,
     "range": [
       0,
-      3
+      7
     ],
     "shuffles": 30
   },
-  "threshold": 1.7,
+  "threshold": 3,
   "beatsChance": true,
   "findings": [
     {
@@ -24,30 +24,41 @@
       "n": 52,
       "avgR": -0.446,
       "ci": [
-        -0.687,
-        -0.183
+        -0.678,
+        -0.197
+      ],
+      "direction": "negative"
+    },
+    {
+      "feature": "direction",
+      "value": "BUY",
+      "n": 56,
+      "avgR": -0.329,
+      "ci": [
+        -0.586,
+        -0.065
+      ],
+      "direction": "negative"
+    },
+    {
+      "feature": "confidenceBand",
+      "value": "conf 70-85",
+      "n": 47,
+      "avgR": -0.327,
+      "ci": [
+        -0.606,
+        -0.043
       ],
       "direction": "negative"
     },
     {
       "feature": "htfAlignment",
       "value": "aligned",
-      "n": 119,
-      "avgR": 0.306,
+      "n": 118,
+      "avgR": 0.251,
       "ci": [
-        0.079,
-        0.543
-      ],
-      "direction": "positive"
-    },
-    {
-      "feature": "strategy",
-      "value": "ICHIMOKU",
-      "n": 93,
-      "avgR": 0.327,
-      "ci": [
-        0.071,
-        0.58
+        0.028,
+        0.488
       ],
       "direction": "positive"
     },
@@ -55,21 +66,32 @@
       "feature": "strategy",
       "value": "TREND",
       "n": 90,
-      "avgR": 0.332,
+      "avgR": 0.281,
       "ci": [
-        0.078,
-        0.596
+        0.024,
+        0.547
+      ],
+      "direction": "positive"
+    },
+    {
+      "feature": "strategy",
+      "value": "ICHIMOKU",
+      "n": 92,
+      "avgR": 0.3,
+      "ci": [
+        0.047,
+        0.556
       ],
       "direction": "positive"
     },
     {
       "feature": "confidenceBand",
       "value": "conf 85+",
-      "n": 86,
-      "avgR": 0.34,
+      "n": 85,
+      "avgR": 0.315,
       "ci": [
-        0.086,
-        0.619
+        0.044,
+        0.585
       ],
       "direction": "positive"
     },
@@ -79,8 +101,8 @@
       "n": 23,
       "avgR": 0.567,
       "ci": [
-        0.056,
-        1.11
+        0.027,
+        1.09
       ],
       "direction": "positive"
     }
@@ -89,22 +111,22 @@
     {
       "feature": "htfAlignment",
       "value": "aligned",
-      "n": 119,
-      "avgR": 0.306,
+      "n": 118,
+      "avgR": 0.251,
       "ci": [
-        0.079,
-        0.543
+        0.028,
+        0.488
       ],
       "direction": "positive"
     },
     {
       "feature": "confidenceBand",
       "value": "conf 85+",
-      "n": 86,
-      "avgR": 0.34,
+      "n": 85,
+      "avgR": 0.315,
       "ci": [
-        0.086,
-        0.619
+        0.044,
+        0.585
       ],
       "direction": "positive"
     },
@@ -114,8 +136,8 @@
       "n": 23,
       "avgR": 0.567,
       "ci": [
-        0.056,
-        1.11
+        0.027,
+        1.09
       ],
       "direction": "positive"
     },
@@ -123,31 +145,31 @@
       "feature": "strategy",
       "value": "TREND",
       "n": 90,
-      "avgR": 0.332,
+      "avgR": 0.281,
       "ci": [
-        0.078,
-        0.596
+        0.024,
+        0.547
       ],
       "direction": "positive"
     },
     {
       "feature": "strategy",
       "value": "ICHIMOKU",
-      "n": 93,
-      "avgR": 0.327,
+      "n": 92,
+      "avgR": 0.3,
       "ci": [
-        0.071,
-        0.58
+        0.047,
+        0.556
       ],
       "direction": "positive"
     }
   ],
   "lossShape": {
-    "total": 93,
-    "fullStopOuts": 93,
+    "total": 95,
+    "fullStopOuts": 95,
     "partial": 0,
     "reachedTp1First": 0,
     "note": "Losses that first reached TP1 then reversed are the ones trade management can address; full stop-outs without reaching TP1 are not."
   },
-  "verdict": "6 slices clear zero against a chance baseline of 0.9, including 5 positive — worth investigating, not yet worth trading."
+  "verdict": "8 slices clear zero against a chance baseline of 1.4, including 5 positive — worth investigating, not yet worth trading."
 }
