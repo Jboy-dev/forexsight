@@ -1,60 +1,146 @@
 {
   "ok": true,
   "version": "v379-setup-radar",
-  "timestamp": "2026-12-11T10:26:24.041Z",
+  "timestamp": "2026-12-12T02:44:37.482Z",
   "scanned": 15,
-  "setupsFound": 1,
+  "setupsFound": 3,
   "passedMainGate": 0,
-  "heldBackButValid": 1,
+  "heldBackButValid": 3,
   "minStrengthFilter": 30,
   "radar": [
     {
-      "pair": "XAU/USD",
-      "direction": "BUY",
-      "confidence": 83,
-      "strength": 88,
-      "verdict": "STRONG LONG — 83% conviction",
+      "pair": "US30",
+      "direction": "SELL",
+      "confidence": 68,
+      "strength": 66,
+      "verdict": "MODERATE SHORT — 68% conviction",
       "timeHorizon": "2-4 hours",
-      "entry": 3747.6,
-      "sl": 3717.62,
-      "tp1": 3790.21,
-      "tp3": 3896.75,
-      "slPips": 300,
-      "tp1Pips": 426,
-      "tp3Pips": 1491,
-      "rrTP1": 1.42,
-      "rrTP3": 4.97,
+      "entry": 48993.9,
+      "sl": 49238.8,
+      "tp1": 48570.7,
+      "tp3": 47512.9,
+      "slPips": 245,
+      "tp1Pips": 423,
+      "tp3Pips": 1481,
+      "rrTP1": 1.73,
+      "rrTP3": 6.05,
       "passedMainGate": false,
       "mainTier": null,
-      "heldBackReason": "only lagging strategies fired () — no predictive edge · only 0 strategies (need ≥2 with 1 leading) · chart score 43 < 48",
+      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
       "topFactors": [
         {
-          "name": "Correlation basket supports BUY (100/100)",
-          "weight": 25,
-          "note": ""
-        },
-        {
-          "name": "Higher timeframe (4H) trend UP",
+          "name": "Higher timeframe (4H) trend DOWN",
           "weight": 20,
           "note": ""
         },
         {
-          "name": "MACD histogram positive (bullish momentum)",
+          "name": "Market structure — downtrend (LL+LH)",
           "weight": 15,
           "note": ""
         },
         {
-          "name": "News flow bullish for XAU vs USD",
+          "name": "Price < EMA20 < EMA50 (bearish stack)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "MACD histogram negative (bearish momentum)",
           "weight": 15,
           "note": ""
         }
       ],
       "bullVsBear": {
-        "bull": 75,
-        "bear": 0,
-        "marginPct": 100
+        "bull": 15,
+        "bear": 65,
+        "marginPct": 63
       },
-      "reasoning": "Weighted consensus favors LONG with 83% conviction. Top drivers: Correlation basket supports BUY (100/100); Higher timeframe (4H) trend UP; MACD histogram positive (bullish momentum). HTF up. Structure range. Manage risk with the levels below."
+      "reasoning": "Weighted consensus favors SHORT with 68% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH); Price < EMA20 < EMA50 (bearish stack). HTF down. Structure downtrend. Manage risk with the levels below."
+    },
+    {
+      "pair": "SPX500",
+      "direction": "SELL",
+      "confidence": 66,
+      "strength": 64,
+      "verdict": "MODERATE SHORT — 66% conviction",
+      "timeHorizon": "2-4 hours",
+      "entry": 7066.2,
+      "sl": 7094.4,
+      "tp1": 6997.6,
+      "tp3": 6826.3,
+      "slPips": 28,
+      "tp1Pips": 69,
+      "tp3Pips": 240,
+      "rrTP1": 2.42,
+      "rrTP3": 8.49,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
+      "topFactors": [
+        {
+          "name": "Higher timeframe (4H) trend DOWN",
+          "weight": 20,
+          "note": ""
+        },
+        {
+          "name": "Market structure — downtrend (LL+LH)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "Price < EMA20 < EMA50 (bearish stack)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "RSI 35.6 — bearish momentum zone",
+          "weight": 10,
+          "note": ""
+        }
+      ],
+      "bullVsBear": {
+        "bull": 15,
+        "bear": 60,
+        "marginPct": 60
+      },
+      "reasoning": "Weighted consensus favors SHORT with 66% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH); Price < EMA20 < EMA50 (bearish stack). HTF down. Structure downtrend. Manage risk with the levels below."
+    },
+    {
+      "pair": "NAS100",
+      "direction": "SELL",
+      "confidence": 59,
+      "strength": 53,
+      "verdict": "WEAK SHORT — 59% conviction",
+      "timeHorizon": "30 min",
+      "entry": 26312.8,
+      "sl": 26470.7,
+      "tp1": 25961.9,
+      "tp3": 25084.6,
+      "slPips": 158,
+      "tp1Pips": 351,
+      "tp3Pips": 1228,
+      "rrTP1": 2.22,
+      "rrTP3": 7.78,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "ADX 17 < 20 (choppy)",
+      "topFactors": [
+        {
+          "name": "Higher timeframe (4H) trend DOWN",
+          "weight": 20,
+          "note": ""
+        },
+        {
+          "name": "Price < EMA20 < EMA50 (bearish stack)",
+          "weight": 15,
+          "note": ""
+        }
+      ],
+      "bullVsBear": {
+        "bull": 15,
+        "bear": 35,
+        "marginPct": 40
+      },
+      "reasoning": "Weighted consensus favors SHORT with 59% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Price < EMA20 < EMA50 (bearish stack). HTF down. Structure range. Manage risk with the levels below."
     }
   ],
   "note": "Every pair with meaningful directional bias appears here. mainTier is set if it passed the strict signal gate. Otherwise heldBackReason explains why — the setup is still real."
