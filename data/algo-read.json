@@ -1,9 +1,9 @@
 {
   "ok": true,
   "version": "v375-algo-read",
-  "timestamp": "2026-12-13T22:52:22.816Z",
+  "timestamp": "2026-12-13T23:42:08.371Z",
   "algoWindow": {
-    "utcTime": "22:52",
+    "utcTime": "23:42",
     "activeWindow": {
       "name": "Asian range compression",
       "start": 1320,
@@ -13,31 +13,59 @@
     "algoIntensity": "low",
     "note": "🕒 Active: Asian range compression (low algo activity)"
   },
-  "overallBias": "net-SELL",
+  "overallBias": "balanced",
   "pairsScanned": 9,
   "marketState": {
-    "buyBiased": 0,
+    "buyBiased": 1,
     "sellBiased": 1,
     "neutral": 0
   },
   "pairs": [
     {
       "pair": "XAU/USD",
-      "ok": false,
-      "error": "no bars"
+      "ok": true,
+      "price": 3758.39990234375,
+      "atr": 18.22138,
+      "vwap": {
+        "vwap": 3718.66398,
+        "price": 3758.39990234375,
+        "distanceATR": 2.18,
+        "position": "above",
+        "bias": "institutional-BUY",
+        "bars": 24
+      },
+      "absorption": {
+        "detected": false
+      },
+      "wick": null,
+      "roundNumber": {
+        "roundBelow": 3755,
+        "roundAbove": 3760,
+        "nearestLevel": 3760,
+        "distanceATR": 0.09,
+        "isMagnetized": true,
+        "note": "⚡ Price magnetized to roundAbove 3760 (0.09× ATR away)"
+      },
+      "rangeCompression": null,
+      "algoBias": "BUY",
+      "algoStrength": 2,
+      "votes": {
+        "BUY": 2,
+        "SELL": 0
+      }
     },
     {
       "pair": "BTC/USD",
       "ok": true,
-      "price": 47803.6796875,
-      "atr": 293.21122,
+      "price": 47697.21875,
+      "atr": 274.06864,
       "vwap": {
-        "vwap": 47979.64291,
-        "price": 47803.6796875,
-        "distanceATR": -0.6,
+        "vwap": 47970.23743,
+        "price": 47697.21875,
+        "distanceATR": -1,
         "position": "below",
         "bias": "institutional-SELL",
-        "bars": 24
+        "bars": 25
       },
       "absorption": {
         "detected": false
@@ -46,10 +74,10 @@
       "roundNumber": {
         "roundBelow": 47500,
         "roundAbove": 48000,
-        "nearestLevel": 48000,
-        "distanceATR": 0.67,
+        "nearestLevel": 47500,
+        "distanceATR": 0.72,
         "isMagnetized": false,
-        "note": "Nearest round: 48000 (0.67× ATR away)"
+        "note": "Nearest round: 47500 (0.72× ATR away)"
       },
       "rangeCompression": null,
       "algoBias": "SELL",
@@ -95,6 +123,6 @@
       "error": "no bars"
     }
   ],
-  "interpretation": "Algo footprints across 1 pairs · 0 showing institutional BUY bias, 1 SELL. Currently in \"Asian range compression\" window with low algo activity.",
+  "interpretation": "Algo footprints across 2 pairs · 1 showing institutional BUY bias, 1 SELL. Currently in \"Asian range compression\" window with low algo activity.",
   "honestNote": "These are FOOTPRINTS visible in OHLC data — approximations of real order flow (which requires L2 data we do not have). Correlated with real institutional activity but not identical. Best used as bias confirmation alongside chart pattern signals."
 }
