@@ -1,9 +1,9 @@
 {
-  "ts": 1797098350510,
-  "isoTime": "2026-12-12T17:59:10.510Z",
+  "ts": 1797146770827,
+  "isoTime": "2026-12-13T07:26:10.827Z",
   "builtBy": "tools/strategy-trials.mjs",
   "instruments": 19,
-  "totalDailyBars": 297630,
+  "totalDailyBars": 297547,
   "hypotheses": 288,
   "bonferroniBarT": 3.75,
   "method": "daily bars, entry at next open, v442 managed ladder, costs charged, NON-OVERLAPPING trades, three-way split with the newest 25% opened once, random-entry null at matched trade count",
@@ -15,16 +15,16 @@
       "t": 2.86
     },
     {
-      "name": "rsi-trend × above-200 × SL3",
-      "n": 1833,
-      "avgR": 0.0716,
-      "t": 2.49
+      "name": "rsi-trend × vol-low × SL4",
+      "n": 1396,
+      "avgR": 0.0858,
+      "t": 2.59
     },
     {
-      "name": "rsi-trend × vol-low × SL4",
-      "n": 1399,
-      "avgR": 0.081,
-      "t": 2.45
+      "name": "rsi-trend × above-200 × SL3",
+      "n": 1831,
+      "avgR": 0.0728,
+      "t": 2.53
     },
     {
       "name": "pullback-trend × contracting × SL2.25",
@@ -34,9 +34,9 @@
     },
     {
       "name": "ma-cross-20-50 × with-200 × SL4",
-      "n": 1048,
-      "avgR": 0.0824,
-      "t": 2.16
+      "n": 1044,
+      "avgR": 0.0852,
+      "t": 2.23
     },
     {
       "name": "pullback-trend × vol-low × SL3",
@@ -52,7 +52,7 @@
     },
     {
       "name": "donchian-20 × vol-low × SL4",
-      "n": 1151,
+      "n": 1152,
       "avgR": 0.0714,
       "t": 1.97
     },
@@ -71,35 +71,35 @@
   ],
   "survivors": [
     {
-      "name": "rsi-trend × above-200 × SL3",
-      "train": {
-        "n": 1833,
-        "avgR": 0.0716,
-        "t": 2.49
-      },
-      "validate": {
-        "n": 947,
-        "avgR": 0.092,
-        "t": 2.28
-      }
-    },
-    {
       "name": "rsi-trend × vol-low × SL4",
       "train": {
-        "n": 1399,
-        "avgR": 0.081,
-        "t": 2.45
+        "n": 1396,
+        "avgR": 0.0858,
+        "t": 2.59
       },
       "validate": {
         "n": 678,
-        "avgR": 0.1034,
-        "t": 2.19
+        "avgR": 0.0998,
+        "t": 2.12
+      }
+    },
+    {
+      "name": "rsi-trend × above-200 × SL3",
+      "train": {
+        "n": 1831,
+        "avgR": 0.0728,
+        "t": 2.53
+      },
+      "validate": {
+        "n": 947,
+        "avgR": 0.0906,
+        "t": 2.25
       }
     },
     {
       "name": "donchian-20 × vol-low × SL4",
       "train": {
-        "n": 1151,
+        "n": 1152,
         "avgR": 0.0714,
         "t": 1.97
       },
@@ -112,80 +112,80 @@
     {
       "name": "rsi-trend × vol-low × SL3",
       "train": {
-        "n": 1953,
-        "avgR": 0.0506,
+        "n": 1954,
+        "avgR": 0.0508,
         "t": 1.81
       },
       "validate": {
-        "n": 931,
-        "avgR": 0.1269,
-        "t": 3.09
+        "n": 932,
+        "avgR": 0.1264,
+        "t": 3.08
       }
     },
     {
       "name": "rsi-trend × contracting × SL4",
       "train": {
-        "n": 1694,
-        "avgR": 0.046,
-        "t": 1.56
+        "n": 1688,
+        "avgR": 0.05,
+        "t": 1.7
       },
       "validate": {
-        "n": 841,
-        "avgR": 0.0824,
-        "t": 2.01
+        "n": 839,
+        "avgR": 0.0833,
+        "t": 2.02
       }
     }
   ],
   "sealed": [
     {
-      "name": "rsi-trend × above-200 × SL3",
+      "name": "rsi-trend × vol-low × SL4",
       "entry": "rsi-trend",
-      "filter": "above-200",
+      "filter": "vol-low",
       "train": {
-        "n": 1833,
-        "avgR": 0.0716,
-        "t": 2.49
+        "n": 1396,
+        "avgR": 0.0858,
+        "t": 2.59
       },
       "validate": {
-        "n": 947,
-        "avgR": 0.092,
-        "t": 2.28
+        "n": 678,
+        "avgR": 0.0998,
+        "t": 2.12
       },
       "sealed": {
-        "n": 856,
-        "avgR": -0.061,
-        "t": -1.48,
-        "nullP95": 0.0349,
-        "nullMean": -0.0322,
-        "nullP05": -0.1027,
-        "nullTrades": 855,
+        "n": 724,
+        "avgR": -0.0809,
+        "t": -1.82,
+        "nullP95": 0.0586,
+        "nullMean": -0.0101,
+        "nullP05": -0.0755,
+        "nullTrades": 722,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
       }
     },
     {
-      "name": "rsi-trend × vol-low × SL4",
+      "name": "rsi-trend × above-200 × SL3",
       "entry": "rsi-trend",
-      "filter": "vol-low",
+      "filter": "above-200",
       "train": {
-        "n": 1399,
-        "avgR": 0.081,
-        "t": 2.45
+        "n": 1831,
+        "avgR": 0.0728,
+        "t": 2.53
       },
       "validate": {
-        "n": 678,
-        "avgR": 0.1034,
-        "t": 2.19
+        "n": 947,
+        "avgR": 0.0906,
+        "t": 2.25
       },
       "sealed": {
-        "n": 720,
-        "avgR": -0.0707,
-        "t": -1.58,
-        "nullP95": 0.0536,
-        "nullMean": -0.0232,
-        "nullP05": -0.0938,
-        "nullTrades": 722,
+        "n": 856,
+        "avgR": -0.0618,
+        "t": -1.51,
+        "nullP95": 0.0501,
+        "nullMean": -0.0339,
+        "nullP05": -0.0917,
+        "nullTrades": 855,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -196,7 +196,7 @@
       "entry": "donchian-20",
       "filter": "vol-low",
       "train": {
-        "n": 1151,
+        "n": 1152,
         "avgR": 0.0714,
         "t": 1.97
       },
@@ -206,12 +206,12 @@
         "t": 1.97
       },
       "sealed": {
-        "n": 571,
-        "avgR": -0.038,
-        "t": -0.75,
-        "nullP95": 0.0762,
-        "nullMean": -0.0161,
-        "nullP05": -0.0999,
+        "n": 572,
+        "avgR": -0.0471,
+        "t": -0.94,
+        "nullP95": 0.0576,
+        "nullMean": -0.0106,
+        "nullP05": -0.0825,
         "nullTrades": 570,
         "beatsNull": false,
         "clearsBar": false,
@@ -223,22 +223,22 @@
       "entry": "rsi-trend",
       "filter": "vol-low",
       "train": {
-        "n": 1953,
-        "avgR": 0.0506,
+        "n": 1954,
+        "avgR": 0.0508,
         "t": 1.81
       },
       "validate": {
-        "n": 931,
-        "avgR": 0.1269,
-        "t": 3.09
+        "n": 932,
+        "avgR": 0.1264,
+        "t": 3.08
       },
       "sealed": {
-        "n": 1009,
-        "avgR": -0.0494,
-        "t": -1.31,
-        "nullP95": 0.0257,
-        "nullMean": -0.0349,
-        "nullP05": -0.1042,
+        "n": 1010,
+        "avgR": -0.0541,
+        "t": -1.44,
+        "nullP95": 0.029,
+        "nullMean": -0.0299,
+        "nullP05": -0.0962,
         "nullTrades": 1007,
         "beatsNull": false,
         "clearsBar": false,
@@ -250,22 +250,22 @@
       "entry": "rsi-trend",
       "filter": "contracting",
       "train": {
-        "n": 1694,
-        "avgR": 0.046,
-        "t": 1.56
+        "n": 1688,
+        "avgR": 0.05,
+        "t": 1.7
       },
       "validate": {
-        "n": 841,
-        "avgR": 0.0824,
-        "t": 2.01
+        "n": 839,
+        "avgR": 0.0833,
+        "t": 2.02
       },
       "sealed": {
-        "n": 814,
-        "avgR": -0.0055,
-        "t": -0.13,
-        "nullP95": 0.0576,
-        "nullMean": -0.0158,
-        "nullP05": -0.0855,
+        "n": 816,
+        "avgR": -0.0118,
+        "t": -0.28,
+        "nullP95": 0.0632,
+        "nullMean": -0.0213,
+        "nullP05": -0.0826,
         "nullTrades": 817,
         "beatsNull": false,
         "clearsBar": false,
