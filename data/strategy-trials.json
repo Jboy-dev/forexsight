@@ -1,18 +1,18 @@
 {
-  "ts": 1797146767938,
-  "isoTime": "2026-12-13T07:26:07.938Z",
+  "ts": 1797202911818,
+  "isoTime": "2026-12-13T23:01:51.818Z",
   "builtBy": "tools/strategy-trials.mjs",
   "instruments": 19,
-  "totalDailyBars": 114554,
+  "totalDailyBars": 114592,
   "hypotheses": 288,
   "bonferroniBarT": 3.75,
   "method": "daily bars, entry at next open, v442 managed ladder, costs charged, NON-OVERLAPPING trades, three-way split with the newest 25% opened once, random-entry null at matched trade count",
   "trainTop": [
     {
       "name": "momentum-120 × above-200 × SL1.5",
-      "n": 2663,
-      "avgR": 0.114,
-      "t": 4.62
+      "n": 2664,
+      "avgR": 0.1148,
+      "t": 4.65
     },
     {
       "name": "momentum-120 × above-200 × SL3",
@@ -22,15 +22,21 @@
     },
     {
       "name": "momentum-120 × above-200 × SL2.25",
-      "n": 1399,
-      "avgR": 0.1433,
-      "t": 4.18
+      "n": 1400,
+      "avgR": 0.1443,
+      "t": 4.2
     },
     {
       "name": "momentum-120 × vol-high × SL2.25",
-      "n": 1116,
-      "avgR": 0.1554,
-      "t": 4.14
+      "n": 1117,
+      "avgR": 0.1566,
+      "t": 4.17
+    },
+    {
+      "name": "momentum-120 × expanding × SL4",
+      "n": 857,
+      "avgR": 0.166,
+      "t": 3.96
     },
     {
       "name": "rsi-trend × above-200 × SL4",
@@ -39,16 +45,10 @@
       "t": 3.93
     },
     {
-      "name": "momentum-120 × expanding × SL4",
-      "n": 856,
-      "avgR": 0.1645,
-      "t": 3.92
-    },
-    {
       "name": "momentum-120 × none × SL1.5",
-      "n": 4035,
-      "avgR": 0.0762,
-      "t": 3.81
+      "n": 4036,
+      "avgR": 0.0767,
+      "t": 3.83
     },
     {
       "name": "momentum-120 × none × SL4",
@@ -73,14 +73,14 @@
     {
       "name": "momentum-120 × above-200 × SL1.5",
       "train": {
-        "n": 2663,
-        "avgR": 0.114,
-        "t": 4.62
+        "n": 2664,
+        "avgR": 0.1148,
+        "t": 4.65
       },
       "validate": {
-        "n": 1222,
-        "avgR": 0.1021,
-        "t": 2.79
+        "n": 1219,
+        "avgR": 0.108,
+        "t": 2.94
       }
     },
     {
@@ -91,48 +91,48 @@
         "t": 4.25
       },
       "validate": {
-        "n": 408,
-        "avgR": 0.187,
-        "t": 3.02
+        "n": 411,
+        "avgR": 0.1733,
+        "t": 2.8
       }
     },
     {
       "name": "momentum-120 × above-200 × SL2.25",
       "train": {
-        "n": 1399,
-        "avgR": 0.1433,
-        "t": 4.18
+        "n": 1400,
+        "avgR": 0.1443,
+        "t": 4.2
       },
       "validate": {
-        "n": 640,
-        "avgR": 0.1238,
-        "t": 2.47
+        "n": 639,
+        "avgR": 0.1266,
+        "t": 2.53
       }
     },
     {
       "name": "momentum-120 × expanding × SL4",
       "train": {
-        "n": 856,
-        "avgR": 0.1645,
-        "t": 3.92
+        "n": 857,
+        "avgR": 0.166,
+        "t": 3.96
       },
       "validate": {
-        "n": 449,
-        "avgR": 0.0863,
-        "t": 1.59
+        "n": 450,
+        "avgR": 0.0843,
+        "t": 1.55
       }
     },
     {
       "name": "momentum-120 × none × SL1.5",
       "train": {
-        "n": 4035,
-        "avgR": 0.0762,
-        "t": 3.81
+        "n": 4036,
+        "avgR": 0.0767,
+        "t": 3.83
       },
       "validate": {
-        "n": 2000,
-        "avgR": 0.0421,
-        "t": 1.52
+        "n": 2001,
+        "avgR": 0.0458,
+        "t": 1.65
       }
     },
     {
@@ -143,9 +143,9 @@
         "t": 3.78
       },
       "validate": {
-        "n": 438,
-        "avgR": 0.1099,
-        "t": 1.98
+        "n": 443,
+        "avgR": 0.0994,
+        "t": 1.8
       }
     },
     {
@@ -157,8 +157,8 @@
       },
       "validate": {
         "n": 314,
-        "avgR": 0.1622,
-        "t": 2.41
+        "avgR": 0.174,
+        "t": 2.58
       }
     },
     {
@@ -169,9 +169,22 @@
         "t": 3.67
       },
       "validate": {
-        "n": 437,
-        "avgR": 0.0669,
-        "t": 1.22
+        "n": 436,
+        "avgR": 0.0659,
+        "t": 1.2
+      }
+    },
+    {
+      "name": "momentum-60 × with-200 × SL4",
+      "train": {
+        "n": 853,
+        "avgR": 0.1465,
+        "t": 3.54
+      },
+      "validate": {
+        "n": 440,
+        "avgR": 0.0567,
+        "t": 1.05
       }
     },
     {
@@ -183,8 +196,8 @@
       },
       "validate": {
         "n": 277,
-        "avgR": 0.1007,
-        "t": 1.46
+        "avgR": 0.0985,
+        "t": 1.43
       }
     },
     {
@@ -195,9 +208,9 @@
         "t": 3.17
       },
       "validate": {
-        "n": 369,
-        "avgR": 0.1537,
-        "t": 2.44
+        "n": 370,
+        "avgR": 0.1497,
+        "t": 2.38
       }
     },
     {
@@ -208,9 +221,9 @@
         "t": 3.03
       },
       "validate": {
-        "n": 382,
-        "avgR": 0.1371,
-        "t": 2.3
+        "n": 387,
+        "avgR": 0.1367,
+        "t": 2.32
       }
     },
     {
@@ -221,22 +234,22 @@
         "t": 3.02
       },
       "validate": {
-        "n": 907,
-        "avgR": 0.0669,
-        "t": 1.62
+        "n": 904,
+        "avgR": 0.0689,
+        "t": 1.67
       }
     },
     {
       "name": "momentum-60 × with-200 × SL2.25",
       "train": {
-        "n": 1903,
-        "avgR": 0.0868,
-        "t": 2.98
+        "n": 1904,
+        "avgR": 0.0875,
+        "t": 3
       },
       "validate": {
-        "n": 925,
-        "avgR": 0.0486,
-        "t": 1.21
+        "n": 927,
+        "avgR": 0.0508,
+        "t": 1.27
       }
     },
     {
@@ -247,22 +260,22 @@
         "t": 2.9
       },
       "validate": {
-        "n": 418,
-        "avgR": 0.0629,
+        "n": 417,
+        "avgR": 0.0627,
         "t": 1.11
       }
     },
     {
       "name": "momentum-120 × none × SL2.25",
       "train": {
-        "n": 2029,
-        "avgR": 0.08,
-        "t": 2.85
+        "n": 2030,
+        "avgR": 0.0807,
+        "t": 2.87
       },
       "validate": {
-        "n": 991,
-        "avgR": 0.0494,
-        "t": 1.27
+        "n": 996,
+        "avgR": 0.0417,
+        "t": 1.07
       }
     },
     {
@@ -274,8 +287,8 @@
       },
       "validate": {
         "n": 441,
-        "avgR": 0.1049,
-        "t": 1.89
+        "avgR": 0.1003,
+        "t": 1.81
       }
     },
     {
@@ -286,9 +299,9 @@
         "t": 2.7
       },
       "validate": {
-        "n": 613,
-        "avgR": 0.0988,
-        "t": 1.99
+        "n": 619,
+        "avgR": 0.0852,
+        "t": 1.73
       }
     },
     {
@@ -299,9 +312,9 @@
         "t": 2.68
       },
       "validate": {
-        "n": 537,
-        "avgR": 0.0944,
-        "t": 1.79
+        "n": 540,
+        "avgR": 0.0902,
+        "t": 1.72
       }
     },
     {
@@ -320,14 +333,14 @@
     {
       "name": "momentum-120 × with-200 × SL2.25",
       "train": {
-        "n": 1974,
-        "avgR": 0.0739,
-        "t": 2.59
+        "n": 1975,
+        "avgR": 0.0746,
+        "t": 2.61
       },
       "validate": {
-        "n": 960,
-        "avgR": 0.0513,
-        "t": 1.29
+        "n": 963,
+        "avgR": 0.0465,
+        "t": 1.17
       }
     },
     {
@@ -339,34 +352,34 @@
       },
       "validate": {
         "n": 322,
-        "avgR": 0.086,
-        "t": 1.3
+        "avgR": 0.0776,
+        "t": 1.17
       }
     },
     {
       "name": "momentum-120 × with-200 × SL1.5",
       "train": {
-        "n": 3884,
-        "avgR": 0.0517,
-        "t": 2.55
+        "n": 3885,
+        "avgR": 0.0523,
+        "t": 2.58
       },
       "validate": {
-        "n": 1875,
-        "avgR": 0.044,
-        "t": 1.54
+        "n": 1877,
+        "avgR": 0.0474,
+        "t": 1.65
       }
     },
     {
       "name": "donchian-20 × with-200 × SL1.5",
       "train": {
-        "n": 1752,
-        "avgR": 0.0778,
-        "t": 2.55
+        "n": 1754,
+        "avgR": 0.0784,
+        "t": 2.57
       },
       "validate": {
-        "n": 787,
-        "avgR": 0.0839,
-        "t": 1.89
+        "n": 785,
+        "avgR": 0.0843,
+        "t": 1.9
       }
     },
     {
@@ -377,35 +390,48 @@
         "t": 2.36
       },
       "validate": {
-        "n": 602,
-        "avgR": 0.1171,
-        "t": 2.33
-      }
-    },
-    {
-      "name": "momentum-120 × against-200 × SL2.25",
-      "train": {
-        "n": 604,
-        "avgR": 0.1241,
-        "t": 2.34
-      },
-      "validate": {
-        "n": 337,
-        "avgR": 0.0993,
-        "t": 1.43
+        "n": 614,
+        "avgR": 0.0835,
+        "t": 1.69
       }
     },
     {
       "name": "rsi-trend × above-200 × SL1.5",
       "train": {
-        "n": 1898,
-        "avgR": 0.0664,
-        "t": 2.28
+        "n": 1899,
+        "avgR": 0.0675,
+        "t": 2.32
       },
       "validate": {
         "n": 839,
-        "avgR": 0.0799,
-        "t": 1.86
+        "avgR": 0.0829,
+        "t": 1.92
+      }
+    },
+    {
+      "name": "momentum-120 × against-200 × SL2.25",
+      "train": {
+        "n": 605,
+        "avgR": 0.1222,
+        "t": 2.31
+      },
+      "validate": {
+        "n": 339,
+        "avgR": 0.0978,
+        "t": 1.42
+      }
+    },
+    {
+      "name": "momentum-120 × expanding × SL1.5",
+      "train": {
+        "n": 3574,
+        "avgR": 0.0456,
+        "t": 2.15
+      },
+      "validate": {
+        "n": 1758,
+        "avgR": 0.0518,
+        "t": 1.74
       }
     },
     {
@@ -422,16 +448,16 @@
       }
     },
     {
-      "name": "momentum-120 × expanding × SL1.5",
+      "name": "momentum-60 × with-200 × SL1.5",
       "train": {
-        "n": 3572,
-        "avgR": 0.0453,
+        "n": 3665,
+        "avgR": 0.0449,
         "t": 2.14
       },
       "validate": {
-        "n": 1761,
-        "avgR": 0.0498,
-        "t": 1.68
+        "n": 1769,
+        "avgR": 0.0453,
+        "t": 1.55
       }
     },
     {
@@ -442,22 +468,9 @@
         "t": 2.12
       },
       "validate": {
-        "n": 829,
-        "avgR": 0.05,
-        "t": 1.17
-      }
-    },
-    {
-      "name": "momentum-60 × with-200 × SL1.5",
-      "train": {
-        "n": 3664,
-        "avgR": 0.0443,
-        "t": 2.11
-      },
-      "validate": {
-        "n": 1764,
-        "avgR": 0.0428,
-        "t": 1.46
+        "n": 832,
+        "avgR": 0.0462,
+        "t": 1.08
       }
     },
     {
@@ -468,9 +481,9 @@
         "t": 2.03
       },
       "validate": {
-        "n": 589,
-        "avgR": 0.1006,
-        "t": 1.96
+        "n": 592,
+        "avgR": 0.0964,
+        "t": 1.88
       }
     },
     {
@@ -482,8 +495,8 @@
       },
       "validate": {
         "n": 262,
-        "avgR": 0.1004,
-        "t": 1.44
+        "avgR": 0.0958,
+        "t": 1.38
       }
     },
     {
@@ -494,35 +507,9 @@
         "t": 2.01
       },
       "validate": {
-        "n": 308,
-        "avgR": 0.0758,
-        "t": 1.14
-      }
-    },
-    {
-      "name": "rsi-trend × contracting × SL4",
-      "train": {
-        "n": 752,
-        "avgR": 0.0842,
-        "t": 1.93
-      },
-      "validate": {
-        "n": 375,
-        "avgR": 0.06,
-        "t": 1.02
-      }
-    },
-    {
-      "name": "donchian-20 × none × SL1.5",
-      "train": {
-        "n": 2202,
-        "avgR": 0.0517,
-        "t": 1.92
-      },
-      "validate": {
-        "n": 1011,
-        "avgR": 0.047,
-        "t": 1.22
+        "n": 309,
+        "avgR": 0.0828,
+        "t": 1.25
       }
     },
     {
@@ -533,9 +520,22 @@
         "t": 1.91
       },
       "validate": {
-        "n": 227,
-        "avgR": 0.0962,
-        "t": 1.16
+        "n": 226,
+        "avgR": 0.1011,
+        "t": 1.22
+      }
+    },
+    {
+      "name": "donchian-20 × none × SL1.5",
+      "train": {
+        "n": 2203,
+        "avgR": 0.0512,
+        "t": 1.9
+      },
+      "validate": {
+        "n": 1009,
+        "avgR": 0.0473,
+        "t": 1.23
       }
     },
     {
@@ -546,9 +546,9 @@
         "t": 1.82
       },
       "validate": {
-        "n": 558,
-        "avgR": 0.0586,
-        "t": 1.12
+        "n": 561,
+        "avgR": 0.0545,
+        "t": 1.04
       }
     },
     {
@@ -572,35 +572,22 @@
         "t": 1.74
       },
       "validate": {
-        "n": 258,
-        "avgR": 0.1244,
-        "t": 1.81
-      }
-    },
-    {
-      "name": "momentum-120 × vol-low × SL3",
-      "train": {
-        "n": 718,
-        "avgR": 0.0785,
+        "n": 259,
+        "avgR": 0.1155,
         "t": 1.68
-      },
-      "validate": {
-        "n": 423,
-        "avgR": 0.0598,
-        "t": 1.01
       }
     },
     {
       "name": "momentum-120 × against-200 × SL3",
       "train": {
-        "n": 459,
-        "avgR": 0.0897,
-        "t": 1.53
+        "n": 460,
+        "avgR": 0.0903,
+        "t": 1.54
       },
       "validate": {
         "n": 245,
-        "avgR": 0.1804,
-        "t": 2.33
+        "avgR": 0.1856,
+        "t": 2.39
       }
     }
   ],
@@ -610,24 +597,24 @@
       "entry": "momentum-120",
       "filter": "above-200",
       "train": {
-        "n": 2663,
-        "avgR": 0.114,
-        "t": 4.62
+        "n": 2664,
+        "avgR": 0.1148,
+        "t": 4.65
       },
       "validate": {
-        "n": 1222,
-        "avgR": 0.1021,
-        "t": 2.79
+        "n": 1219,
+        "avgR": 0.108,
+        "t": 2.94
       },
       "sealed": {
         "n": 1326,
         "avgR": 0.0625,
         "t": 1.82,
-        "nullP95": 0.0672,
-        "nullMean": 0.0096,
-        "nullP05": -0.0526,
+        "nullP95": 0.0619,
+        "nullMean": 0.0055,
+        "nullP05": -0.0532,
         "nullTrades": 1330,
-        "beatsNull": false,
+        "beatsNull": true,
         "clearsBar": false,
         "passes": false
       }
@@ -642,17 +629,17 @@
         "t": 4.25
       },
       "validate": {
-        "n": 408,
-        "avgR": 0.187,
-        "t": 3.02
+        "n": 411,
+        "avgR": 0.1733,
+        "t": 2.8
       },
       "sealed": {
         "n": 457,
-        "avgR": 0.0758,
-        "t": 1.35,
-        "nullP95": 0.109,
-        "nullMean": 0.0166,
-        "nullP05": -0.0732,
+        "avgR": 0.0688,
+        "t": 1.22,
+        "nullP95": 0.1136,
+        "nullMean": 0.0233,
+        "nullP05": -0.0622,
         "nullTrades": 456,
         "beatsNull": false,
         "clearsBar": false,
@@ -664,22 +651,22 @@
       "entry": "momentum-120",
       "filter": "above-200",
       "train": {
-        "n": 1399,
-        "avgR": 0.1433,
-        "t": 4.18
+        "n": 1400,
+        "avgR": 0.1443,
+        "t": 4.2
       },
       "validate": {
-        "n": 640,
-        "avgR": 0.1238,
-        "t": 2.47
+        "n": 639,
+        "avgR": 0.1266,
+        "t": 2.53
       },
       "sealed": {
         "n": 689,
-        "avgR": 0.1241,
-        "t": 2.67,
-        "nullP95": 0.0984,
-        "nullMean": 0.012,
-        "nullP05": -0.0643,
+        "avgR": 0.1237,
+        "t": 2.66,
+        "nullP95": 0.0775,
+        "nullMean": 0.0072,
+        "nullP05": -0.0622,
         "nullTrades": 684,
         "beatsNull": true,
         "clearsBar": false,
@@ -691,22 +678,22 @@
       "entry": "momentum-120",
       "filter": "expanding",
       "train": {
-        "n": 856,
-        "avgR": 0.1645,
-        "t": 3.92
+        "n": 857,
+        "avgR": 0.166,
+        "t": 3.96
       },
       "validate": {
-        "n": 449,
-        "avgR": 0.0863,
-        "t": 1.59
+        "n": 450,
+        "avgR": 0.0843,
+        "t": 1.55
       },
       "sealed": {
-        "n": 434,
-        "avgR": 0.0316,
-        "t": 0.59,
-        "nullP95": 0.0923,
-        "nullMean": 0.0061,
-        "nullP05": -0.0858,
+        "n": 433,
+        "avgR": 0.03,
+        "t": 0.56,
+        "nullP95": 0.1081,
+        "nullMean": 0.0109,
+        "nullP05": -0.0754,
         "nullTrades": 437,
         "beatsNull": false,
         "clearsBar": false,
@@ -718,22 +705,22 @@
       "entry": "momentum-120",
       "filter": "none",
       "train": {
-        "n": 4035,
-        "avgR": 0.0762,
-        "t": 3.81
+        "n": 4036,
+        "avgR": 0.0767,
+        "t": 3.83
       },
       "validate": {
-        "n": 2000,
-        "avgR": 0.0421,
-        "t": 1.52
+        "n": 2001,
+        "avgR": 0.0458,
+        "t": 1.65
       },
       "sealed": {
         "n": 1943,
-        "avgR": 0.0343,
-        "t": 1.23,
-        "nullP95": 0.0623,
-        "nullMean": 0.0107,
-        "nullP05": -0.0338,
+        "avgR": 0.0346,
+        "t": 1.24,
+        "nullP95": 0.0455,
+        "nullMean": 0.0061,
+        "nullP05": -0.0362,
         "nullTrades": 1938,
         "beatsNull": false,
         "clearsBar": false,
@@ -750,18 +737,18 @@
         "t": 3.78
       },
       "validate": {
-        "n": 438,
-        "avgR": 0.1099,
-        "t": 1.98
+        "n": 443,
+        "avgR": 0.0994,
+        "t": 1.8
       },
       "sealed": {
-        "n": 441,
-        "avgR": -0.0005,
-        "t": -0.01,
-        "nullP95": 0.1079,
-        "nullMean": 0.0119,
-        "nullP05": -0.083,
-        "nullTrades": 437,
+        "n": 447,
+        "avgR": -0.0152,
+        "t": -0.28,
+        "nullP95": 0.0842,
+        "nullMean": 0.0129,
+        "nullP05": -0.0809,
+        "nullTrades": 456,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -778,16 +765,16 @@
       },
       "validate": {
         "n": 314,
-        "avgR": 0.1622,
-        "t": 2.41
+        "avgR": 0.174,
+        "t": 2.58
       },
       "sealed": {
         "n": 323,
-        "avgR": 0.0542,
-        "t": 0.84,
-        "nullP95": 0.1358,
-        "nullMean": 0.0212,
-        "nullP05": -0.0699,
+        "avgR": 0.0568,
+        "t": 0.88,
+        "nullP95": 0.123,
+        "nullMean": 0.0108,
+        "nullP05": -0.0774,
         "nullTrades": 323,
         "beatsNull": false,
         "clearsBar": false,
@@ -804,18 +791,45 @@
         "t": 3.67
       },
       "validate": {
-        "n": 437,
-        "avgR": 0.0669,
-        "t": 1.22
+        "n": 436,
+        "avgR": 0.0659,
+        "t": 1.2
       },
       "sealed": {
-        "n": 431,
-        "avgR": 0.0419,
-        "t": 0.76,
-        "nullP95": 0.0972,
-        "nullMean": 0.0089,
-        "nullP05": -0.0864,
+        "n": 433,
+        "avgR": 0.0381,
+        "t": 0.69,
+        "nullP95": 0.1019,
+        "nullMean": 0.003,
+        "nullP05": -0.0733,
         "nullTrades": 437,
+        "beatsNull": false,
+        "clearsBar": false,
+        "passes": false
+      }
+    },
+    {
+      "name": "momentum-60 × with-200 × SL4",
+      "entry": "momentum-60",
+      "filter": "with-200",
+      "train": {
+        "n": 853,
+        "avgR": 0.1465,
+        "t": 3.54
+      },
+      "validate": {
+        "n": 440,
+        "avgR": 0.0567,
+        "t": 1.05
+      },
+      "sealed": {
+        "n": 422,
+        "avgR": 0.0623,
+        "t": 1.12,
+        "nullP95": 0.1086,
+        "nullMean": 0.0085,
+        "nullP05": -0.085,
+        "nullTrades": 418,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -832,16 +846,16 @@
       },
       "validate": {
         "n": 277,
-        "avgR": 0.1007,
-        "t": 1.46
+        "avgR": 0.0985,
+        "t": 1.43
       },
       "sealed": {
-        "n": 292,
-        "avgR": 0.0407,
-        "t": 0.62,
-        "nullP95": 0.1224,
-        "nullMean": 0.0118,
-        "nullP05": -0.1015,
+        "n": 290,
+        "avgR": 0.0393,
+        "t": 0.59,
+        "nullP95": 0.137,
+        "nullMean": 0.0121,
+        "nullP05": -0.0994,
         "nullTrades": 285,
         "beatsNull": false,
         "clearsBar": false,
@@ -858,17 +872,17 @@
         "t": 3.17
       },
       "validate": {
-        "n": 369,
-        "avgR": 0.1537,
-        "t": 2.44
+        "n": 370,
+        "avgR": 0.1497,
+        "t": 2.38
       },
       "sealed": {
-        "n": 398,
-        "avgR": 0.0134,
-        "t": 0.22,
-        "nullP95": 0.0986,
-        "nullMean": 0.0122,
-        "nullP05": -0.0946,
+        "n": 399,
+        "avgR": 0.0101,
+        "t": 0.17,
+        "nullP95": 0.096,
+        "nullMean": 0.0077,
+        "nullP05": -0.0797,
         "nullTrades": 399,
         "beatsNull": false,
         "clearsBar": false,
@@ -885,17 +899,17 @@
         "t": 3.03
       },
       "validate": {
-        "n": 382,
-        "avgR": 0.1371,
-        "t": 2.3
+        "n": 387,
+        "avgR": 0.1367,
+        "t": 2.32
       },
       "sealed": {
-        "n": 388,
-        "avgR": 0.0435,
-        "t": 0.75,
-        "nullP95": 0.1081,
-        "nullMean": 0.0056,
-        "nullP05": -0.0948,
+        "n": 385,
+        "avgR": 0.066,
+        "t": 1.13,
+        "nullP95": 0.1166,
+        "nullMean": 0.0103,
+        "nullP05": -0.0716,
         "nullTrades": 380,
         "beatsNull": false,
         "clearsBar": false,
@@ -912,17 +926,17 @@
         "t": 3.02
       },
       "validate": {
-        "n": 907,
-        "avgR": 0.0669,
-        "t": 1.62
+        "n": 904,
+        "avgR": 0.0689,
+        "t": 1.67
       },
       "sealed": {
         "n": 987,
         "avgR": 0.0392,
         "t": 1,
-        "nullP95": 0.0722,
-        "nullMean": 0.0178,
-        "nullP05": -0.0453,
+        "nullP95": 0.082,
+        "nullMean": 0.011,
+        "nullP05": -0.0594,
         "nullTrades": 988,
         "beatsNull": false,
         "clearsBar": false,
@@ -934,22 +948,22 @@
       "entry": "momentum-60",
       "filter": "with-200",
       "train": {
-        "n": 1903,
-        "avgR": 0.0868,
-        "t": 2.98
+        "n": 1904,
+        "avgR": 0.0875,
+        "t": 3
       },
       "validate": {
-        "n": 925,
-        "avgR": 0.0486,
-        "t": 1.21
+        "n": 927,
+        "avgR": 0.0508,
+        "t": 1.27
       },
       "sealed": {
-        "n": 896,
-        "avgR": 0.0876,
-        "t": 2.18,
-        "nullP95": 0.0715,
-        "nullMean": 0.0111,
-        "nullP05": -0.0516,
+        "n": 893,
+        "avgR": 0.0901,
+        "t": 2.24,
+        "nullP95": 0.0731,
+        "nullMean": 0.0058,
+        "nullP05": -0.0521,
         "nullTrades": 893,
         "beatsNull": true,
         "clearsBar": false,
@@ -966,18 +980,18 @@
         "t": 2.9
       },
       "validate": {
-        "n": 418,
-        "avgR": 0.0629,
+        "n": 417,
+        "avgR": 0.0627,
         "t": 1.11
       },
       "sealed": {
-        "n": 408,
-        "avgR": 0.08,
-        "t": 1.45,
-        "nullP95": 0.0958,
-        "nullMean": 0.0117,
-        "nullP05": -0.0777,
-        "nullTrades": 399,
+        "n": 410,
+        "avgR": 0.0759,
+        "t": 1.38,
+        "nullP95": 0.0899,
+        "nullMean": -0.0016,
+        "nullP05": -0.0908,
+        "nullTrades": 418,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -988,22 +1002,22 @@
       "entry": "momentum-120",
       "filter": "none",
       "train": {
-        "n": 2029,
-        "avgR": 0.08,
-        "t": 2.85
+        "n": 2030,
+        "avgR": 0.0807,
+        "t": 2.87
       },
       "validate": {
-        "n": 991,
-        "avgR": 0.0494,
-        "t": 1.27
+        "n": 996,
+        "avgR": 0.0417,
+        "t": 1.07
       },
       "sealed": {
-        "n": 993,
-        "avgR": 0.0428,
-        "t": 1.12,
-        "nullP95": 0.0766,
-        "nullMean": 0.008,
-        "nullP05": -0.0526,
+        "n": 989,
+        "avgR": 0.0486,
+        "t": 1.26,
+        "nullP95": 0.064,
+        "nullMean": 0.0102,
+        "nullP05": -0.0507,
         "nullTrades": 988,
         "beatsNull": false,
         "clearsBar": false,
@@ -1021,16 +1035,16 @@
       },
       "validate": {
         "n": 441,
-        "avgR": 0.1049,
-        "t": 1.89
+        "avgR": 0.1003,
+        "t": 1.81
       },
       "sealed": {
-        "n": 433,
-        "avgR": 0.01,
-        "t": 0.18,
-        "nullP95": 0.0764,
-        "nullMean": 0.0045,
-        "nullP05": -0.0927,
+        "n": 436,
+        "avgR": 0.003,
+        "t": 0.05,
+        "nullP95": 0.0993,
+        "nullMean": 0.01,
+        "nullP05": -0.0732,
         "nullTrades": 437,
         "beatsNull": false,
         "clearsBar": false,
@@ -1047,17 +1061,17 @@
         "t": 2.7
       },
       "validate": {
-        "n": 613,
-        "avgR": 0.0988,
-        "t": 1.99
+        "n": 619,
+        "avgR": 0.0852,
+        "t": 1.73
       },
       "sealed": {
-        "n": 610,
-        "avgR": 0.0543,
-        "t": 1.14,
-        "nullP95": 0.0917,
-        "nullMean": 0.0144,
-        "nullP05": -0.0707,
+        "n": 609,
+        "avgR": 0.05,
+        "t": 1.04,
+        "nullP95": 0.1097,
+        "nullMean": 0.0195,
+        "nullP05": -0.0618,
         "nullTrades": 608,
         "beatsNull": false,
         "clearsBar": false,
@@ -1074,17 +1088,17 @@
         "t": 2.68
       },
       "validate": {
-        "n": 537,
-        "avgR": 0.0944,
-        "t": 1.79
+        "n": 540,
+        "avgR": 0.0902,
+        "t": 1.72
       },
       "sealed": {
         "n": 543,
-        "avgR": 0.0079,
-        "t": 0.16,
-        "nullP95": 0.0992,
-        "nullMean": 0.01,
-        "nullP05": -0.0856,
+        "avgR": 0.0076,
+        "t": 0.15,
+        "nullP95": 0.1027,
+        "nullMean": 0.0202,
+        "nullP05": -0.0538,
         "nullTrades": 551,
         "beatsNull": false,
         "clearsBar": false,
@@ -1107,13 +1121,13 @@
       },
       "sealed": {
         "n": 370,
-        "avgR": 0.1046,
+        "avgR": 0.1043,
         "t": 1.66,
-        "nullP95": 0.1148,
-        "nullMean": 0.0159,
-        "nullP05": -0.0974,
+        "nullP95": 0.1003,
+        "nullMean": 0.0169,
+        "nullP05": -0.0714,
         "nullTrades": 361,
-        "beatsNull": false,
+        "beatsNull": true,
         "clearsBar": false,
         "passes": false
       }
@@ -1123,22 +1137,22 @@
       "entry": "momentum-120",
       "filter": "with-200",
       "train": {
-        "n": 1974,
-        "avgR": 0.0739,
-        "t": 2.59
+        "n": 1975,
+        "avgR": 0.0746,
+        "t": 2.61
       },
       "validate": {
-        "n": 960,
-        "avgR": 0.0513,
-        "t": 1.29
+        "n": 963,
+        "avgR": 0.0465,
+        "t": 1.17
       },
       "sealed": {
-        "n": 952,
-        "avgR": 0.0582,
+        "n": 950,
+        "avgR": 0.0583,
         "t": 1.49,
-        "nullP95": 0.0697,
-        "nullMean": 0.0041,
-        "nullP05": -0.0545,
+        "nullP95": 0.0691,
+        "nullMean": 0.009,
+        "nullP05": -0.0618,
         "nullTrades": 950,
         "beatsNull": false,
         "clearsBar": false,
@@ -1156,18 +1170,18 @@
       },
       "validate": {
         "n": 322,
-        "avgR": 0.086,
-        "t": 1.3
+        "avgR": 0.0776,
+        "t": 1.17
       },
       "sealed": {
-        "n": 339,
-        "avgR": 0.1023,
-        "t": 1.61,
-        "nullP95": 0.1022,
-        "nullMean": 0.0066,
-        "nullP05": -0.0953,
+        "n": 338,
+        "avgR": 0.1161,
+        "t": 1.82,
+        "nullP95": 0.1191,
+        "nullMean": 0.0144,
+        "nullP05": -0.0859,
         "nullTrades": 342,
-        "beatsNull": true,
+        "beatsNull": false,
         "clearsBar": false,
         "passes": false
       }
@@ -1177,22 +1191,22 @@
       "entry": "momentum-120",
       "filter": "with-200",
       "train": {
-        "n": 3884,
-        "avgR": 0.0517,
-        "t": 2.55
+        "n": 3885,
+        "avgR": 0.0523,
+        "t": 2.58
       },
       "validate": {
-        "n": 1875,
-        "avgR": 0.044,
-        "t": 1.54
+        "n": 1877,
+        "avgR": 0.0474,
+        "t": 1.65
       },
       "sealed": {
         "n": 1886,
-        "avgR": 0.0379,
+        "avgR": 0.0381,
         "t": 1.34,
-        "nullP95": 0.0524,
-        "nullMean": 0.0102,
-        "nullP05": -0.0358,
+        "nullP95": 0.0533,
+        "nullMean": 0.01,
+        "nullP05": -0.035,
         "nullTrades": 1881,
         "beatsNull": false,
         "clearsBar": false,
@@ -1204,22 +1218,22 @@
       "entry": "donchian-20",
       "filter": "with-200",
       "train": {
-        "n": 1752,
-        "avgR": 0.0778,
-        "t": 2.55
+        "n": 1754,
+        "avgR": 0.0784,
+        "t": 2.57
       },
       "validate": {
-        "n": 787,
-        "avgR": 0.0839,
-        "t": 1.89
+        "n": 785,
+        "avgR": 0.0843,
+        "t": 1.9
       },
       "sealed": {
         "n": 775,
-        "avgR": 0.0926,
+        "avgR": 0.0927,
         "t": 2.08,
-        "nullP95": 0.0798,
-        "nullMean": 0.0086,
-        "nullP05": -0.0499,
+        "nullP95": 0.0804,
+        "nullMean": 0.0079,
+        "nullP05": -0.0716,
         "nullTrades": 779,
         "beatsNull": true,
         "clearsBar": false,
@@ -1236,45 +1250,18 @@
         "t": 2.36
       },
       "validate": {
-        "n": 602,
-        "avgR": 0.1171,
-        "t": 2.33
+        "n": 614,
+        "avgR": 0.0835,
+        "t": 1.69
       },
       "sealed": {
-        "n": 634,
-        "avgR": 0.0237,
-        "t": 0.5,
-        "nullP95": 0.0917,
-        "nullMean": 0.0166,
-        "nullP05": -0.0563,
-        "nullTrades": 627,
-        "beatsNull": false,
-        "clearsBar": false,
-        "passes": false
-      }
-    },
-    {
-      "name": "momentum-120 × against-200 × SL2.25",
-      "entry": "momentum-120",
-      "filter": "against-200",
-      "train": {
-        "n": 604,
-        "avgR": 0.1241,
-        "t": 2.34
-      },
-      "validate": {
-        "n": 337,
-        "avgR": 0.0993,
-        "t": 1.43
-      },
-      "sealed": {
-        "n": 328,
-        "avgR": -0.1383,
-        "t": -2.2,
-        "nullP95": 0.1284,
+        "n": 635,
+        "avgR": 0.0157,
+        "t": 0.33,
+        "nullP95": 0.0898,
         "nullMean": 0.0148,
-        "nullP05": -0.1045,
-        "nullTrades": 323,
+        "nullP05": -0.06,
+        "nullTrades": 627,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -1285,23 +1272,77 @@
       "entry": "rsi-trend",
       "filter": "above-200",
       "train": {
-        "n": 1898,
-        "avgR": 0.0664,
-        "t": 2.28
+        "n": 1899,
+        "avgR": 0.0675,
+        "t": 2.32
       },
       "validate": {
         "n": 839,
-        "avgR": 0.0799,
-        "t": 1.86
+        "avgR": 0.0829,
+        "t": 1.92
       },
       "sealed": {
-        "n": 981,
-        "avgR": 0.063,
-        "t": 1.6,
-        "nullP95": 0.0732,
-        "nullMean": 0.0116,
-        "nullP05": -0.0517,
+        "n": 980,
+        "avgR": 0.0627,
+        "t": 1.59,
+        "nullP95": 0.0741,
+        "nullMean": 0.0113,
+        "nullP05": -0.0469,
         "nullTrades": 988,
+        "beatsNull": false,
+        "clearsBar": false,
+        "passes": false
+      }
+    },
+    {
+      "name": "momentum-120 × against-200 × SL2.25",
+      "entry": "momentum-120",
+      "filter": "against-200",
+      "train": {
+        "n": 605,
+        "avgR": 0.1222,
+        "t": 2.31
+      },
+      "validate": {
+        "n": 339,
+        "avgR": 0.0978,
+        "t": 1.42
+      },
+      "sealed": {
+        "n": 328,
+        "avgR": -0.1371,
+        "t": -2.18,
+        "nullP95": 0.1225,
+        "nullMean": 0.0193,
+        "nullP05": -0.0767,
+        "nullTrades": 323,
+        "beatsNull": false,
+        "clearsBar": false,
+        "passes": false
+      }
+    },
+    {
+      "name": "momentum-120 × expanding × SL1.5",
+      "entry": "momentum-120",
+      "filter": "expanding",
+      "train": {
+        "n": 3574,
+        "avgR": 0.0456,
+        "t": 2.15
+      },
+      "validate": {
+        "n": 1758,
+        "avgR": 0.0518,
+        "t": 1.74
+      },
+      "sealed": {
+        "n": 1749,
+        "avgR": 0.019,
+        "t": 0.64,
+        "nullP95": 0.0594,
+        "nullMean": 0.0134,
+        "nullP05": -0.03,
+        "nullTrades": 1748,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -1323,11 +1364,11 @@
       },
       "sealed": {
         "n": 661,
-        "avgR": 0.0639,
+        "avgR": 0.0637,
         "t": 1.34,
-        "nullP95": 0.0893,
-        "nullMean": 0.0127,
-        "nullP05": -0.0601,
+        "nullP95": 0.0831,
+        "nullMean": 0.0094,
+        "nullP05": -0.0694,
         "nullTrades": 665,
         "beatsNull": false,
         "clearsBar": false,
@@ -1335,28 +1376,28 @@
       }
     },
     {
-      "name": "momentum-120 × expanding × SL1.5",
-      "entry": "momentum-120",
-      "filter": "expanding",
+      "name": "momentum-60 × with-200 × SL1.5",
+      "entry": "momentum-60",
+      "filter": "with-200",
       "train": {
-        "n": 3572,
-        "avgR": 0.0453,
+        "n": 3665,
+        "avgR": 0.0449,
         "t": 2.14
       },
       "validate": {
-        "n": 1761,
-        "avgR": 0.0498,
-        "t": 1.68
+        "n": 1769,
+        "avgR": 0.0453,
+        "t": 1.55
       },
       "sealed": {
-        "n": 1750,
-        "avgR": 0.0187,
-        "t": 0.63,
-        "nullP95": 0.0545,
-        "nullMean": 0.0136,
-        "nullP05": -0.0233,
+        "n": 1746,
+        "avgR": 0.0822,
+        "t": 2.79,
+        "nullP95": 0.059,
+        "nullMean": 0.0137,
+        "nullP05": -0.0364,
         "nullTrades": 1748,
-        "beatsNull": false,
+        "beatsNull": true,
         "clearsBar": false,
         "passes": false
       }
@@ -1371,46 +1412,19 @@
         "t": 2.12
       },
       "validate": {
-        "n": 829,
-        "avgR": 0.05,
-        "t": 1.17
+        "n": 832,
+        "avgR": 0.0462,
+        "t": 1.08
       },
       "sealed": {
-        "n": 799,
-        "avgR": 0.0068,
-        "t": 0.16,
-        "nullP95": 0.0666,
-        "nullMean": 0.0023,
-        "nullP05": -0.0688,
+        "n": 803,
+        "avgR": 0.0086,
+        "t": 0.2,
+        "nullP95": 0.0746,
+        "nullMean": 0.0102,
+        "nullP05": -0.0617,
         "nullTrades": 798,
         "beatsNull": false,
-        "clearsBar": false,
-        "passes": false
-      }
-    },
-    {
-      "name": "momentum-60 × with-200 × SL1.5",
-      "entry": "momentum-60",
-      "filter": "with-200",
-      "train": {
-        "n": 3664,
-        "avgR": 0.0443,
-        "t": 2.11
-      },
-      "validate": {
-        "n": 1764,
-        "avgR": 0.0428,
-        "t": 1.46
-      },
-      "sealed": {
-        "n": 1746,
-        "avgR": 0.081,
-        "t": 2.75,
-        "nullP95": 0.0586,
-        "nullMean": 0.0112,
-        "nullP05": -0.0364,
-        "nullTrades": 1748,
-        "beatsNull": true,
         "clearsBar": false,
         "passes": false
       }
@@ -1425,17 +1439,17 @@
         "t": 2.03
       },
       "validate": {
-        "n": 589,
-        "avgR": 0.1006,
-        "t": 1.96
+        "n": 592,
+        "avgR": 0.0964,
+        "t": 1.88
       },
       "sealed": {
-        "n": 598,
-        "avgR": 0.063,
-        "t": 1.27,
-        "nullP95": 0.0958,
-        "nullMean": 0.0208,
-        "nullP05": -0.0616,
+        "n": 596,
+        "avgR": 0.0647,
+        "t": 1.3,
+        "nullP95": 0.0973,
+        "nullMean": 0.0174,
+        "nullP05": -0.0622,
         "nullTrades": 589,
         "beatsNull": false,
         "clearsBar": false,
@@ -1453,16 +1467,16 @@
       },
       "validate": {
         "n": 262,
-        "avgR": 0.1004,
-        "t": 1.44
+        "avgR": 0.0958,
+        "t": 1.38
       },
       "sealed": {
-        "n": 276,
-        "avgR": 0.0325,
-        "t": 0.49,
-        "nullP95": 0.1113,
-        "nullMean": 0.0167,
-        "nullP05": -0.0991,
+        "n": 277,
+        "avgR": 0.0213,
+        "t": 0.32,
+        "nullP95": 0.0946,
+        "nullMean": 0.0016,
+        "nullP05": -0.1038,
         "nullTrades": 285,
         "beatsNull": false,
         "clearsBar": false,
@@ -1479,72 +1493,18 @@
         "t": 2.01
       },
       "validate": {
-        "n": 308,
-        "avgR": 0.0758,
-        "t": 1.14
+        "n": 309,
+        "avgR": 0.0828,
+        "t": 1.25
       },
       "sealed": {
-        "n": 289,
-        "avgR": -0.0056,
-        "t": -0.09,
-        "nullP95": 0.1288,
-        "nullMean": 0.0135,
-        "nullP05": -0.0995,
+        "n": 291,
+        "avgR": -0.0075,
+        "t": -0.11,
+        "nullP95": 0.1116,
+        "nullMean": 0.0061,
+        "nullP05": -0.0924,
         "nullTrades": 285,
-        "beatsNull": false,
-        "clearsBar": false,
-        "passes": false
-      }
-    },
-    {
-      "name": "rsi-trend × contracting × SL4",
-      "entry": "rsi-trend",
-      "filter": "contracting",
-      "train": {
-        "n": 752,
-        "avgR": 0.0842,
-        "t": 1.93
-      },
-      "validate": {
-        "n": 375,
-        "avgR": 0.06,
-        "t": 1.02
-      },
-      "sealed": {
-        "n": 377,
-        "avgR": 0.0643,
-        "t": 1.09,
-        "nullP95": 0.1134,
-        "nullMean": 0.0032,
-        "nullP05": -0.093,
-        "nullTrades": 380,
-        "beatsNull": false,
-        "clearsBar": false,
-        "passes": false
-      }
-    },
-    {
-      "name": "donchian-20 × none × SL1.5",
-      "entry": "donchian-20",
-      "filter": "none",
-      "train": {
-        "n": 2202,
-        "avgR": 0.0517,
-        "t": 1.92
-      },
-      "validate": {
-        "n": 1011,
-        "avgR": 0.047,
-        "t": 1.22
-      },
-      "sealed": {
-        "n": 974,
-        "avgR": 0.0601,
-        "t": 1.52,
-        "nullP95": 0.0716,
-        "nullMean": 0.005,
-        "nullP05": -0.0625,
-        "nullTrades": 969,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -1560,18 +1520,45 @@
         "t": 1.91
       },
       "validate": {
-        "n": 227,
-        "avgR": 0.0962,
-        "t": 1.16
+        "n": 226,
+        "avgR": 0.1011,
+        "t": 1.22
       },
       "sealed": {
-        "n": 230,
-        "avgR": 0.0566,
+        "n": 231,
+        "avgR": 0.0563,
         "t": 0.73,
-        "nullP95": 0.1401,
-        "nullMean": 0.0142,
-        "nullP05": -0.092,
+        "nullP95": 0.1536,
+        "nullMean": 0.0146,
+        "nullP05": -0.1227,
         "nullTrades": 228,
+        "beatsNull": false,
+        "clearsBar": false,
+        "passes": false
+      }
+    },
+    {
+      "name": "donchian-20 × none × SL1.5",
+      "entry": "donchian-20",
+      "filter": "none",
+      "train": {
+        "n": 2203,
+        "avgR": 0.0512,
+        "t": 1.9
+      },
+      "validate": {
+        "n": 1009,
+        "avgR": 0.0473,
+        "t": 1.23
+      },
+      "sealed": {
+        "n": 974,
+        "avgR": 0.0602,
+        "t": 1.53,
+        "nullP95": 0.0888,
+        "nullMean": 0.0189,
+        "nullP05": -0.0358,
+        "nullTrades": 969,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -1587,17 +1574,17 @@
         "t": 1.82
       },
       "validate": {
-        "n": 558,
-        "avgR": 0.0586,
-        "t": 1.12
+        "n": 561,
+        "avgR": 0.0545,
+        "t": 1.04
       },
       "sealed": {
-        "n": 625,
-        "avgR": 0.0706,
-        "t": 1.44,
-        "nullP95": 0.0819,
-        "nullMean": 0.0078,
-        "nullP05": -0.0706,
+        "n": 624,
+        "avgR": 0.0698,
+        "t": 1.42,
+        "nullP95": 0.0862,
+        "nullMean": 0.0123,
+        "nullP05": -0.0597,
         "nullTrades": 627,
         "beatsNull": false,
         "clearsBar": false,
@@ -1620,11 +1607,11 @@
       },
       "sealed": {
         "n": 443,
-        "avgR": -0.0762,
+        "avgR": -0.0763,
         "t": -1.36,
-        "nullP95": 0.0972,
-        "nullMean": 0.0037,
-        "nullP05": -0.0847,
+        "nullP95": 0.1025,
+        "nullMean": 0.0065,
+        "nullP05": -0.0915,
         "nullTrades": 437,
         "beatsNull": false,
         "clearsBar": false,
@@ -1641,45 +1628,18 @@
         "t": 1.74
       },
       "validate": {
-        "n": 258,
-        "avgR": 0.1244,
-        "t": 1.81
-      },
-      "sealed": {
-        "n": 250,
-        "avgR": -0.1397,
-        "t": -2.24,
-        "nullP95": 0.1172,
-        "nullMean": -0.0014,
-        "nullP05": -0.114,
-        "nullTrades": 247,
-        "beatsNull": false,
-        "clearsBar": false,
-        "passes": false
-      }
-    },
-    {
-      "name": "momentum-120 × vol-low × SL3",
-      "entry": "momentum-120",
-      "filter": "vol-low",
-      "train": {
-        "n": 718,
-        "avgR": 0.0785,
+        "n": 259,
+        "avgR": 0.1155,
         "t": 1.68
       },
-      "validate": {
-        "n": 423,
-        "avgR": 0.0598,
-        "t": 1.01
-      },
       "sealed": {
-        "n": 364,
-        "avgR": 0.0369,
-        "t": 0.6,
-        "nullP95": 0.1067,
-        "nullMean": 0.0051,
-        "nullP05": -0.0917,
-        "nullTrades": 361,
+        "n": 249,
+        "avgR": -0.1341,
+        "t": -2.14,
+        "nullP95": 0.1372,
+        "nullMean": 0.0174,
+        "nullP05": -0.0947,
+        "nullTrades": 247,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -1690,22 +1650,22 @@
       "entry": "momentum-120",
       "filter": "against-200",
       "train": {
-        "n": 459,
-        "avgR": 0.0897,
-        "t": 1.53
+        "n": 460,
+        "avgR": 0.0903,
+        "t": 1.54
       },
       "validate": {
         "n": 245,
-        "avgR": 0.1804,
-        "t": 2.33
+        "avgR": 0.1856,
+        "t": 2.39
       },
       "sealed": {
         "n": 252,
-        "avgR": -0.1632,
-        "t": -2.39,
-        "nullP95": 0.1282,
-        "nullMean": 0.0079,
-        "nullP05": -0.1173,
+        "avgR": -0.1626,
+        "t": -2.38,
+        "nullP95": 0.1655,
+        "nullMean": 0.0247,
+        "nullP05": -0.1011,
         "nullTrades": 247,
         "beatsNull": false,
         "clearsBar": false,
@@ -1714,6 +1674,6 @@
     }
   ],
   "passed": [],
-  "verdict": "Nothing cleared. 288 combinations tested, 41 repeated on validation, 41 reached the sealed set, 0 passed it. On this evidence no combination here earns a place in the signal path.",
+  "verdict": "Nothing cleared. 288 combinations tested, 40 repeated on validation, 40 reached the sealed set, 0 passed it. On this evidence no combination here earns a place in the signal path.",
   "timeframe": "daily"
 }
