@@ -37,7 +37,8 @@ checker). The study estimated the full rebuild in **months**, not days. The foun
 
 ## Stage 1 — A clock that keeps time
 
-- [ ] Cloudflare cron Worker: dispatches the engine job every 15 minutes, re-runs one that failed or is late, and writes a heartbeat that cannot be faked (the current /api/cron-heartbeat accepts anyone's POST and is cached per data centre).
+- [x] **Started 16 Dec:** `engine-clock/` (Worker `forexsight-clock`, personal account, free) asks the site to scan and check open trades every 15 minutes. First tick proven at 19:30:20 UTC: its own log read `check-signals:200 2250ms tp-monitor:200 137ms`, and /api/cron-heartbeat showed it from London. The heartbeat moved from the per-data-centre cache to KV, which is why the old clock always looked dead.
+- [ ] Still to do: dispatch the GitHub engine job too (needs the token below), re-run a job that failed or is late, and stop strangers posting a fake heartbeat (it still accepts anyone's POST).
 - [ ] **Owner:** create a fine-grained GitHub token (this repo only, "Actions: read and write") and paste it into the Worker's secret. Click-by-click steps will be given.
 - [ ] The page shows "Engine last ran N min ago" from the heartbeat, and turns amber or red when late. A frozen engine never shows as fresh.
 - Proof: 24 hours of runs at 15-minute spacing (count them). Control: disable the Worker, and the page must show "late" within 30 minutes.
