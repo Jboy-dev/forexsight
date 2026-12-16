@@ -38,17 +38,18 @@ checker). The study estimated the full rebuild in **months**, not days. The foun
 ## Stage 1 — A clock that keeps time
 
 - [x] **Started 16 Dec:** `engine-clock/` (Worker `forexsight-clock`, personal account, free) asks the site to scan and check open trades every 15 minutes. First tick proven at 19:30:20 UTC: its own log read `check-signals:200 2250ms tp-monitor:200 137ms`, and /api/cron-heartbeat showed it from London. The heartbeat moved from the per-data-centre cache to KV, which is why the old clock always looked dead.
-- [ ] Still to do: dispatch the GitHub engine job too (needs the token below), re-run a job that failed or is late, and stop strangers posting a fake heartbeat (it still accepts anyone's POST).
-- [ ] **Owner:** create a fine-grained GitHub token (this repo only, "Actions: read and write") and paste it into the Worker's secret. Click-by-click steps will be given.
-- [ ] The page shows "Engine last ran N min ago" from the heartbeat, and turns amber or red when late. A frozen engine never shows as fresh.
+- [x] Heartbeat cannot be faked: it needs the CLOCK_KEY secret and fails closed. Live: a forged POST got 401; the 20:30:20 signed beat was accepted. Five beats were exactly 15 minutes apart, 19:30–20:30.
+- [x] Restarting late jobs is built (engine-clock/dispatch.js, tested). It is OFF until the owner adds GH_TOKEN; the heartbeat currently reports "no GH_TOKEN — restarting late jobs is off".
+- [ ] **Owner (waiting):** create a fine-grained GitHub token (this repo only, "Actions: read and write") and paste it into the Worker's secret. Click-by-click steps will be given.
+- [x] The page shows "Engine ran N m ago · runs every 15 minutes" under Live signals (seen on a phone-sized screen), amber after two missed runs, red after eight, "no heartbeat" if unreadable.
 - Proof: 24 hours of runs at 15-minute spacing (count them). Control: disable the Worker, and the page must show "late" within 30 minutes.
 
 ## Stage 2 — One engine, one writer
 
 - [ ] Today up to three things write the signal feed: check-signals when the page opens, the old cron worker, and the offline generator. Three things also send pushes. Make it one job with a GitHub concurrency lock.
-- [ ] Atomic saves with a `.bak`, the Quorum store pattern.
-- [ ] Never publish an empty or invalid feed over a good one. Today an empty feed passes validation and gets committed.
-- [ ] A research step that crashes must not throw away fresh signals. Today it does (watch-offset.yml).
+- [x] Atomic saves with a `.bak` (tools/_atomic.mjs) for both feed writers. Other tools still write directly; convert them as they are touched.
+- [x] tools/feed-gate.mjs runs before every save: it refuses a torn, invalid, OLDER, or empty-because-broken feed and keeps a true empty one. Proven on GitHub, run 49895818075: "feed-gate: KEEP — 10 signal(s), valid" (scanned 19, faults 0).
+- [x] The save step in both jobs runs even when a research step crashed (`if: !cancelled()`); the job still shows as failed.
 
 ## Stage 3 — Data that does not break
 
