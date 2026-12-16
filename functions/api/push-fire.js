@@ -11,8 +11,8 @@
 //     "vibrate": [60, 40, 60, 40, 60]          (optional)
 //   }
 //
-// Requires CRON_KEY env var to authenticate (so random people can't fire
-// arbitrary pushes to your subscribers).
+// Requires the PUSH_KEY secret, sent as the x-push-key header. With no
+// PUSH_KEY configured it refuses everything (503) rather than sending to anyone.
 
 import { sendPush } from './_push-lib.js';
 
@@ -27,11 +27,17 @@ export async function onRequest(context) {
   if (request.method !== 'POST') return bad('POST only', 405);
   if (!env.TRADES_KV) return bad('KV not bound', 500);
 
-  // Auth: same key as check-signals cron
-  const auth = request.headers.get('x-cron-key') || new URL(request.url).searchParams.get('key');
-  if (env.CRON_KEY && auth !== env.CRON_KEY) {
-    return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401 });
-  }
+  // Auth. Until 16 Dec 2026 this read `if (env.CRON_KEY && auth !== env.CRON_KEY)`
+  // and CRON_KEY was never set, so the check was skipped entirely: anyone on the
+  // internet could POST a title and every subscriber's phone would show it
+  // (probed that day with a payload that could not send — the reply was
+  // "payload must include title", not 401). It now fails CLOSED: with no
+  // PUSH_KEY configured, nothing is sent at all. Its own name, not CRON_KEY,
+  // because setting CRON_KEY also locks /api/check-signals, which the page calls
+  // without a key. Header only: a ?key= in a URL ends up in logs.
+  const want = env.PUSH_KEY;
+  if (!want) return bad('push sending is locked: no PUSH_KEY is configured on this site', 503);
+  if (request.headers.get('x-push-key') !== want) return bad('unauthorized', 401);
 
   let payload;
   try { payload = await request.json(); }

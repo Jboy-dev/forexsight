@@ -85,10 +85,12 @@ jobs:
           # loser. Its FX prices were rounded to 2dp on 5dp pairs (the v401
           # bug, fixed here, still live there).
           #
-          # preview runs current code, so it goes first. justice stays as a
+          # forexsight.pages.dev (personal account, since 16 Dec 2026) is the
+          # live home and goes first. preview (university account) is frozen
+          # at the last code deployed there and comes second. justice stays as a
           # backstop, but nothing from either is trusted without passing
           # tools/validate-signals.mjs below.
-          BASES="https://forexsight-preview.pages.dev https://forexsight-justice.pages.dev"
+          BASES="https://forexsight.pages.dev https://forexsight-preview.pages.dev https://forexsight-justice.pages.dev"
           ENDPOINTS="latest-signals shadow-tracker self-trust conditions-score algo-read setup-radar"
           OK_COUNT=0
           FAIL_LIST=""
@@ -258,6 +260,9 @@ jobs:
       - name: Push new signals
         run: node tools/push-new-signals.mjs
         continue-on-error: true
+        env:
+          # Must equal the PUSH_KEY secret on the Cloudflare Pages project.
+          PUSH_KEY: ${{ secrets.PUSH_KEY }}
 
       # Conversion rates for the money figures. P&L lands in each instrument's
       # quote currency; without these a USD/JPY result shown as pounds is out by

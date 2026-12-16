@@ -13,8 +13,15 @@
  */
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 
-const ENDPOINT = process.env.PUSH_ENDPOINT || 'https://forexsight-preview.pages.dev/api/push-fire';
+const ENDPOINT = process.env.PUSH_ENDPOINT || 'https://forexsight.pages.dev/api/push-fire';
 const SEEN = 'data/push-sent.json';
+// /api/push-fire refuses anything without this key (it used to accept anyone).
+// No key, no send — and nothing is marked as sent, so nothing is lost.
+const PUSH_KEY = process.env.PUSH_KEY || '';
+// Only signals detected in the last two hours are announced. Without this, the
+// first run after the key is set (or after an outage) would buzz the phone with
+// setups that were published long ago.
+const FRESH_MS = 2 * 3600e3;
 
 const feed = (() => {
   try { return JSON.parse(readFileSync('data/latest-signals.json', 'utf8')); } catch { return null; }
@@ -27,7 +34,12 @@ if (!Array.isArray(sent)) sent = [];
 const seen = new Set(sent);
 
 const key = (s) => [s.pair, s.direction, s.detectedAt || '', s.entry].join('|');
-const fresh = feed.signals.filter(s => !seen.has(key(s)));
+const born = (s) => Date.parse(s.detectedAt || '');
+const fresh = feed.signals.filter(s => !seen.has(key(s)) && isFinite(born(s)) && Date.now() - born(s) < FRESH_MS);
+if (!PUSH_KEY) {
+  console.log(`push: PUSH_KEY is not set, so nothing was sent (${fresh.length} new signal(s) waiting)`);
+  process.exit(0);
+}
 
 if (!fresh.length) {
   console.log(`push: ${feed.signals.length} signal(s) in the feed, none new since the last run`);
@@ -49,7 +61,7 @@ for (const s of fresh.slice(0, 3)) {          // never more than three at once
   try {
     const res = await fetch(ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-push-key': PUSH_KEY },
       body: JSON.stringify({
         title: `${s.pair} ${String(s.direction).toUpperCase()}`,
         body,
@@ -59,10 +71,11 @@ for (const s of fresh.slice(0, 3)) {          // never more than three at once
       }),
     });
     const txt = await res.text();
-    if (res.ok) { ok++; console.log(`  sent ${s.pair} ${s.direction} — ${txt.slice(0, 90)}`); }
+    // Marked as sent only when it WAS sent. It used to be marked either way, so
+    // one failed request meant that signal was never announced at all.
+    if (res.ok) { ok++; seen.add(key(s)); console.log(`  sent ${s.pair} ${s.direction} — ${txt.slice(0, 90)}`); }
     else { failed++; console.log(`  FAILED ${s.pair}: HTTP ${res.status} ${txt.slice(0, 90)}`); }
   } catch (e) { failed++; console.log(`  FAILED ${s.pair}: ${e.message}`); }
-  seen.add(key(s));
 }
 
 // Keep the memory bounded; a few hundred keys is ample.

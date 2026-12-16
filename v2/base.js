@@ -2729,9 +2729,8 @@ function renderChrome() {
     : 'feed unreadable';
 
   el('foot').innerHTML = `
-    <p>This is <strong>base II</strong>, a rebuilt front end running beside the original at
-      <a href="/">forexsight-preview.pages.dev</a>. Both read the same published files, so the
-      numbers cannot disagree — only the presentation differs.</p>
+    <p>This is <strong>base II</strong>, at <a href="/">forexsight.pages.dev</a>. It reads the same
+      published files as every older copy, so the numbers cannot disagree — only the presentation differs.</p>
     <p style="margin-top:8px">Every figure here is read from <code>${esc(FILES.join('.json, '))}.json</code>.
       Where a measurement does not exist, this page says so instead of printing a zero.
       Nothing on this page is a promise about future results.</p>

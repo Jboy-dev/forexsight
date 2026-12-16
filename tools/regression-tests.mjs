@@ -2317,5 +2317,90 @@ t('History opens on everything, whatever was tapped last time', () => {
 });
 
 
+/* ───── 16 Dec 2026: the push door was open. /api/push-fire checked a key only
+   `if (env.CRON_KEY && …)`, CRON_KEY was never set, so anyone could make every
+   subscriber's phone show any text. These RUN the function and the sender. ───── */
+
+t('push-fire refuses everyone until a key is configured, and only takes it from a header', () => {
+  const script = `
+    const m = await import(${JSON.stringify(process.cwd() + '/functions/api/push-fire.js')});
+    let listed = 0;
+    const kv = { list: async () => { listed++; return { keys: [] }; }, get: async () => null, delete: async () => {} };
+    const call = async (env, headers = {}, url = 'https://x.test/api/push-fire') => {
+      const r = await m.onRequest({ request: new Request(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ title: 'planted' }) }), env: { TRADES_KV: kv, ...env } });
+      return r.status;
+    };
+    const out = {
+      noKey:     await call({}),
+      cronOnly:  await call({ CRON_KEY: 'c' }, { 'x-cron-key': 'c' }),
+      wrong:     await call({ PUSH_KEY: 'k' }, { 'x-push-key': 'nope' }),
+      query:     await call({ PUSH_KEY: 'k' }, {}, 'https://x.test/api/push-fire?key=k'),
+      listedBeforeControl: listed,
+      right:     await call({ PUSH_KEY: 'k' }, { 'x-push-key': 'k' }),
+      listedAfter: listed,
+    };
+    console.log(JSON.stringify(out));`;
+  let o;
+  const tmp = require_os();
+  const f = `${tmp.mkdtemp()}/probe.mjs`;
+  tmp.write(f, script);
+  try { o = JSON.parse(execSync(`node ${f}`, { encoding: 'utf8' }).trim().split('\n').pop()); }
+  catch (e) { return `could not run push-fire: ${e.message.split('\n')[0]}`; }
+  if (o.noKey !== 503) return `with no key configured push-fire answered ${o.noKey}, not 503 — it is open`;
+  if (o.cronOnly === 200) return 'CRON_KEY alone opens push-fire — setting it would also lock check-signals';
+  if (o.wrong !== 401) return `a wrong key got ${o.wrong}, not 401`;
+  if (o.query !== 401) return `a key in the URL got ${o.query} — keys in URLs end up in logs`;
+  if (o.listedBeforeControl !== 0) return 'a refused request still read the subscriber list';
+  // CONTROL: the right key must get through, or this test passes on a door that never opens.
+  if (o.right !== 200 || o.listedAfter !== 1) return `control failed: the right key got ${o.right}`;
+  return true;
+});
+
+t('the push sender sends nothing without a key, and marks a signal sent only when it was', () => {
+  const os = require_os();
+  const dir = os.mkdtemp();
+  const sig = { pair: 'EUR/USD', direction: 'BUY', entry: 1.1, sl: 1.09, tp1: 1.112, tp2: 1.12, tp3: 1.135, detectedAt: new Date().toISOString() };
+  const old = { ...sig, pair: 'GBP/USD', detectedAt: new Date(Date.now() - 5 * 3600e3).toISOString() };
+  os.write(`${dir}/data/latest-signals.json`, JSON.stringify({ signals: [sig, old] }));
+  os.write(`${dir}/data/push-sent.json`, '[]');
+  const tool = `${process.cwd()}/tools/push-new-signals.mjs`;
+  const run = (env) => execSync(`node ${tool}`, { cwd: dir, encoding: 'utf8', env: { PATH: process.env.PATH, ...env } });
+  const sent = () => JSON.parse(os.read(`${dir}/data/push-sent.json`));
+  // 1. No key: nothing sent, nothing marked.
+  const a = run({ PUSH_ENDPOINT: 'http://127.0.0.1:9/never' });
+  if (!/PUSH_KEY is not set/.test(a)) return 'with no key the sender did not say so';
+  if (sent().length) return 'with no key a signal was marked as sent';
+  // 2. Key, but the endpoint refuses the connection: still not marked.
+  run({ PUSH_KEY: 'k', PUSH_ENDPOINT: 'http://127.0.0.1:9/never' });
+  if (sent().length) return 'a send that failed was marked as sent, so it would never be announced';
+  // 3. CONTROL: a server that accepts. The fresh signal is marked; the 5-hour-old one is never sent.
+  const srv = os.spawnServer(`require('http').createServer((q,r)=>{let b='';q.on('data',c=>b+=c);q.on('end',()=>{r.end(q.headers['x-push-key']==='k'?'{"ok":true}':'');});}).listen(${os.port})`);
+  try {
+    execSync('sleep 0.6');
+    run({ PUSH_KEY: 'k', PUSH_ENDPOINT: `http://127.0.0.1:${os.port}/api/push-fire` });
+  } finally { srv.kill(); }
+  const s2 = sent();
+  if (!s2.some((k) => k.startsWith('EUR/USD|'))) return 'control failed: a successful send was not recorded';
+  if (s2.some((k) => k.startsWith('GBP/USD|'))) return 'a signal published five hours ago was announced as new';
+  return true;
+});
+
+
+// Small sync helpers for tests that need a scratch directory or a local server.
+import { mkdtempSync, mkdirSync, writeFileSync as _wfs } from 'fs';
+import { tmpdir } from 'os';
+import { spawn } from 'child_process';
+function require_os() {
+  const port = 40000 + Math.floor(Math.random() * 20000);
+  return {
+    port,
+    mkdtemp: () => mkdtempSync(tmpdir() + '/fs-test-'),
+    write: (f, txt) => { mkdirSync(f.slice(0, f.lastIndexOf('/')), { recursive: true }); _wfs(f, txt); },
+    read: (f) => readFileSync(f, 'utf8'),
+    spawnServer: (code) => spawn(process.execPath, ['-e', code], { stdio: 'ignore' }),
+  };
+}
+
+
 console.log(`\n  ${pass} passed, ${fail} failed, ${skip} skipped\n`);
 process.exit(fail ? 1 : 0);

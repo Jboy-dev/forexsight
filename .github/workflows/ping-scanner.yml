@@ -28,7 +28,7 @@ jobs:
       - name: Fire scan chain against BOTH URLs
         run: |
           set +e
-          for BASE in "https://forexsight-preview.pages.dev" "https://forexsight-justice.pages.dev"; do
+          for BASE in "https://forexsight.pages.dev" "https://forexsight-preview.pages.dev" "https://forexsight-justice.pages.dev"; do
             echo "▶ ${BASE}"
             # v434 — trimmed to the two endpoints that actually advance state.
             # check-signals already fans out to shadow-tracker, self-trust,
@@ -44,7 +44,7 @@ jobs:
       - name: Verify state (tolerant of non-JSON)
         run: |
           set +e
-          for BASE in "https://forexsight-preview.pages.dev" "https://forexsight-justice.pages.dev"; do
+          for BASE in "https://forexsight.pages.dev" "https://forexsight-preview.pages.dev" "https://forexsight-justice.pages.dev"; do
             echo "▶ ${BASE} state:"
             body=$(curl -sS "$BASE/api/state-audit" 2>/dev/null)
             if [ -z "$body" ]; then

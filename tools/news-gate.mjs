@@ -78,7 +78,7 @@ export async function fetchHighImpact() {
 // frequently answers when the origin will not.
 const SOURCES = [
   { name: 'faireconomy', url: FEED, pick: (j) => Array.isArray(j) ? j : null },
-  { name: 'app-calendar', url: 'https://forexsight-preview.pages.dev/api/calendar',
+  { name: 'app-calendar', url: 'https://forexsight.pages.dev/api/calendar',
     pick: (j) => Array.isArray(j?.events) ? j.events : null },
 ];
 
