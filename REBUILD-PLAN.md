@@ -95,9 +95,15 @@ checker). The study estimated the full rebuild in **months**, not days. The foun
   - the calculator rule order and the JPY pip hint;
   - SOL and XRP are missing from the order codes.
 
-## Stage 9 — Soak and hand-over
+## Stage 9 — Prove it by replay and forced failures, not by waiting
 
-- [ ] 7 days running with no help. Show this checklist with proof for every tick, and a reason for anything not done.
+The owner, 16 Dec: "just test it based on backtest; it shouldn't take two whole months of my time."
+- [ ] **Replay:** run years of past bars through the finished engine (grading, decisions, odds, learning), using held-out data the rules never saw. This takes minutes to hours, not weeks.
+- [ ] **Forced-failure drills**, each of which must recover with no help and show on the page: kill a run mid-save; corrupt a data file; cut the main price source; stop the timer; publish an empty feed.
+- [ ] **A 48-hour live check** (it replaces the 7-day soak). This is the one thing a replay cannot prove: that it keeps running on real days.
+- [ ] Show the checklist with proof for every tick, and a reason for anything not done.
+
+Revised estimate: about 2 to 4 weeks in total, most of it build work that needs nothing from the owner.
 
 ---
 
