@@ -1,10 +1,10 @@
 {
   "ok": true,
   "version": "v427-readiness-plus-performance",
-  "timestamp": "2026-12-16T15:16:56.555Z",
+  "timestamp": "2026-12-16T22:31:15.684Z",
   "trustScore": 100,
   "trustLabel": "System Readiness",
-  "performanceScore": 18,
+  "performanceScore": 71,
   "readiness": {
     "score": 100,
     "activeGates": 11,
@@ -87,22 +87,22 @@
   "components": {
     "filteredLive": {
       "label": "Filtered-tier WR (what you actually trade)",
-      "score": 0,
-      "weight": 0.35
+      "score": null,
+      "note": "insufficient data"
     },
     "recentAll": {
       "label": "Recent 20-signal momentum",
-      "score": 0,
-      "weight": 0.2
+      "score": null,
+      "note": "insufficient data"
     },
     "calibration": {
       "label": "Confidence calibration",
-      "score": 0,
-      "weight": 0.15
+      "score": null,
+      "note": "insufficient data"
     },
     "activeQuality": {
       "label": "Live setup quality",
-      "score": 50,
+      "score": 64,
       "weight": 0.2
     },
     "selectivity": {
@@ -113,61 +113,31 @@
   },
   "filteredTier": {
     "note": "What you actually trade — tier=best/platinum/elite or 2+ strategies",
-    "resolvedSignals": 20,
-    "lifetimeWinRate": 25,
-    "recentWinRate": 27
+    "resolvedSignals": 0,
+    "lifetimeWinRate": null,
+    "recentWinRate": null
   },
   "allTier": {
     "note": "All resolved signals including lower tiers",
-    "totalResolved": 20,
-    "lifetimeWinRate": 25,
-    "recentWindowSize": 20,
-    "recentWinRate": 25
+    "totalResolved": 0,
+    "lifetimeWinRate": null,
+    "recentWindowSize": 0,
+    "recentWinRate": null
   },
   "activeQuality": {
-    "signalCount": 0,
-    "note": "No active signals — system holding cash (neutral)",
-    "score": 50
+    "signalCount": 10,
+    "avgConfidence": 75,
+    "avgStrategies": 3,
+    "avgRR": 3.5,
+    "score": 64
   },
   "selectivity": {
     "note": "candidate count unavailable — assuming baseline strict filter",
     "score": 85
   },
-  "calibration": {
-    "accuracyPct": 0,
-    "meanErrorPts": 59.8,
-    "buckets": {
-      "60-70": {
-        "samples": 1,
-        "note": "too few samples"
-      },
-      "70-80": {
-        "samples": 3,
-        "winRate": 0,
-        "expected": 75,
-        "error": 75
-      },
-      "80-90": {
-        "samples": 8,
-        "winRate": 25,
-        "expected": 85,
-        "error": 60
-      },
-      "90+": {
-        "samples": 8,
-        "winRate": 38,
-        "expected": 92,
-        "error": 54
-      }
-    }
-  },
+  "calibration": null,
   "historicalBacktest": {
-    "note": "INFORMATIONAL ONLY — raw strategy without filters. Not in trust score.",
-    "totalYearsCovered": 30.1,
-    "totalSignals": 1371,
-    "wins": 435,
-    "losses": 935,
-    "winRate": 32
+    "note": "not yet computed — running in background"
   },
   "interpretation": "VERY HIGH TRUST — filtered signals calibrated & outperforming"
 }
