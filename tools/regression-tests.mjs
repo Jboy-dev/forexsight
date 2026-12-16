@@ -2386,6 +2386,38 @@ t('the push sender sends nothing without a key, and marks a signal sent only whe
 });
 
 
+t('a heartbeat posted in one data centre can be read from any other', () => {
+  // The Cache API is per data centre, so a beat kept there was invisible to a
+  // reader anywhere else. This runs the endpoint with NO Cache API at all (as a
+  // different city would see it): only shared storage can pass.
+  const script = `
+    const m = await import(${JSON.stringify(process.cwd() + '/functions/api/cron-heartbeat.js')});
+    const store = new Map();
+    const kv = { get: async (k, t) => store.has(k) ? (t === 'json' ? JSON.parse(store.get(k)) : store.get(k)) : null,
+                 put: async (k, v) => { store.set(k, v); } };
+    globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
+    const call = async (method, body) => (await m.onRequest({ request: new Request('https://x.test/api/cron-heartbeat', { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body) }), env: { TRADES_KV: kv } })).json();
+    const before = await call('GET');
+    await call('POST', { ts: Date.now() - 60e3, source: 'forexsight-clock', results: [{ path: '/api/check-signals', status: 200 }] });
+    await call('POST', { ts: Date.now(), source: 'forexsight-clock', results: [{ path: '/api/check-signals', status: 200 }] });
+    const after = await call('GET');
+    console.log(JSON.stringify({ before, after }));`;
+  const tmp = require_os();
+  const f = `${tmp.mkdtemp()}/hb.mjs`;
+  tmp.write(f, script);
+  let o;
+  try { o = JSON.parse(execSync(`node ${f}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n').pop()); }
+  catch (e) { return `could not run cron-heartbeat: ${e.message.split('\n')[0]}`; }
+  // CONTROL: before any beat it must NOT claim the clock is running.
+  if (o.before.isFresh || o.before.lastFired) return 'it reported a heartbeat before any was sent';
+  if (!o.after.lastFired) return 'a posted heartbeat could not be read back from another data centre';
+  if (!o.after.isFresh) return 'a beat from moments ago was reported as stale';
+  if ((o.after.history || []).length !== 2) return `history kept ${(o.after.history || []).length} beats, not 2`;
+  if (o.after.source !== 'forexsight-clock') return 'the beat lost its source';
+  return true;
+});
+
+
 // Small sync helpers for tests that need a scratch directory or a local server.
 import { mkdtempSync, mkdirSync, writeFileSync as _wfs } from 'fs';
 import { tmpdir } from 'os';

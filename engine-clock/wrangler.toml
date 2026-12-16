@@ -1,0 +1,21 @@
+# The engine's clock. Runs on the owner's PERSONAL Cloudflare account (main
+# Gmail, 9a9b8083...), free plan. Every 15 minutes it asks the live site to
+# scan and to check open trades, then records a heartbeat so the page can show
+# when the engine last ran. Without it, the site only scanned while someone had
+# the page open (GitHub's own schedule ran 13 times in 7 days instead of 336).
+#
+# Why 15 minutes and only two calls: the free KV allowance is 1,000 writes a
+# day. One scan writes several keys, and check-signals already runs the
+# shadow tracker, trust and chart checks itself; firing those separately
+# every 5 minutes (the old preview clock) would spend the allowance by midday.
+name = "forexsight-clock"
+main = "index.js"
+compatibility_date = "2025-01-01"
+account_id = "9a9b8083d1bc82a47213b8a9cd7a9a33"
+workers_dev = false   # no public URL: nobody can trigger it but the schedule
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+TARGET_BASE = "https://forexsight.pages.dev"
