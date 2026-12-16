@@ -1,33 +1,38 @@
 {
   "ok": true,
   "version": "v379-setup-radar",
-  "timestamp": "2026-12-16T14:54:33.395Z",
+  "timestamp": "2026-12-16T15:16:58.572Z",
   "scanned": 15,
-  "setupsFound": 3,
+  "setupsFound": 4,
   "passedMainGate": 0,
-  "heldBackButValid": 3,
+  "heldBackButValid": 4,
   "minStrengthFilter": 30,
   "radar": [
     {
-      "pair": "NAS100",
+      "pair": "BTC/USD",
       "direction": "SELL",
       "confidence": 81,
-      "strength": 87,
+      "strength": 80,
       "verdict": "STRONG SHORT — 81% conviction",
-      "timeHorizon": "30 min",
-      "entry": 25935.7,
-      "sl": 26091.3,
-      "tp1": 25548.6,
-      "tp3": 24580.8,
-      "slPips": 156,
-      "tp1Pips": 387,
-      "tp3Pips": 1355,
-      "rrTP1": 2.49,
-      "rrTP3": 8.71,
+      "timeHorizon": "2-4 hours",
+      "entry": 43162.2,
+      "sl": 44025.44,
+      "tp1": 42131.33,
+      "tp3": 39554.14,
+      "slPips": 863,
+      "tp1Pips": 1031,
+      "tp3Pips": 3608,
+      "rrTP1": 1.19,
+      "rrTP3": 4.18,
       "passedMainGate": false,
       "mainTier": null,
-      "heldBackReason": "ADX 16 < 20 (choppy)",
+      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
       "topFactors": [
+        {
+          "name": "Correlation basket supports SELL (100/100)",
+          "weight": 25,
+          "note": ""
+        },
         {
           "name": "Higher timeframe (4H) trend DOWN",
           "weight": 20,
@@ -47,36 +52,31 @@
           "name": "MACD histogram negative (bearish momentum)",
           "weight": 15,
           "note": ""
-        },
-        {
-          "name": "RSI 42.5 — bearish momentum zone",
-          "weight": 10,
-          "note": ""
         }
       ],
       "bullVsBear": {
-        "bull": 0,
-        "bear": 75,
-        "marginPct": 100
+        "bull": 15,
+        "bear": 110,
+        "marginPct": 76
       },
-      "reasoning": "Weighted consensus favors SHORT with 81% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH); Price < EMA20 < EMA50 (bearish stack). HTF down. Structure downtrend. Manage risk with the levels below."
+      "reasoning": "Weighted consensus favors SHORT with 81% conviction. Top drivers: Correlation basket supports SELL (100/100); Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH). HTF down. Structure downtrend. Manage risk with the levels below."
     },
     {
-      "pair": "US30",
+      "pair": "SPX500",
       "direction": "SELL",
-      "confidence": 61,
-      "strength": 59,
-      "verdict": "WEAK SHORT — 61% conviction",
+      "confidence": 70,
+      "strength": 79,
+      "verdict": "MODERATE SHORT — 70% conviction",
       "timeHorizon": "2-4 hours",
-      "entry": 47560.5,
-      "sl": 47798.3,
-      "tp1": 47131.7,
-      "tp3": 46059.6,
-      "slPips": 238,
-      "tp1Pips": 429,
-      "tp3Pips": 1501,
-      "rrTP1": 1.8,
-      "rrTP3": 6.31,
+      "entry": 6925.7,
+      "sl": 6953.4,
+      "tp1": 6853.3,
+      "tp3": 6672.2,
+      "slPips": 28,
+      "tp1Pips": 72,
+      "tp3Pips": 253,
+      "rrTP1": 2.61,
+      "rrTP3": 9.15,
       "passedMainGate": false,
       "mainTier": null,
       "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
@@ -95,6 +95,54 @@
           "name": "MACD histogram negative (bearish momentum)",
           "weight": 15,
           "note": ""
+        },
+        {
+          "name": "RSI 32.5 — bearish momentum zone",
+          "weight": 10,
+          "note": ""
+        }
+      ],
+      "bullVsBear": {
+        "bull": 0,
+        "bear": 60,
+        "marginPct": 100
+      },
+      "reasoning": "Weighted consensus favors SHORT with 70% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Price < EMA20 < EMA50 (bearish stack); MACD histogram negative (bearish momentum). HTF down. Structure range. Manage risk with the levels below."
+    },
+    {
+      "pair": "NAS100",
+      "direction": "SELL",
+      "confidence": 64,
+      "strength": 61,
+      "verdict": "WEAK SHORT — 64% conviction",
+      "timeHorizon": "30 min",
+      "entry": 26079.1,
+      "sl": 26235.6,
+      "tp1": 25692.4,
+      "tp3": 24725.5,
+      "slPips": 156,
+      "tp1Pips": 387,
+      "tp3Pips": 1354,
+      "rrTP1": 2.47,
+      "rrTP3": 8.65,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "ADX 16 < 20 (choppy)",
+      "topFactors": [
+        {
+          "name": "Higher timeframe (4H) trend DOWN",
+          "weight": 20,
+          "note": ""
+        },
+        {
+          "name": "Market structure — downtrend (LL+LH)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "Price < EMA20 < EMA50 (bearish stack)",
+          "weight": 15,
+          "note": ""
         }
       ],
       "bullVsBear": {
@@ -102,24 +150,24 @@
         "bear": 50,
         "marginPct": 54
       },
-      "reasoning": "Weighted consensus favors SHORT with 61% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Price < EMA20 < EMA50 (bearish stack); MACD histogram negative (bearish momentum). HTF down. Structure range. Manage risk with the levels below."
+      "reasoning": "Weighted consensus favors SHORT with 64% conviction. Top drivers: Higher timeframe (4H) trend DOWN; Market structure — downtrend (LL+LH); Price < EMA20 < EMA50 (bearish stack). HTF down. Structure downtrend. Manage risk with the levels below."
     },
     {
-      "pair": "SPX500",
+      "pair": "US30",
       "direction": "SELL",
       "confidence": 61,
       "strength": 59,
       "verdict": "WEAK SHORT — 61% conviction",
       "timeHorizon": "2-4 hours",
-      "entry": 6900.4,
-      "sl": 6928,
-      "tp1": 6828.3,
-      "tp3": 6648.1,
-      "slPips": 28,
-      "tp1Pips": 72,
-      "tp3Pips": 252,
-      "rrTP1": 2.61,
-      "rrTP3": 9.14,
+      "entry": 47707.7,
+      "sl": 47946.2,
+      "tp1": 47279.3,
+      "tp3": 46208.4,
+      "slPips": 239,
+      "tp1Pips": 428,
+      "tp3Pips": 1499,
+      "rrTP1": 1.8,
+      "rrTP3": 6.29,
       "passedMainGate": false,
       "mainTier": null,
       "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
