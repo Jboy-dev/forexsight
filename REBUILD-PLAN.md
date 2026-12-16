@@ -28,11 +28,11 @@ checker). The study estimated the full rebuild in **months**, not days. The foun
 
 ## Stage 0 — Unblock and secure (some steps are the owner's)
 
-- [ ] **Owner:** sign wrangler in to the university Cloudflare account (`npx wrangler login`).
-- [ ] Publish the 16 Dec honesty fixes (commit 1b59f9dc9): UNPROVEN cards, a once-per-move verdict, History counting each move once.
-- [ ] **Security: push-fire is open.** `/api/push-fire` only checks a key `if (env.CRON_KEY && …)`, and CRON_KEY is not set on preview (probed 16 Dec with a payload that cannot send; the answer was "payload must include title", not 401). Anyone can push a notification to every subscriber. Fix: fail closed when no key is configured.
+- [x] ~~Owner: sign in to the university account~~ — instead the owner chose to MOVE the site to their personal account. **Live at https://forexsight.pages.dev** (16 Dec, build 20261216-181022-5f996066c). Phones must re-add the app.
+- [x] Published the 16 Dec honesty fixes. Proof on the live page: 9 of 9 cards UNPROVEN, 8 timing boxes reading NEAR ENTRY, no ENTER; the Ledger verdict is "Counted once per real move … includes zero"; History opens on Everything with a total of +33.2R once per move ("+193.7R if every repeat is counted") and 6 REPEAT tags on the first page.
+- [x] **Security: push-fire was open — now locked** (live: an unsigned POST gets 503). Pushes from the GitHub job need the **owner** to set PUSH_KEY on Cloudflare and GitHub. Was: `/api/push-fire` only checks a key `if (env.CRON_KEY && …)`, and CRON_KEY is not set on preview (probed 16 Dec with a payload that cannot send; the answer was "payload must include title", not 401). Anyone can push a notification to every subscriber. Fix: fail closed when no key is configured.
 - [ ] **Security: the VAPID private key is in public code** (functions/api/_push-lib.js:14). Move it to a secret and rotate it (**owner** sets the secret). Rotation means subscribers turn alerts on again.
-- [ ] deploy.sh: check the account before uploading, restore the `?v=` stamps if an upload fails, and refuse to deploy with a red suite or unpushed commits.
+- [x] deploy.sh: pins the account, refuses a wrong login, a dirty or unpushed tree, or a red suite; restores its stamps on any exit; proves the build is being served (it printed "LIVE: … serves build …").
 - [ ] Old account: `forexsight-cron` (cron-worker/, original account) still fires the scan chain at both sites every 5 minutes, and forexsight-justice still runs the old engine. **Owner** decides whether to retire them, since they are on an account this Mac cannot reach.
 
 ## Stage 1 — A clock that keeps time
