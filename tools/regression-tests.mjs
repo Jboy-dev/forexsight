@@ -2447,6 +2447,22 @@ t('the page says when the engine last ran, and never shows a silent engine as ru
 });
 
 
+t('the front page and v2/index.html carry the same markup', () => {
+  // "/" serves index.html, a copy of v2/index.html plus the app's manifest and
+  // icon links. On 16 Dec the engine line was added to v2 only and never
+  // reached the screen. Any other difference is drift.
+  const norm = (f) => readFileSync(f, 'utf8')
+    .replace(/\?v=[A-Za-z0-9._-]+/g, '')
+    .split('\n')
+    .filter((l) => !/<link rel="(manifest|icon|apple-touch-icon)"/.test(l))
+    .join('\n');
+  const a = norm('index.html').split('\n'), b = norm('v2/index.html').split('\n');
+  for (let i = 0; i < Math.max(a.length, b.length); i++)
+    if (a[i] !== b[i]) return `they differ at line ${i + 1}: "${(a[i] || '').trim().slice(0, 60)}" vs "${(b[i] || '').trim().slice(0, 60)}"`;
+  return true;
+});
+
+
 // Small sync helpers for tests that need a scratch directory or a local server.
 import { mkdtempSync, mkdirSync, writeFileSync as _wfs } from 'fs';
 import { tmpdir } from 'os';
