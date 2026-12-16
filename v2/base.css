@@ -225,6 +225,16 @@ h2.sec::after { content: ''; flex: 1; height: 1px; background: linear-gradient(9
 .c-glance .g-ew.open  { color: var(--up);   background: var(--up-soft);   border-color: #2fd98a45; }
 .c-glance .g-ew.late  { color: var(--warn); background: var(--warn-soft); border-color: #ffb63d45; }
 .c-glance .g-ew.gone  { color: var(--down); background: var(--down-soft); border-color: #ff5f6d45; }
+/* UNPROVEN: no tested strategy stands behind this card. One line, so it costs
+   one row of height; the full reason is in the title and never truncated in
+   meaning — the word itself is the claim. */
+.c-proof { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; padding: 6px 9px;
+  border-radius: 5px; background: var(--warn-soft); border: 1px solid #ffb63d45; min-width: 0; }
+.c-proof b { font: 700 10px/1 var(--mono); letter-spacing: .08em; color: var(--warn); flex: 0 0 auto; }
+.c-proof span { font-size: 11px; line-height: 1.3; color: var(--text-dim); min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* "Near entry" is a fact about the price, not a green light. */
+.card.unproven .c-glance .g-ew.open { color: var(--text-dim); background: #0a0e1a; border-color: var(--line-soft); }
 .c-glance .g-win  { color: var(--up);   background: var(--up-soft);   border-color: #2fd98a35; }
 .c-glance .g-lose { color: var(--down); background: var(--down-soft); border-color: #ff5f6d35; }
 
@@ -297,6 +307,9 @@ details.fold > summary:hover { color: var(--text-dim); }
 .hf.exp.on { border-color: var(--line); }
 .h-pair { font-weight: 620; font-size: 14.5px; letter-spacing: -.02em; }
 .h-when { font: 500 11px/1 var(--mono); color: var(--text-faint); }
+/* A republication of a move already listed — shown, never summed twice. */
+.h-rep { font: 600 9px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint);
+  padding: 3px 5px; border-radius: 4px; border: 1px solid var(--line-soft); }
 .h-r { margin-left: auto; font: 640 15px/1 var(--mono); letter-spacing: -.02em; }
 .h-r.pos { color: var(--up); } .h-r.neg { color: var(--down); }
 .h-caret { font-size: 9px; color: var(--accent); transition: transform .16s ease; }

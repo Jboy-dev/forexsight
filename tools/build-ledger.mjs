@@ -149,12 +149,28 @@ const out = {
   })),
 };
 
+// The verdict is judged on EPISODES — each real move counted once — because
+// the per-signal interval treats republications of one move as independent
+// trades, which narrows it falsely. On 16 Dec 2026 this line read "Positive and
+// clear of zero: 0.1541R per signal" while the same book, counted once per
+// move, read +0.0563R with an interval [-0.036, 0.149] that includes zero. The
+// headline was the flattering number; the per-signal figure is still published
+// beside it, labelled for what it is.
 const ciStr = out.returns.ci95 ? `[${out.returns.ci95.join(', ')}]` : '—';
-out.verdict = out.returns.ci95 && out.returns.ci95[0] > 0
-  ? `Positive and clear of zero: ${out.returns.avgR}R per signal, interval ${ciStr}.`
-  : `${out.returns.avgR}R per signal with interval ${ciStr}, which includes zero — `
-    + `the record does not establish an edge in either direction. Collapsed to `
-    + `${out.episodes.count} independent episodes it reads ${out.episodes.avgR}R.`;
+out.verdict = ledgerVerdict(out);
+function ledgerVerdict(o) {
+  const ep = o.episodes || {}, r = o.returns || {};
+  const eci = Array.isArray(ep.ci95) ? ep.ci95 : null;
+  const s = (v) => (v > 0 ? '+' : '') + v;
+  const counted = `Counted once per real move, ${ep.count} moves average ${s(ep.avgR)}R`
+    + (eci ? `, interval [${eci.join(', ')}]` : '');
+  const raw = `Counting every republication separately reads ${s(r.avgR)}R per signal, `
+    + `but that counts the same move ${ep.inflation}x on average.`;
+  if (!eci) return `${counted}. Too few moves to judge. ${raw}`;
+  if (eci[0] > 0) return `${counted} — positive and clear of zero. ${raw}`;
+  if (eci[1] < 0) return `${counted} — negative and clear of zero: it has lost. ${raw}`;
+  return `${counted}, which includes zero — the record does not show an edge either way. ${raw}`;
+}
 
 // Refuse to write a ledger whose own fields disagree. A `git pull -X theirs`
 // can splice a CI-built file with a locally-built one, and the result had

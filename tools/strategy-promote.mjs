@@ -2,10 +2,17 @@
 /**
  * strategy-promote.mjs — the only route a strategy can take into the signal path.
  *
- * It reads data/strategy-trials.json and writes data/active-strategy.json, which
- * is what the generator consults. A rule reaches the site if and only if it
- * cleared the sealed test at a bar corrected for every hypothesis tried AND beat
- * a random-entry null. There is no manual override and no second route in.
+ * It reads data/strategy-trials.json and writes data/active-strategy.json.
+ *
+ * WHO READS IT (checked 16 Dec 2026): the page (v2/base.js proofOf) and the
+ * Research panel. The signal generator, functions/api/check-signals.js, does
+ * NOT — this comment used to say it did. So today a promotion would change no
+ * signal. The page fails closed on that: a card is PROVEN only when a strategy
+ * is active AND the signal names it as its source (`strategyName`), which the
+ * generator never sets, so every card stays UNPROVEN until a promoted rule is
+ * actually wired into the generator. A rule qualifies if and only if it
+ * cleared the sealed test at a bar corrected for every hypothesis tried AND
+ * beat a random-entry null. There is no manual override.
  *
  * Today it promotes nothing, because nothing passes. That is the correct output,
  * not a failure of the mechanism — and the mechanism is tested by feeding it a

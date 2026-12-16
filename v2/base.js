@@ -262,6 +262,31 @@ function renderCards() {
   }
 }
 
+/* ─────────────── is this signal backed by a tested strategy? ───────────────
+   tools/strategy-promote.mjs writes data/active-strategy.json, whose `active`
+   stays null until a rule clears the sealed test. A card is PROVEN only when a
+   strategy is active AND the signal names that strategy as its source. Anything
+   else is UNPROVEN, including a test file that failed to load: this fails
+   closed, because a missing proof is not a proof.
+
+   Until 16 Dec the cards showed "EXTREME", a 94–99 score and a green ENTER on
+   every signal while the same page's Tested tab said nothing had passed (0 of
+   288). The score was labelled "not predictive" in small grey type; the badge
+   was what got read. The owner chose to keep the cards and mark them UNPROVEN.
+   ------------------------------------------------------------------------- */
+function proofOf(s) {
+  const a = S.activeStrategy;
+  const act = a && a.active;
+  const from = pick(s, 'strategyName', 'promotedStrategy');
+  const proven = !!(act && act.name && from != null && String(from) === String(act.name));
+  const tried = a && a.source ? num(a.source.hypotheses) : null;
+  const why = !a ? 'The strategy test result did not load, so this is treated as unproven.'
+    : !act ? `No strategy has passed testing${tried ? ` (0 of ${tried} tried)` : ''}. This is a setup the engine found, not a tested edge.`
+    : proven ? `From ${act.name}, which passed the sealed test.`
+    : `Not from the tested strategy (${act.name}), so it carries none of that test's evidence.`;
+  return { proven, active: act || null, known: !!a, tried, why };
+}
+
 function card(s) {
   const dir = String(pick(s, 'direction', 'side') || '').toUpperCase();
   const buy = dir === 'BUY' || dir === 'LONG';
@@ -288,9 +313,13 @@ function card(s) {
   const weak = pick(s, 'weakSignal') === true;
   const barAge = num(pick(s, 'barAgeMinutes'));
 
+  const proof = proofOf(s);
   const chips = [];
-  if (tier) chips.push(`<span class="chip ${tier === 'best' ? 'ok' : 'info'}">${esc(String(tier).toUpperCase())}</span>`);
-  if (conf != null) {
+  // The tier ("BEST", "EXTREME") and the score are the engine grading itself.
+  // Without a tested strategy behind them they are words, so they are shown
+  // only on a proven card.
+  if (proof.proven && tier) chips.push(`<span class="chip ${tier === 'best' ? 'ok' : 'info'}">${esc(String(tier).toUpperCase())}</span>`);
+  if (proof.proven && conf != null) {
     // Measured across 21,143 engine signals: the high-confidence half averaged
     // -0.0097R and the low half +0.0033R, a difference with t = -0.75. It does
     // not separate winners from losers in EITHER direction. Showing it as a
@@ -329,7 +358,7 @@ function card(s) {
       <div class="lvl-d">${rr != null ? esc(rr.toFixed(2) + 'R') : '&nbsp;'}</div></div>`;
   };
 
-  return `<article class="card ${buy ? 'buy' : 'sell'}" data-sigkey="${esc(sigKey(s))}">
+  return `<article class="card ${buy ? 'buy' : 'sell'}${proof.proven ? '' : ' unproven'}" data-sigkey="${esc(sigKey(s))}">
     <div class="c-head c-chart" role="button" tabindex="0" title="Open the chart for this setup">
       <div>
         <div class="c-pair">${esc(pair)}</div>
@@ -348,6 +377,7 @@ function card(s) {
       ${lvl('TP3', tp3, r3, 'tp')}
     </div>
     <div class="c-body">
+      ${proof.proven ? '' : `<div class="c-proof" title="${esc(proof.why)}"><b>UNPROVEN</b><span>${esc(proof.why)}</span></div>`}
       <div class="chips">${chips.join('')}</div>
       <div class="c-why">${esc(why[0] || '')}</div>
       ${glanceLine(s)}
@@ -983,7 +1013,8 @@ function entryWindow(sig) {
 function entryChip(sig) {
   const w = entryWindow(sig);
   if (!w) return '';
-  const label = w.state === 'open' ? 'can still enter' : w.state === 'late' ? 'late to enter' : 'too late';
+  const label = w.state === 'open' ? (proofOf(sig).proven ? 'can still enter' : 'near entry price')
+    : w.state === 'late' ? 'late to enter' : 'too late';
   return `<span class="ew ${esc(w.state)}" title="${esc(w.note)}">${esc(label)}</span>`;
 }
 
@@ -993,7 +1024,11 @@ function glanceLine(sig) {
   const bits = [];
   const win = entryWindow(sig);
   if (win) {
-    const label = win.state === 'open' ? 'ENTER' : win.state === 'late' ? 'LATE' : 'TOO LATE';
+    // ENTER is an instruction. On a signal no tested strategy stands behind it
+    // would be advice the evidence does not support, so the same arithmetic is
+    // given its plain name: the price is still near where it was published.
+    const label = win.state === 'open' ? (proofOf(sig).proven ? 'ENTER' : 'NEAR ENTRY')
+      : win.state === 'late' ? 'LATE' : 'TOO LATE';
     bits.push(`<span class="g-ew ${esc(win.state)}">${esc(label)}`
       + `<i>${win.rNow != null ? esc(win.rNow.toFixed(2)) + 'R to TP1' : 'past TP1'}</i></span>`);
   }
@@ -1426,6 +1461,52 @@ function renderTabCounts() {
    ----------------------------------------------------------------------- */
 const HIST_PAGE = 60;          // rows drawn per page of History
 
+/* ─────────────── one move, several rows ───────────────
+   The engine re-publishes a setup while it is still valid, so one move can
+   appear as several rows: ETH/USD sell at 13 Dec 22:52, 23:01 and 14 Dec 10:35,
+   each +2.23R, is one trade, not three. Summing them reported three wins.
+   Same rule as tools/build-ledger.mjs's episodes: the same pair and direction
+   within 12 hours of the previous publication is the same move. Returns
+   histKey -> { move, first } where `first` is the row that opened the move, or
+   null when this row IS the first. A row with no start time is its own move. */
+function moveIndex(rows) {
+  const out = new Map(), last = new Map();
+  let id = 0;
+  const dated = rows.filter((x) => x && x.firedAt && isFinite(Date.parse(x.firedAt)))
+    .sort((a, b) => Date.parse(a.firedAt) - Date.parse(b.firedAt));
+  for (const x of dated) {
+    const k = `${x.pair}|${x.direction}`, t = Date.parse(x.firedAt);
+    const prev = last.get(k);
+    if (prev && t - prev.t < 12 * 36e5) {
+      prev.t = t;
+      out.set(histKey(x), { move: prev.move, first: prev.first });
+      continue;
+    }
+    const e = { move: ++id, first: x, t };
+    last.set(k, e);
+    out.set(histKey(x), { move: e.move, first: null });
+  }
+  return out;
+}
+
+/* Sum of results with each move counted once: a move's rows are averaged, then
+   the moves are added. With every row in view this equals the Ledger's "each
+   move once" total, because both use the same rule on the same book. */
+function onceR(rows) {
+  const resolved = rows.filter((x) => typeof x.resultR === 'number');
+  const mi = moveIndex(resolved), groups = new Map();
+  for (const x of resolved) {
+    const m = mi.get(histKey(x));
+    const id = m ? m.move : 'own:' + histKey(x);
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(x.resultR);
+  }
+  let total = 0;
+  for (const rs of groups.values()) total += rs.reduce((a, b) => a + b, 0) / rs.length;
+  return { total, moves: groups.size, rows: resolved.length,
+    repeatsCounted: resolved.reduce((a, b) => a + b.resultR, 0) };
+}
+
 function renderHistory() {
   const L = S.ledger, box = el('history');
   if (!box) return;
@@ -1436,15 +1517,18 @@ function renderHistory() {
 
   const rows = L.history;
   const cfg = S.cfg || {};
-  let filter = cfg.histFilter || 'all';
+  // The filter lives for this visit only. Saved, it reopened the page on
+  // whatever was last tapped — on 16 Dec that was "Won", so History opened on
+  // 376 wins, 0 losses and "+496R, sum of every resolved result".
+  if (cfg.histFilter) { delete cfg.histFilter; if (window.FS) window.FS.save(cfg); }
+  let filter = S.histFilter || 'all';
   // The "Closed by you" chip is only drawn when there is something in it. If you
   // were viewing it and then reopened the last one, the chip vanishes while the
   // filter stays — an empty list with no visible way back to it. Fall back.
   if ((filter === 'mine' && !Object.keys(closedBook()).length)
       || (filter === 'ungraded' && !rows.some((x) => !['won', 'lost', 'expired', 'open'].includes(rowOutcome(x).key)))) {
     filter = 'all';
-    cfg.histFilter = 'all';
-    if (window.FS) window.FS.save(cfg);
+    S.histFilter = 'all';
   }
 
   // Categories come from the ledger's own status. Splitting on the sign of the
@@ -1508,9 +1592,16 @@ function renderHistory() {
   S._histSig = sig;
   const openKeys = new Set([...box.querySelectorAll('details.hrow[open][data-hkey]')].map((d) => d.dataset.hkey));
 
-  const resolved = shown.filter(x => typeof x.resultR === 'number');
-  const sumR = resolved.reduce((a, b) => a + b.resultR, 0);
-  const wins = resolved.filter(x => x.resultR > 0).length;
+  // Each move once. Repeats are tagged on their rows rather than hidden, so
+  // every publication is still listed and still counted in the chips.
+  const once = onceR(shown);
+  const sumR = once.total;
+  const allMoves = moveIndex(rows);
+  for (const x of rows) {
+    const m = allMoves.get(histKey(x));
+    x._repeatOf = m && m.first ? m.first.firedAt : null;
+  }
+  const viewMoves = shown.filter((x) => !x._repeatOf).length;
 
   const chip = (k, label, n, cls) =>
     `<button class="hf${filter === k ? ' on' : ''}${cls ? ' ' + cls : ''}" data-hfilter="${k}">${esc(label)} <span>${esc(n)}</span></button>`;
@@ -1519,15 +1610,16 @@ function renderHistory() {
     <div class="record" style="margin-top:0">
       <div class="rec-row" style="gap:26px">
         <div class="rec-i"><div class="k">Signals in view</div><div class="v">${esc(shown.length)}</div>
-          <div style="font-size:11.5px;color:var(--text-faint);margin-top:6px">of ${esc(rows.length)} ever published</div></div>
+          <div style="font-size:11.5px;color:var(--text-faint);margin-top:6px">${esc(shown.length - viewMoves)} are repeats of a move already listed · ${esc(rows.length)} ever published</div></div>
         <div class="rec-i"><div class="k">How they ended</div>
           <div class="v" style="font-size:20px"><span style="color:var(--up)">${esc(shown.filter(isWin).length)}</span>
             / <span style="color:var(--down)">${esc(shown.filter(isLoss).length)}</span>
             / <span style="color:var(--warn)">${esc(shown.filter(isExpired).length)}</span></div>
-          <div style="font-size:11.5px;color:var(--text-faint);margin-top:6px">won / lost / ran out of time</div></div>
+          <div style="font-size:11.5px;color:var(--text-faint);margin-top:6px">won / lost / ran out of time · every row, repeats included</div></div>
         <div class="rec-i"><div class="k">Total</div>
           <div class="v" style="color:${sumR > 0 ? 'var(--up)' : 'var(--down)'}">${esc(sign(sumR) + sumR.toFixed(1))}R</div>
-          <div style="font-size:11.5px;color:var(--text-faint);margin-top:6px">sum of every resolved result</div></div>
+          <div style="font-size:11.5px;color:var(--text-faint);margin-top:6px">${filter === 'all' ? 'every result' : 'results in this view'}, each move counted once
+            (${esc(once.moves)} moves) · ${esc(sign(once.repeatsCounted) + once.repeatsCounted.toFixed(1))}R if every repeat is counted</div></div>
       </div>
     </div>
 
@@ -1596,8 +1688,7 @@ function renderHistory() {
     b.addEventListener('click', () => {
       // A new filter starts at the top again.
       S.cfg.histLimit = HIST_PAGE;
-      S.cfg.histFilter = b.dataset.hfilter;
-      if (window.FS) window.FS.save(S.cfg);
+      S.histFilter = b.dataset.hfilter;
       renderHistory();
     });
   }
@@ -1704,7 +1795,8 @@ function historyRow(x) {
       <span class="h-res ${cls}">${esc(label)}</span>
       <span class="h-mid">
         <span class="h-top"><span class="h-pair">${esc(x.pair || '—')}</span>
-          <span class="h-when">${esc(String(x.direction || '').toUpperCase())}${x.tpReached ? ' &middot; TP' + esc(x.tpReached) : ''}</span></span>
+          <span class="h-when">${esc(String(x.direction || '').toUpperCase())}${x.tpReached ? ' &middot; TP' + esc(x.tpReached) : ''}</span>
+          ${x._repeatOf ? `<span class="h-rep" title="Same move as the ${esc(x.pair)} ${esc(String(x.direction || '').toLowerCase())} published ${esc(histTime(x._repeatOf) || x._repeatOf)} — counted once in every total">repeat</span>` : ''}</span>
         ${span}
       </span>
       <span class="h-r ${!o.graded ? '' : R > 0 ? 'pos' : 'neg'}">${rowR(o)}</span>
@@ -1751,6 +1843,25 @@ function historyBody(x) {
    fourteen points — quoting only the kinder one is how a 33% hit rate gets
    advertised as 47%.
    ----------------------------------------------------------------------- */
+/* The ledger's verdict, judged on each real move counted once. Computed here
+   rather than read from ledger.json so a file built by an older builder — the
+   one that printed "Positive and clear of zero" off the per-signal figure —
+   cannot put that sentence back on the page. Same wording as
+   tools/build-ledger.mjs; a test holds the two to the same answers. */
+function ledgerVerdict(o) {
+  const ep = (o && o.episodes) || {}, r = (o && o.returns) || {};
+  const eci = Array.isArray(ep.ci95) ? ep.ci95 : null;
+  const s = (v) => (v > 0 ? '+' : '') + v;
+  const counted = `Counted once per real move, ${ep.count} moves average ${s(ep.avgR)}R`
+    + (eci ? `, interval [${eci.join(', ')}]` : '');
+  const raw = `Counting every republication separately reads ${s(r.avgR)}R per signal, `
+    + `but that counts the same move ${ep.inflation}x on average.`;
+  if (!eci) return `${counted}. Too few moves to judge. ${raw}`;
+  if (eci[0] > 0) return `${counted} — positive and clear of zero. ${raw}`;
+  if (eci[1] < 0) return `${counted} — negative and clear of zero: it has lost. ${raw}`;
+  return `${counted}, which includes zero — the record does not show an edge either way. ${raw}`;
+}
+
 function renderLedger() {
   const L = S.ledger, box = el('ledger');
   if (!box) return;
@@ -1759,6 +1870,11 @@ function renderLedger() {
   const wo = L.winRates.byOutcome, wt = L.winRates.byTarget, r = L.returns, ep = L.episodes, rk = L.risk;
   const ciStr = Array.isArray(r.ci95) ? `[${sign(r.ci95[0])}${r.ci95[0]}, ${sign(r.ci95[1])}${r.ci95[1]}]` : '—';
   const spansZero = Array.isArray(r.ci95) && r.ci95[0] <= 0 && r.ci95[1] >= 0;
+  // The independent unit: each real move once. Republications of one move are
+  // not separate trades, and counting them as such narrows the interval falsely.
+  const eci = Array.isArray(ep && ep.ci95) ? ep.ci95 : null;
+  const epCiStr = eci ? `[${sign(eci[0])}${eci[0]}, ${sign(eci[1])}${eci[1]}]` : '—';
+  const epSpansZero = eci && eci[0] <= 0 && eci[1] >= 0;
 
   const bar = (p) => `<div class="lg-bar"><span style="width:${Math.max(0, Math.min(100, p || 0))}%"></span></div>`;
   const tbl = (rows, label) => !rows || !rows.length ? '' : `
@@ -1793,12 +1909,15 @@ function renderLedger() {
     <div class="strip" style="margin-top:12px">
       <div class="tile"><div class="tile-k">Signals recorded</div><div class="tile-v">${esc(L.coverage.total)}</div>
         <div class="tile-n">${esc(L.coverage.resolved)} resolved · ${esc(L.coverage.open)} still open</div></div>
-      <div class="tile"><div class="tile-k">Average per signal</div>
-        <div class="tile-v" style="color:${r.avgR > 0 ? 'var(--up)' : 'var(--down)'}">${esc(sign(r.avgR) + r.avgR)}R</div>
-        <div class="tile-n">${esc(ciStr)}${spansZero ? ' — spans zero' : ''}</div></div>
-      <div class="tile"><div class="tile-k">Total</div>
-        <div class="tile-v" style="color:${r.totalR > 0 ? 'var(--up)' : 'var(--down)'}">${esc(sign(r.totalR) + r.totalR)}R</div>
-        <div class="tile-n">avg win ${esc(sign(r.avgWin) + r.avgWin)}R · avg loss ${esc(r.avgLoss)}R</div></div>
+      <div class="tile"><div class="tile-k">Average per real move</div>
+        <div class="tile-v" style="color:${epSpansZero ? 'var(--text)' : ep.avgR > 0 ? 'var(--up)' : 'var(--down)'}">${esc(sign(ep.avgR) + ep.avgR)}R</div>
+        <div class="tile-n">${esc(ep.count)} moves · ${esc(epCiStr)}${epSpansZero ? ' — spans zero, so no edge shown' : ''}</div></div>
+      <div class="tile"><div class="tile-k">Per signal, repeats counted</div>
+        <div class="tile-v" style="color:var(--text-dim)">${esc(sign(r.avgR) + r.avgR)}R</div>
+        <div class="tile-n">${esc(ciStr)} · counts one move ${esc(ep.inflation)}x on average, so this interval is too narrow</div></div>
+      ${(() => { const t = +(ep.avgR * ep.count).toFixed(1); return `<div class="tile"><div class="tile-k">Total, each move once</div>
+        <div class="tile-v" style="color:${t > 0 ? 'var(--up)' : 'var(--down)'}">${esc(sign(t) + t)}R</div>
+        <div class="tile-n">${esc(sign(r.totalR) + r.totalR)}R if every repeat is counted · avg win ${esc(sign(r.avgWin) + r.avgWin)}R · avg loss ${esc(r.avgLoss)}R</div></div>`; })()}
       <div class="tile"><div class="tile-k">Payoff ratio</div><div class="tile-v">${esc(r.payoff ?? '—')}</div>
         <div class="tile-n">winners are ${esc(r.payoff ?? '?')}x the size of losers</div></div>
       <div class="tile"><div class="tile-k">Worst drawdown</div>
@@ -1809,9 +1928,7 @@ function renderLedger() {
         <div class="tile-n">best winning run ${esc(rk.longestWinStreak)}</div></div>
     </div>
 
-    <div class="voice-honest" style="margin-top:12px">${esc(L.verdict)}
-      Collapsed to ${esc(ep.count)} independent episodes (an inflation factor of ${esc(ep.inflation)}x),
-      it reads ${esc(sign(ep.avgR) + ep.avgR)}R${Array.isArray(ep.ci95) ? ` with interval [${esc(ep.ci95.join(', '))}]` : ''}.</div>
+    <div class="voice-honest" style="margin-top:12px">${esc(ledgerVerdict(L))}</div>
 
     <details class="fold" style="margin-top:14px;border-top:0"><summary>Where the wins and losses actually came from</summary>
       <div class="fold-in">

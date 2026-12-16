@@ -1795,7 +1795,10 @@ t('you can close a signal, and it never contaminates the engine record', () => {
   // The "Closed by you" chip only exists while it has contents. A saved filter
   // pointing at it after the last one is reopened leaves an empty list with no
   // visible control to leave it.
-  const rh = src.slice(src.indexOf('function renderHistory'), src.indexOf('function renderHistory') + 900);
+  // The whole function, not a fixed window: a 900-character window failed the
+  // day a comment was added above this guard, with the guard still in place.
+  const rhAt = src.indexOf('function renderHistory');
+  const rh = src.slice(rhAt, src.indexOf('\n}\n', rhAt) + 3);
   if (!/filter === 'mine' && !Object\.keys\(closedBook\(\)\)\.length/.test(rh))
     return 'reopening your last closed signal would strand the view on an empty filter';
   return true;
@@ -2144,6 +2147,172 @@ t('the exit search compares against the stop the engine actually ships', () => {
   if (/r\.sl === 1\.5/.test(src)) return 'the "current" scheme is a hard-coded 1.5, not what the engine ships';
   if (!/check-signals\.js/.test(src) || !/SHIPPED_SL/.test(src)) return '"current" is not read from the engine';
   if (!/r\.sl === SHIPPED_SL/.test(src)) return 'the shipped stop is read but not used to pick the current scheme';
+  return true;
+});
+
+
+/* ───── 16 Dec 2026: "it is not saying the truth". Four places the page said
+   more than its evidence. Every test below RUNS the code, and each carries a
+   control that must come out the other way — a test that cannot see the
+   difference between the fix and the bug proves nothing. ───── */
+
+const V2 = () => readFileSync('v2/base.js', 'utf8');
+const liftFrom = (src, n) => {
+  const k = src.indexOf(`function ${n}(`);
+  if (k < 0) return null;
+  const r = src.slice(k), e = r.indexOf('\n}\n');
+  return e < 0 ? null : r.slice(0, e + 3);
+};
+const H = {
+  esc: (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
+  num: (v) => (v == null || v === '' ? null : (isFinite(+v) ? +v : null)),
+  sign: (n) => (n == null ? '' : n > 0 ? '+' : ''),
+  pick: (o, ...k) => { for (const x of k) { const v = o == null ? null : o[x]; if (v != null && v !== '') return v; } return null; },
+};
+
+t('a card no tested strategy stands behind says UNPROVEN, with no grade and no ENTER', () => {
+  const src = V2();
+  const names = ['proofOf', 'entryWindow', 'glanceLine', 'card'];
+  const bodies = names.map((n) => liftFrom(src, n));
+  if (bodies.some((b) => !b)) return `could not lift ${names[bodies.findIndex((b) => !b)]} from v2/base.js`;
+  const feed = existsSync('data/latest-signals.json') ? (JSON.parse(readFileSync('data/latest-signals.json', 'utf8')).signals || []) : [];
+  const base = feed.find((x) => x.tier && x.confidence != null && x.entry != null && x.sl != null && x.tp1 != null)
+    || { pair: 'EUR/USD', direction: 'BUY', entry: 1.1, sl: 1.09, tp1: 1.112, tp2: 1.12, tp3: 1.135, tier: 'extreme', confidence: 99 };
+  const run = (S, sig) => {
+    const make = new Function('esc', 'num', 'sign', 'pick', 'S', 'window', 'livePrice', 'price', 'ago', 'cp', 'sigKey',
+      'trackerBlock', 'moneyBlock', `${bodies.join('\n')}; return card;`);
+    // Live price sitting exactly on the published entry, so the entry window is
+    // "open" — the state that used to print a green ENTER.
+    const card = make(H.esc, H.num, H.sign, H.pick, S, {}, () => ({ price: +base.entry, at: Date.now() }),
+      (v) => (v == null ? '—' : String(v)), () => 'now', (v) => String(v), () => 'k', () => '', () => '');
+    return card(sig);
+  };
+  const real = existsSync('data/active-strategy.json') ? JSON.parse(readFileSync('data/active-strategy.json', 'utf8')) : { active: null, source: { hypotheses: 288 } };
+  const tier = String(base.tier).toUpperCase();
+
+  // Today: nothing has passed, so the card must say so and grade nothing.
+  if (real.active) return 'skipped: a strategy is active, so the unproven case needs a synthetic file';
+  const today = run({ activeStrategy: real }, base);
+  if (!/UNPROVEN/.test(today)) return 'with no strategy active the card does not say UNPROVEN';
+  if (new RegExp(`>${tier}<`).test(today)) return `the card still grades itself ${tier} with nothing proven`;
+  if (/conf \d/.test(today)) return 'the card still shows a confidence score with nothing proven';
+  if (/>ENTER</.test(today)) return 'the card still tells you to ENTER with nothing proven';
+  if (!/NEAR ENTRY/.test(today)) return 'the entry timing vanished instead of being stated plainly';
+  // A test file that failed to load is not a pass.
+  if (!/UNPROVEN/.test(run({ activeStrategy: null }, base))) return 'a missing test file is treated as proof';
+  // Active strategy, but this signal is not from it.
+  const act = { active: { name: 'momentum-120 x above-200' }, source: { hypotheses: 288 } };
+  if (!/UNPROVEN/.test(run({ activeStrategy: act }, { ...base, strategyName: 'something else' })))
+    return 'a signal from a different rule borrows the tested strategy\'s proof';
+  // CONTROL: a signal that IS from a passed strategy must lose the label, or
+  // this test would pass on a card that says UNPROVEN unconditionally.
+  const proven = run({ activeStrategy: act }, { ...base, strategyName: 'momentum-120 x above-200' });
+  if (/UNPROVEN/.test(proven)) return 'control failed: a card from a passed strategy still says UNPROVEN';
+  if (!/>ENTER</.test(proven)) return 'control failed: a proven card cannot say ENTER, so the test cannot see the difference';
+  return true;
+});
+
+t('the Ledger verdict is judged on each move counted once, in the builder and on the page', () => {
+  const page = liftFrom(V2(), 'ledgerVerdict');
+  const tool = liftFrom(readFileSync('tools/build-ledger.mjs', 'utf8'), 'ledgerVerdict');
+  if (!page) return 'the page has no ledgerVerdict';
+  if (!tool) return 'tools/build-ledger.mjs has no ledgerVerdict';
+  const P = new Function(`${page}; return ledgerVerdict;`)();
+  const T = new Function(`${tool}; return ledgerVerdict;`)();
+  // The 16 Dec book: per signal clear of zero, per move not.
+  const flatter = { returns: { avgR: 0.1541, ci95: [0.088, 0.22] }, episodes: { count: 589, avgR: 0.0563, ci95: [-0.036, 0.149], inflation: 2.13 } };
+  const up = { returns: { avgR: 0.3, ci95: [0.2, 0.4] }, episodes: { count: 300, avgR: 0.2, ci95: [0.05, 0.35], inflation: 2 } };
+  const down = { returns: { avgR: -0.3, ci95: [-0.4, -0.2] }, episodes: { count: 300, avgR: -0.2, ci95: [-0.35, -0.05], inflation: 2 } };
+  for (const [name, f] of [['page', P], ['builder', T]]) {
+    const v = f(flatter);
+    if (/positive and clear of zero/i.test(v)) return `the ${name} calls the book positive off the per-signal figure`;
+    if (!/includes zero/.test(v)) return `the ${name} does not say the per-move interval includes zero`;
+    if (!/0\.1541/.test(v)) return `the ${name} hides the per-signal figure instead of labelling it`;
+    // CONTROLS: a real edge must be called one, and a real loss must be too.
+    if (!/positive and clear of zero/i.test(f(up))) return `control failed: the ${name} cannot recognise a real edge`;
+    if (!/has lost/.test(f(down))) return `control failed: the ${name} cannot recognise a real loss`;
+  }
+  for (const o of [flatter, up, down]) if (P(o) !== T(o)) return 'the page and the builder word the verdict differently';
+  return true;
+});
+
+t('the Ledger tab draws its own verdict, so an old file cannot put the flattering one back', () => {
+  if (!existsSync('data/ledger.json')) return 'skipped: no ledger';
+  const src = V2();
+  const L = JSON.parse(readFileSync('data/ledger.json', 'utf8'));
+  L.verdict = 'Positive and clear of zero: PLANTED-OLD-VERDICT';
+  const box = { innerHTML: '' };
+  const fn = new Function('S', 'el', 'esc', 'num', 'sign', 'histTime', 'ago',
+    `${liftFrom(src, 'ledgerVerdict')}\n${liftFrom(src, 'renderLedger')}; return renderLedger;`);
+  const render = fn({ ledger: L }, () => box, H.esc, H.num, H.sign, () => 'now', () => '2h ago');
+  try { render(); } catch (e) { return `renderLedger threw: ${e.message}`; }
+  if (!box.innerHTML) return 'renderLedger drew nothing';
+  if (/PLANTED-OLD-VERDICT/.test(box.innerHTML)) return 'the page prints the verdict stored in ledger.json';
+  if (!/Counted once per real move/.test(box.innerHTML)) return 'the page does not show the once-per-move verdict';
+  if (!/Average per real move/.test(box.innerHTML)) return 'the headline average is not the once-per-move one';
+  return true;
+});
+
+t('History counts a move once however many times it was republished', () => {
+  const src = V2();
+  const fns = ['histKey', 'moveIndex', 'onceR'].map((n) => liftFrom(src, n));
+  if (fns.some((b) => !b)) return 'moveIndex/onceR could not be lifted';
+  const { moveIndex, onceR } = new Function(`${fns.join('\n')}; return { moveIndex, onceR };`)();
+  // The ETH/USD sell of 13–14 Dec: three publications of one trade.
+  const eth = [
+    { pair: 'ETH/USD', direction: 'SELL', firedAt: '2026-12-13T22:52:00Z', resultR: 2.23 },
+    { pair: 'ETH/USD', direction: 'SELL', firedAt: '2026-12-13T23:01:00Z', resultR: 2.23 },
+    { pair: 'ETH/USD', direction: 'SELL', firedAt: '2026-12-14T10:35:00Z', resultR: 2.23 },
+  ];
+  const o = onceR(eth);
+  if (o.moves !== 1) return `three publications of one move counted as ${o.moves} moves`;
+  if (Math.abs(o.total - 2.23) > 1e-9) return `one +2.23R move summed to ${o.total.toFixed(2)}R`;
+  if (Math.abs(o.repeatsCounted - 6.69) > 1e-9) return 'the repeats-counted figure is wrong, so the comparison shown is wrong';
+  // CONTROLS: a genuinely separate move — a day later, or the other direction — is not merged.
+  if (onceR([...eth, { pair: 'ETH/USD', direction: 'SELL', firedAt: '2026-12-15T12:00:00Z', resultR: -1 }]).moves !== 2)
+    return 'control failed: a move a day later is merged into the old one';
+  if (onceR([...eth, { pair: 'ETH/USD', direction: 'BUY', firedAt: '2026-12-13T23:00:00Z', resultR: -1 }]).moves !== 2)
+    return 'control failed: a buy and a sell are merged into one move';
+  const mi = moveIndex(eth);
+  if (mi.get('ETH/USD|SELL|2026-12-13T22:52:00Z').first !== null) return 'the first publication is tagged as a repeat';
+  if (!mi.get('ETH/USD|SELL|2026-12-14T10:35:00Z').first) return 'a republication is not tagged as a repeat';
+  // On the real book, History's once-per-move total must equal the Ledger's,
+  // because they use one rule on one book.
+  if (existsSync('data/ledger.json')) {
+    const L = JSON.parse(readFileSync('data/ledger.json', 'utf8'));
+    const h = onceR(L.history || []);
+    const ledgerTotal = L.episodes.avgR * L.episodes.count;
+    if (h.moves !== L.episodes.count) return `History finds ${h.moves} moves, the Ledger ${L.episodes.count}`;
+    if (Math.abs(h.total - ledgerTotal) > 0.1) return `History's once-per-move total ${h.total.toFixed(2)}R disagrees with the Ledger's ${ledgerTotal.toFixed(2)}R`;
+  }
+  return true;
+});
+
+t('History opens on everything, whatever was tapped last time', () => {
+  if (!existsSync('data/ledger.json')) return 'skipped: no ledger';
+  const src = V2();
+  const L = JSON.parse(readFileSync('data/ledger.json', 'utf8'));
+  const need = ['histTime', 'histDur', 'rowOutcome', 'rowR', 'endedSentence', 'histKey', 'historyRow', 'moveIndex', 'onceR', 'renderHistory'];
+  const bodies = need.map((n) => liftFrom(src, n));
+  if (bodies.some((b) => !b)) return `could not lift ${need[bodies.findIndex((b) => !b)]}`;
+  const box = { innerHTML: '', querySelector: () => null, querySelectorAll: () => [], addEventListener() {} };
+  const draw = (S) => {
+    const fn = new Function('S', 'el', 'esc', 'num', 'sign', 'cp', 'closedBook', 'myRow', 'window', 'HIST_PAGE',
+      `${bodies.join('\n')}; return renderHistory;`);
+    fn(S, () => box, H.esc, H.num, H.sign, (v) => String(v), () => ({}), () => '', {}, 60)();
+    return box.innerHTML;
+  };
+  // A phone that last tapped "Won" has histFilter saved in its settings.
+  const html = draw({ ledger: L, cfg: { histFilter: 'won' } });
+  if (!/class="hf on" data-hfilter="all"/.test(html)) return 'a saved "Won" filter still opens History on wins only';
+  if (/sum of every resolved result/.test(html)) return 'the total still claims to be every result';
+  const once = new Function(`${['histKey', 'moveIndex', 'onceR'].map((n) => liftFrom(src, n)).join('\n')}; return onceR;`)()(L.history);
+  const shown = once.total.toFixed(1);
+  if (!html.includes(`${once.total > 0 ? '+' : ''}${shown}R`)) return `the Total is not the once-per-move ${shown}R`;
+  // CONTROL: a filter chosen in this visit is honoured, so the test is not
+  // passing on a page that ignores filters altogether.
+  const won = draw({ ledger: L, cfg: {}, histFilter: 'won' });
+  if (!/class="hf on win" data-hfilter="won"/.test(won)) return 'control failed: a filter tapped this visit is ignored';
   return true;
 });
 
