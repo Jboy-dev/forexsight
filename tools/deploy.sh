@@ -20,7 +20,11 @@ SITE=https://forexsight.pages.dev
 
 # ── refuse to ship what should not ship (FORCE=1 overrides, and says so) ───
 refuse() { if [ "${FORCE:-}" = 1 ]; then echo "  WARNING (FORCE=1): $1"; else echo "  REFUSED: $1"; exit 1; fi; }
-if ! npx wrangler whoami 2>/dev/null | grep -q "$CLOUDFLARE_ACCOUNT_ID"; then
+# Captured first, then searched. `whoami | grep -q` under pipefail fails on a
+# MATCH: grep exits at the first hit, wrangler takes SIGPIPE writing the rest,
+# and the pipeline reports failure — it refused the right account on 16 Dec.
+WHO="$(npx wrangler whoami 2>&1 || true)"
+if ! printf '%s' "$WHO" | grep -q "$CLOUDFLARE_ACCOUNT_ID"; then
   echo "  REFUSED: wrangler is not signed in to the account that owns $PROJECT ($CLOUDFLARE_ACCOUNT_ID)."
   echo "  Run: npx wrangler login   (with the personal account)"
   exit 1
