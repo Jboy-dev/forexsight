@@ -101,9 +101,33 @@ async function loadOne(name) {
   return got[0].j;
 }
 
+/* When the always-on engine (engine-clock/, every 15 minutes) last ran. Read
+   from /api/cron-heartbeat, which the clock signs. Anything unreadable is shown
+   as "no heartbeat", never as running: a frozen engine must not look alive. */
+async function loadEngine() {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch('/api/cron-heartbeat?_b=' + Date.now(), { cache: 'no-store', signal: ctl.signal });
+    clearTimeout(timer);
+    S.engine = r.ok ? await r.json() : null;
+  } catch (_) { S.engine = null; }
+}
+
+const ENGINE_EVERY_MIN = 15;
+function engineLine(hb, now) {
+  const ts = hb && hb.lastFired ? Date.parse(hb.lastFired) : NaN;
+  if (!isFinite(ts)) return { state: 'dead', text: 'Engine: no heartbeat — it may not be running' };
+  const mins = (now - ts) / 60000;
+  const when = ago(ts);
+  if (mins <= 2 * ENGINE_EVERY_MIN) return { state: 'live', text: `Engine ran ${when} · runs every ${ENGINE_EVERY_MIN} minutes` };
+  if (mins <= 8 * ENGINE_EVERY_MIN) return { state: 'stale', text: `Engine late · last ran ${when}, due every ${ENGINE_EVERY_MIN} minutes` };
+  return { state: 'dead', text: `Engine stopped · last ran ${when}` };
+}
+
 async function load() {
   S.errors = [];
-  const results = await Promise.all(FILES.map(loadOne));
+  const [results] = await Promise.all([Promise.all(FILES.map(loadOne)), loadEngine()]);
   FILES.forEach((f, i) => { S[f.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = results[i]; });
   S.loaded = true; S.at = Date.now();
 }
@@ -2727,6 +2751,9 @@ function renderChrome() {
   el('meta').innerHTML = ts
     ? `feed ${esc(ago(ts))}${stale ? ' <b class="meta-stale">stale</b>' : ''} · ${esc((feed.signals || []).length)} published${feed._src ? ` · ${esc(feed._src)}` : ''}`
     : 'feed unreadable';
+  const eng = engineLine(S.engine, Date.now());
+  const engBox = document.getElementById('engine-line');
+  if (engBox) engBox.innerHTML = `<span class="dot ${eng.state}"></span><span class="${eng.state === 'live' ? '' : eng.state === 'stale' ? 'meta-stale' : 'meta-dead'}">${esc(eng.text)}</span>`;
 
   el('foot').innerHTML = `
     <p>This is <strong>base II</strong>, at <a href="/">forexsight.pages.dev</a>. It reads the same

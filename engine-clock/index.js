@@ -24,7 +24,8 @@ export default {
     console.log(`[clock] ${results.map((r) => `${r.path.slice(5)}:${r.status} ${r.ms}ms`).join(' ')}`);
     ctx.waitUntil(fetch(`${base}/api/cron-heartbeat`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'user-agent': 'forexsight-clock' },
+      // Signed: the site refuses beats without the shared CLOCK_KEY secret.
+      headers: { 'content-type': 'application/json', 'user-agent': 'forexsight-clock', 'x-clock-key': env.CLOCK_KEY || '' },
       body: JSON.stringify({ ts, source: 'forexsight-clock', results }),
     }).catch(() => {}));
   },

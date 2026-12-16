@@ -2396,12 +2396,18 @@ t('a heartbeat posted in one data centre can be read from any other', () => {
     const kv = { get: async (k, t) => store.has(k) ? (t === 'json' ? JSON.parse(store.get(k)) : store.get(k)) : null,
                  put: async (k, v) => { store.set(k, v); } };
     globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
-    const call = async (method, body) => (await m.onRequest({ request: new Request('https://x.test/api/cron-heartbeat', { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body) }), env: { TRADES_KV: kv } })).json();
+    const raw = (method, body, key, env = { TRADES_KV: kv, CLOCK_KEY: 'ck' }) => m.onRequest({ request: new Request('https://x.test/api/cron-heartbeat', { method, headers: { 'content-type': 'application/json', ...(key ? { 'x-clock-key': key } : {}) }, body: body && JSON.stringify(body) }), env });
+    const call = async (method, body, key = 'ck') => (await raw(method, body, key)).json();
     const before = await call('GET');
-    await call('POST', { ts: Date.now() - 60e3, source: 'forexsight-clock', results: [{ path: '/api/check-signals', status: 200 }] });
-    await call('POST', { ts: Date.now(), source: 'forexsight-clock', results: [{ path: '/api/check-signals', status: 200 }] });
+    const beat = { ts: Date.now(), source: 'forexsight-clock', results: [{ path: '/api/check-signals', status: 200 }] };
+    const forged = (await raw('POST', { ...beat, source: 'stranger' }, null)).status;
+    const wrongKey = (await raw('POST', { ...beat, source: 'stranger' }, 'guess')).status;
+    const unset = (await raw('POST', { ...beat, source: 'stranger' }, 'ck', { TRADES_KV: kv })).status;
+    const afterForged = await call('GET');
+    await call('POST', { ...beat, ts: Date.now() - 60e3 });
+    await call('POST', beat);
     const after = await call('GET');
-    console.log(JSON.stringify({ before, after }));`;
+    console.log(JSON.stringify({ before, after, forged, wrongKey, unset, afterForged }));`;
   const tmp = require_os();
   const f = `${tmp.mkdtemp()}/hb.mjs`;
   tmp.write(f, script);
@@ -2414,6 +2420,29 @@ t('a heartbeat posted in one data centre can be read from any other', () => {
   if (!o.after.isFresh) return 'a beat from moments ago was reported as stale';
   if ((o.after.history || []).length !== 2) return `history kept ${(o.after.history || []).length} beats, not 2`;
   if (o.after.source !== 'forexsight-clock') return 'the beat lost its source';
+  // Nobody but the clock can make a stopped engine look alive.
+  if (o.forged !== 401 || o.wrongKey !== 401) return `an unsigned or wrongly signed beat got ${o.forged}/${o.wrongKey}, not 401`;
+  if (o.unset !== 503) return `with no CLOCK_KEY configured a beat got ${o.unset}, not 503 — it is open`;
+  if (o.afterForged.lastFired) return 'a refused beat was still stored';
+  return true;
+});
+
+t('the page says when the engine last ran, and never shows a silent engine as running', () => {
+  const src = V2();
+  const b = liftFrom(src, 'engineLine');
+  if (!b) return 'engineLine is missing from v2/base.js';
+  const engineLine = new Function('ago', `const ENGINE_EVERY_MIN = 15;\n${b}; return engineLine;`)((ts) => `${Math.round((Date.now() - ts) / 60000)}m ago`);
+  const now = Date.now();
+  const at = (m) => ({ lastFired: new Date(now - m * 60000).toISOString() });
+  const s = (hb) => engineLine(hb, now);
+  if (s(at(3)).state !== 'live' || !/Engine ran 3m ago/.test(s(at(3)).text)) return `a beat 3 minutes old reads "${s(at(3)).text}"`;
+  if (s(at(45)).state !== 'stale') return 'an engine 45 minutes late (three missed runs) is not shown as late';
+  if (s(at(400)).state !== 'dead') return 'an engine silent for hours is not shown as stopped';
+  for (const bad of [null, undefined, {}, { lastFired: 'garbage' }, { ok: false, error: 'x' }])
+    if (s(bad).state !== 'dead' || /ran/i.test(s(bad).text) && !/no heartbeat/.test(s(bad).text)) return `an unreadable heartbeat (${JSON.stringify(bad)}) is not shown as "no heartbeat"`;
+  // CONTROL: the line must actually be drawn on the page, under Live signals.
+  if (!/id="engine-line"/.test(readFileSync('v2/index.html', 'utf8'))) return 'the engine line has no place on the page';
+  if (!/engineLine\(S\.engine, Date\.now\(\)\)/.test(src)) return 'nothing draws the engine line';
   return true;
 });
 

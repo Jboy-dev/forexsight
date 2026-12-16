@@ -1,6 +1,7 @@
 // /api/cron-heartbeat — proof the always-on clock (engine-clock/) is running.
 //
-// The clock POSTs here after every tick; GET shows the last beats.
+// The clock POSTs here after every tick, signed with the CLOCK_KEY secret
+// (x-clock-key header); GET shows the last beats.
 //
 // 16 Dec 2026: this used to keep the beat in the Cache API. That cache is per
 // Cloudflare data centre: the clock's POST landed in one city and every GET
@@ -19,6 +20,10 @@ export async function onRequest(context) {
   if (!kv) return _json({ ok: false, error: 'no KV binding' }, 500);
 
   if (request.method === 'POST') {
+    // Only the clock may post. Without this anyone could make a stopped engine
+    // look alive. Fails CLOSED: no CLOCK_KEY configured, no beat accepted.
+    if (!env.CLOCK_KEY) return _json({ ok: false, error: 'heartbeat locked: no CLOCK_KEY is configured on this site' }, 503);
+    if (request.headers.get('x-clock-key') !== env.CLOCK_KEY) return _json({ ok: false, error: 'unauthorized' }, 401);
     let body = null;
     try { body = await request.json(); } catch {}
     const ts = Number(body && body.ts) || Date.now();

@@ -1083,6 +1083,12 @@ h2.sec:active { cursor: grabbing; }
 #chart-canvas:active { cursor: grabbing; }
 .ch-hint { font-size: 10.5px; color: var(--text-faint); padding: 0 16px 8px; line-height: 1.5; }
 .meta-stale { color: var(--warn); font-weight: 650; }
+.meta-dead { color: var(--down); font-weight: 650; }
+/* When the always-on engine last ran. Shown under "Live signals" because the
+   top status line is hidden on phones. */
+.engine-line { margin: -4px 0 12px; font: 500 11.5px/1.35 var(--mono); color: var(--text-faint); }
+.engine-line:empty { display: none; }
+.engine-line .dot { display: inline-block; vertical-align: 1px; margin-right: 7px; }
 
 /* hold-to-drag: the wait has to be visible, or it reads as unresponsive */
 .seg.ro-holding, .tab.ro-holding { position: relative; }
