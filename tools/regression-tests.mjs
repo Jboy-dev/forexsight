@@ -2463,6 +2463,83 @@ t('the front page and v2/index.html carry the same markup', () => {
 });
 
 
+/* ───── 16 Dec 2026, Stage 2: a crash must not lose signals, and a bad feed
+   must never replace a good one. These run the real gate in a real git repo. ───── */
+
+t('the feed gate refuses a broken, older, or empty-because-failed feed, and keeps a true empty one', () => {
+  const tmp = require_os();
+  const dir = tmp.mkdtemp();
+  const good = (ts, n = 2, extra = {}) => ({ ts, source: 'offline-generator', scanned: 20, faults: 0,
+    signals: Array.from({ length: n }, (_, i) => ({ pair: ['EUR/USD', 'GBP/USD', 'AUD/USD'][i], direction: 'BUY', entry: 1.1, sl: 1.09, tp1: 1.112, tp2: 1.12, tp3: 1.135 })), ...extra });
+  const sh = (c) => execSync(c, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  tmp.write(`${dir}/tools/feed-gate.mjs`, readFileSync('tools/feed-gate.mjs', 'utf8'));
+  tmp.write(`${dir}/tools/validate-signals.mjs`, readFileSync('tools/validate-signals.mjs', 'utf8'));
+  const T0 = 1797400000000;
+  tmp.write(`${dir}/data/latest-signals.json`, JSON.stringify(good(T0)));
+  sh('git init -q && git -c user.email=t@t -c user.name=t add -A && git -c user.email=t@t -c user.name=t commit -qm base');
+  const run = (feedText) => { tmp.write(`${dir}/data/latest-signals.json`, feedText); const out = sh('node tools/feed-gate.mjs 2>&1'); return { out, kept: tmp.read(`${dir}/data/latest-signals.json`) === feedText }; };
+  const cases = [
+    ['torn JSON', '{"ts": 17974', false],
+    ['untradeable signal (stop = entry)', JSON.stringify({ ...good(T0 + 1e6), signals: [{ pair: 'EUR/USD', direction: 'BUY', entry: 1.1, sl: 1.1, tp1: 1.2, tp2: 1.3, tp3: 1.4 }] }), false],
+    ['older than the committed feed', JSON.stringify(good(T0 - 1e6)), false],
+    ['empty because most instruments failed', JSON.stringify(good(T0 + 1e6, 0, { faults: 15 })), false],
+    ['empty from a feed that does not say it scanned', JSON.stringify({ ts: T0 + 1e6, signals: [] }), false],
+    // CONTROLS — these must be KEPT, or the gate is just blocking everything.
+    ['newer valid feed', JSON.stringify(good(T0 + 1e6, 3)), true],
+    ['empty because nothing qualifies (scan ran)', JSON.stringify(good(T0 + 2e6, 0)), true],
+    ['empty live feed, weekend', JSON.stringify({ ts: T0 + 3e6, signals: [], scannerStatus: { state: 'weekend' } }), true],
+  ];
+  for (const [name, text, shouldKeep] of cases) {
+    sh(`git checkout -q -- data/latest-signals.json`);
+    const r = run(text);
+    if (r.kept !== shouldKeep) return `${name}: the gate ${r.kept ? 'KEPT' : 'REFUSED'} it — ${r.out.trim().split('\n').pop()}`;
+    if (!shouldKeep && tmp.read(`${dir}/data/latest-signals.json`) !== JSON.stringify(good(T0))) return `${name}: refused, but the committed feed was not put back`;
+  }
+  return true;
+});
+
+t('a save that fails leaves the old file whole, and a save keeps a .bak', () => {
+  const tmp = require_os();
+  const dir = tmp.mkdtemp();
+  const f = `${dir}/feed.json`;
+  const script = `
+    import { writeJsonAtomic } from ${JSON.stringify(process.cwd() + '/tools/_atomic.mjs')};
+    import { readFileSync, existsSync, readdirSync } from 'fs';
+    writeJsonAtomic(${JSON.stringify(f)}, { v: 1 });
+    writeJsonAtomic(${JSON.stringify(f)}, { v: 2 });
+    const a = { v: 3 }; a.self = a;              // cannot be serialised
+    let threw = false; try { writeJsonAtomic(${JSON.stringify(f)}, a); } catch { threw = true; }
+    console.log(JSON.stringify({ now: JSON.parse(readFileSync(${JSON.stringify(f)}, 'utf8')), bak: JSON.parse(readFileSync(${JSON.stringify(f + '.bak')}, 'utf8')), threw, left: readdirSync(${JSON.stringify(dir)}).filter(x => x.includes('.tmp-')).length }));`;
+  const sf = `${tmp.mkdtemp()}/atomic.mjs`;
+  tmp.write(sf, script);
+  let o;
+  try { o = JSON.parse(execSync(`node ${sf}`, { encoding: 'utf8' }).trim()); } catch (e) { return `could not run: ${e.message.split('\n')[0]}`; }
+  if (!o.threw) return 'a value that cannot be saved did not raise an error';
+  if (o.now.v !== 2) return `after a failed save the file holds ${JSON.stringify(o.now)}, not the last good save`;
+  if (o.bak.v !== 1) return 'the .bak is not the previous good copy';
+  if (o.left) return 'a failed save left a temporary file behind';
+  // CONTROL: the feed writers must actually use it.
+  for (const t of ['tools/generate-signals.mjs', 'tools/merge-proven.mjs'])
+    if (!/writeJsonAtomic\(/.test(readFileSync(t, 'utf8')) || /writeFileSync\([^)]*latest-signals|writeFileSync\(FILE/.test(readFileSync(t, 'utf8'))) return `${t} still writes the feed directly`;
+  if (!/scanned:/.test(readFileSync('tools/generate-signals.mjs', 'utf8'))) return 'the generator does not say how many instruments it scanned, so an empty feed cannot be judged';
+  return true;
+});
+
+t('a crashed research step does not stop the save, and the gate runs before it', () => {
+  for (const [wf, step] of [['.github/workflows/watch-offset.yml', 'Commit if changed'], ['.github/workflows/mirror-signals.yml', 'Commit + push if changed']]) {
+    const y = readFileSync(wf, 'utf8');
+    const i = y.indexOf(`- name: ${step}`);
+    if (i < 0) return `${wf}: no "${step}" step`;
+    const next = y.indexOf('\n      - name:', i + 10);
+    const body = y.slice(i, next < 0 ? undefined : next);
+    if (!/\n\s+if: \$\{\{ !cancelled\(\) \}\}/.test(body)) return `${wf}: "${step}" is skipped whenever any earlier step fails, so fresh signals are lost`;
+    const g = body.indexOf('node tools/feed-gate.mjs'), a = body.indexOf('git add data/');
+    if (g < 0 || a < 0 || g > a) return `${wf}: the feed gate does not run before the save`;
+  }
+  return true;
+});
+
+
 // Small sync helpers for tests that need a scratch directory or a local server.
 import { mkdtempSync, mkdirSync, writeFileSync as _wfs } from 'fs';
 import { tmpdir } from 'os';

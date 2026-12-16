@@ -12,6 +12,7 @@
 // for strategies that currently clear the control test. Nothing overwrites the
 // engine's output, so a healthy Cloudflare deployment loses nothing.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
+import { writeJsonAtomic } from './_atomic.mjs';
 import { evaluate as evaluateProven } from './proven-strategies.mjs';
 
 const FILE = 'data/latest-signals.json';
@@ -75,7 +76,7 @@ if (added.length) {
   payload.signals.push(...added);
   payload.count = payload.signals.length;
   payload.provenAdded = added.length;
-  writeFileSync(FILE, JSON.stringify(payload, null, 2));
+  writeJsonAtomic(FILE, payload);
 }
 console.log(`proven merge: ${added.length} signal(s) added to ${payload.signals.length - added.length} existing`
   + (added.length ? ` — ${[...new Set(added.map(a => a.provenStrategy))].join(', ')}` : ''));

@@ -302,10 +302,18 @@ jobs:
         continue-on-error: true
 
       - name: Commit + push if changed
+        # Runs even when an earlier research step crashed. Before 16 Dec a
+        # crash anywhere stopped the job before this step, so that run's fresh
+        # signals were thrown away. The job still shows as failed, so the crash
+        # is not hidden. feed-gate first puts the committed feed back if the new
+        # one is broken, older, or empty because the scan failed.
+        if: ${{ !cancelled() }}
         run: |
           cd $GITHUB_WORKSPACE
           git config user.name "signals-mirror-bot"
           git config user.email "actions@github.com"
+          node tools/feed-gate.mjs
+          rm -f data/*.bak data/*.tmp-*
           git add data/
           if ! git diff --cached --quiet; then
             git commit -m "chore: mirror signals snapshot $(date -u +%H:%M)"

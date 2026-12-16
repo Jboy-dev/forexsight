@@ -21,6 +21,7 @@
 //   node tools/generate-signals.mjs --dry-run  # prints, writes nothing
 
 import { writeFileSync, mkdirSync, readFileSync } from 'fs';
+import { writeJsonAtomic } from './_atomic.mjs';
 import { strictAnalyze } from '../functions/api/check-signals.js';
 import { fetchHighImpact, assess as assessNews, WINDOWS as NEWS_WINDOWS } from './news-gate.mjs';
 import { evaluate as evaluateProven, PROVEN } from './proven-strategies.mjs';
@@ -613,6 +614,11 @@ const payload = {
   count: signals.length,
   signals,
   source: 'offline-generator',
+  // How many instruments were tried, and how many failed for a real reason
+  // (a market closed for the weekend is not a fault). tools/feed-gate.mjs
+  // uses these to tell "nothing qualifies" from "the scan broke".
+  scanned: Object.keys(PAIR_SYMBOLS).length,
+  faults: errors.filter((e) => !/not a fault/.test(e)).length,
   correlationFiltered: beforeDedupe - signals.length,
   // Stated plainly so the app and anyone reading the file knows this came
   // from the standby path, not the live Cloudflare scan.
@@ -627,7 +633,7 @@ if (DRY) {
   console.log(`\n${signals.length} signals, ${errors.length} errors`);
 } else {
   mkdirSync('data', { recursive: true });
-  writeFileSync('data/latest-signals.json', JSON.stringify(payload, null, 2));
+  writeJsonAtomic('data/latest-signals.json', payload);
   console.log(`wrote data/latest-signals.json — ${signals.length} signals`);
   if (errors.length) console.log('errors: ' + errors.join(' | '));
 }
