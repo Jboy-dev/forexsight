@@ -1,99 +1,86 @@
 {
-  "ts": 1797392181401,
-  "isoTime": "2026-12-16T03:36:21.401Z",
+  "ts": 1797432499777,
+  "isoTime": "2026-12-16T14:48:19.777Z",
   "builtBy": "tools/strategy-trials.mjs",
   "instruments": 19,
-  "totalDailyBars": 96545,
+  "totalDailyBars": 97078,
   "hypotheses": 288,
   "bonferroniBarT": 3.75,
   "method": "daily bars, entry at next open, v442 managed ladder, costs charged, NON-OVERLAPPING trades, three-way split with the newest 25% opened once, random-entry null at matched trade count",
   "trainTop": [
     {
-      "name": "rsi-reversion × contracting × SL4",
-      "n": 240,
-      "avgR": 0.2019,
-      "t": 2.36
-    },
-    {
       "name": "rsi-reversion × above-200 × SL4",
-      "n": 248,
-      "avgR": 0.1898,
-      "t": 2.31
+      "n": 245,
+      "avgR": 0.2284,
+      "t": 2.73
     },
     {
       "name": "rsi-reversion × vol-high × SL3",
-      "n": 370,
-      "avgR": 0.1439,
-      "t": 2.24
+      "n": 372,
+      "avgR": 0.1558,
+      "t": 2.42
+    },
+    {
+      "name": "rsi-reversion × contracting × SL4",
+      "n": 240,
+      "avgR": 0.2045,
+      "t": 2.4
     },
     {
       "name": "rsi-reversion × vol-high × SL4",
-      "n": 274,
-      "avgR": 0.1549,
-      "t": 2.06
-    },
-    {
-      "name": "ma-cross-20-50 × none × SL3",
-      "n": 525,
-      "avgR": 0.0894,
-      "t": 1.65
-    },
-    {
-      "name": "ma-cross-20-50 × with-200 × SL3",
-      "n": 381,
-      "avgR": 0.101,
-      "t": 1.56
+      "n": 275,
+      "avgR": 0.1558,
+      "t": 2.08
     },
     {
       "name": "rsi-reversion × above-200 × SL3",
-      "n": 316,
-      "avgR": 0.1074,
-      "t": 1.5
+      "n": 313,
+      "avgR": 0.1259,
+      "t": 1.74
+    },
+    {
+      "name": "ma-cross-20-50 × none × SL3",
+      "n": 531,
+      "avgR": 0.0866,
+      "t": 1.61
+    },
+    {
+      "name": "ma-cross-20-50 × with-200 × SL3",
+      "n": 385,
+      "avgR": 0.0955,
+      "t": 1.48
     },
     {
       "name": "momentum-60 × vol-low × SL4",
-      "n": 435,
-      "avgR": 0.081,
-      "t": 1.37
-    },
-    {
-      "name": "ma-cross-20-50 × above-200 × SL3",
-      "n": 254,
-      "avgR": 0.0885,
-      "t": 1.14
+      "n": 439,
+      "avgR": 0.0811,
+      "t": 1.38
     },
     {
       "name": "rsi-reversion × against-200 × SL4",
-      "n": 385,
-      "avgR": 0.0623,
-      "t": 0.98
+      "n": 382,
+      "avgR": 0.0797,
+      "t": 1.23
+    },
+    {
+      "name": "rsi-reversion × contracting × SL3",
+      "n": 289,
+      "avgR": 0.0876,
+      "t": 1.15
     }
   ],
   "survivors": [
     {
       "name": "rsi-reversion × above-200 × SL4",
       "train": {
-        "n": 248,
-        "avgR": 0.1898,
-        "t": 2.31
+        "n": 245,
+        "avgR": 0.2284,
+        "t": 2.73
       },
       "validate": {
-        "n": 134,
-        "avgR": 0.2975,
-        "t": 2.48
-      }
-    },
-    {
-      "name": "ma-cross-20-50 × none × SL3",
-      "train": {
-        "n": 525,
-        "avgR": 0.0894,
-        "t": 1.65
-      },
-      "validate": {
-        "n": 303,
-        "avgR": 0.1019,
-        "t": 1.37
+        "n": 133,
+        "avgR": 0.3057,
+        "t": 2.54
       }
     }
   ],
@@ -103,57 +90,30 @@
       "entry": "rsi-reversion",
       "filter": "above-200",
       "train": {
-        "n": 248,
-        "avgR": 0.1898,
-        "t": 2.31
+        "n": 245,
+        "avgR": 0.2284,
+        "t": 2.73
       },
       "validate": {
-        "n": 134,
-        "avgR": 0.2975,
-        "t": 2.48
+        "n": 133,
+        "avgR": 0.3057,
+        "t": 2.54
       },
       "sealed": {
-        "n": 134,
-        "avgR": 0.0985,
-        "t": 0.92,
-        "nullP95": 0.1239,
-        "nullMean": -0.0372,
-        "nullP05": -0.1704,
+        "n": 135,
+        "avgR": 0.0908,
+        "t": 0.85,
+        "nullP95": 0.1365,
+        "nullMean": -0.0383,
+        "nullP05": -0.2001,
         "nullTrades": 133,
         "beatsNull": false,
-        "clearsBar": false,
-        "passes": false
-      }
-    },
-    {
-      "name": "ma-cross-20-50 × none × SL3",
-      "entry": "ma-cross-20-50",
-      "filter": "none",
-      "train": {
-        "n": 525,
-        "avgR": 0.0894,
-        "t": 1.65
-      },
-      "validate": {
-        "n": 303,
-        "avgR": 0.1019,
-        "t": 1.37
-      },
-      "sealed": {
-        "n": 248,
-        "avgR": 0.2026,
-        "t": 2.53,
-        "nullP95": 0.0735,
-        "nullMean": -0.051,
-        "nullP05": -0.1719,
-        "nullTrades": 247,
-        "beatsNull": true,
         "clearsBar": false,
         "passes": false
       }
     }
   ],
   "passed": [],
-  "verdict": "Nothing cleared. 288 combinations tested, 2 repeated on validation, 2 reached the sealed set, 0 passed it. On this evidence no combination here earns a place in the signal path.",
+  "verdict": "Nothing cleared. 288 combinations tested, 1 repeated on validation, 1 reached the sealed set, 0 passed it. On this evidence no combination here earns a place in the signal path.",
   "timeframe": "15m"
 }
