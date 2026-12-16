@@ -33,6 +33,8 @@ export async function onRequest(context) {
       receivedAt: new Date().toISOString(),
       source: String((body && body.source) || 'unknown').slice(0, 40),
       results: Array.isArray(body && body.results) ? body.results.slice(0, 10) : [],
+      // What the clock did about late GitHub engine jobs (engine-clock/dispatch.js).
+      jobs: Array.isArray(body && body.jobs) ? body.jobs.slice(0, 4) : [],
     };
     let prev = null;
     try { prev = await kv.get(KEY, 'json'); } catch {}
@@ -58,6 +60,7 @@ export async function onRequest(context) {
     isFresh: ageSec < 2 * EXPECTED_SEC,   // fresh if it beat within two intervals
     expectedIntervalSec: EXPECTED_SEC,
     lastResults: latest.results,
+    lastJobs: latest.jobs || [],
     history: (saved.history || []).slice(0, 10).map((h) => ({
       isoTime: h.isoTime,
       ageMinutes: Math.round((Date.now() - h.ts) / 60000),

@@ -2540,6 +2540,40 @@ t('a crashed research step does not stop the save, and the gate runs before it',
 });
 
 
+t('the clock restarts a late engine job, never a running one, and does nothing without a token', () => {
+  const script = `
+    import { needsDispatch, restartLateJobs } from ${JSON.stringify(process.cwd() + '/engine-clock/dispatch.js')};
+    const now = Date.parse('2026-12-16T20:00:00Z');
+    const run = (minAgo, status = 'completed') => ({ status, created_at: new Date(now - minAgo * 60000).toISOString() });
+    const calls = [];
+    const fakeFetch = (latest) => async (url, opt = {}) => { calls.push((opt.method || 'GET') + ' ' + url.replace(/.*workflows\\//, '')); return url.endsWith('/dispatches') ? { status: 204, ok: true } : { ok: true, status: 200, json: async () => ({ workflow_runs: latest ? [latest] : [] }) }; };
+    const o = {
+      fresh: needsDispatch(run(10), now, 35).go,
+      late: needsDispatch(run(90), now, 35).go,
+      running: needsDispatch(run(90, 'in_progress'), now, 35).go,
+      queued: needsDispatch(run(500, 'queued'), now, 35).go,
+      none: needsDispatch(null, now, 35).go,
+    };
+    calls.length = 0; o.noToken = await restartLateJobs('', now, fakeFetch(run(500))); o.noTokenCalls = calls.length;
+    calls.length = 0; await restartLateJobs('t', now, fakeFetch(run(500))); o.lateCalls = calls.slice();
+    calls.length = 0; await restartLateJobs('t', now, fakeFetch(run(500, 'in_progress'))); o.runningCalls = calls.slice();
+    console.log(JSON.stringify(o));`;
+  const tmp = require_os();
+  const f = `${tmp.mkdtemp()}/disp.mjs`;
+  tmp.write(f, script);
+  let o;
+  try { o = JSON.parse(execSync(`node ${f}`, { encoding: 'utf8' }).trim()); } catch (e) { return `could not run: ${e.message.split('\n')[0]}`; }
+  if (o.fresh) return 'a job that ran 10 minutes ago was restarted';
+  if (o.running || o.queued) return 'a job already running or queued was started again';
+  if (!o.late || !o.none) return 'a job 90 minutes late (or never run) was not restarted';
+  if (o.noTokenCalls !== 0) return 'with no token it still called GitHub';
+  if (o.runningCalls.some((c) => c.startsWith('POST'))) return 'it dispatched while a run was in progress';
+  // CONTROL: with a token and a late job it really does start one of each.
+  if (o.lateCalls.filter((c) => c.startsWith('POST')).length !== 2) return `a late job with a token was not dispatched: ${o.lateCalls.join(', ')}`;
+  return true;
+});
+
+
 // Small sync helpers for tests that need a scratch directory or a local server.
 import { mkdtempSync, mkdirSync, writeFileSync as _wfs } from 'fs';
 import { tmpdir } from 'os';
