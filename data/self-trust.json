@@ -1,10 +1,10 @@
 {
   "ok": true,
   "version": "v427-readiness-plus-performance",
-  "timestamp": "2026-12-17T09:25:45.322Z",
+  "timestamp": "2026-12-17T09:36:46.296Z",
   "trustScore": 100,
   "trustLabel": "System Readiness",
-  "performanceScore": 53,
+  "performanceScore": 18,
   "readiness": {
     "score": 100,
     "activeGates": 11,
@@ -87,13 +87,13 @@
   "components": {
     "filteredLive": {
       "label": "Filtered-tier WR (what you actually trade)",
-      "score": null,
-      "note": "insufficient data"
+      "score": 0,
+      "weight": 0.35
     },
     "recentAll": {
       "label": "Recent 20-signal momentum",
-      "score": null,
-      "note": "insufficient data"
+      "score": 0,
+      "weight": 0.2
     },
     "calibration": {
       "label": "Confidence calibration",
@@ -102,7 +102,7 @@
     },
     "activeQuality": {
       "label": "Live setup quality",
-      "score": 37,
+      "score": 32,
       "weight": 0.2
     },
     "selectivity": {
@@ -113,23 +113,23 @@
   },
   "filteredTier": {
     "note": "What you actually trade — tier=best/platinum/elite or 2+ strategies",
-    "resolvedSignals": 0,
-    "lifetimeWinRate": null,
+    "resolvedSignals": 1,
+    "lifetimeWinRate": 0,
     "recentWinRate": null
   },
   "allTier": {
     "note": "All resolved signals including lower tiers",
-    "totalResolved": 0,
-    "lifetimeWinRate": null,
-    "recentWindowSize": 0,
-    "recentWinRate": null
+    "totalResolved": 1,
+    "lifetimeWinRate": 0,
+    "recentWindowSize": 1,
+    "recentWinRate": 0
   },
   "activeQuality": {
     "signalCount": 7,
-    "avgConfidence": 57,
-    "avgStrategies": 1.6,
+    "avgConfidence": 53,
+    "avgStrategies": 1.1,
     "avgRR": 3.5,
-    "score": 37
+    "score": 32
   },
   "selectivity": {
     "note": "candidate count unavailable — assuming baseline strict filter",
@@ -137,7 +137,12 @@
   },
   "calibration": null,
   "historicalBacktest": {
-    "note": "not yet computed — running in background"
+    "note": "INFORMATIONAL ONLY — raw strategy without filters. Not in trust score.",
+    "totalYearsCovered": 10.1,
+    "totalSignals": 390,
+    "wins": 165,
+    "losses": 225,
+    "winRate": 42
   },
   "interpretation": "VERY HIGH TRUST — filtered signals calibrated & outperforming"
 }
