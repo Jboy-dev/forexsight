@@ -2574,6 +2574,18 @@ t('the clock restarts a late engine job, never a running one, and does nothing w
 });
 
 
+t('health calls the feed fresh between two 15-minute engine runs', () => {
+  const h = readFileSync('functions/api/health.js', 'utf8');
+  const m = h.match(/const isFresh = ageSec <= ([^;]+);/);
+  if (!m) return 'health.js no longer has a freshness window';
+  const win = Function(`return (${m[1]})`)();
+  // 13 minutes after a run is normal (seen YELLOW on 17 Dec with a 10-minute window).
+  if (win < 13 * 60) return `the window is ${win}s, so health turns YELLOW between normal runs`;
+  // CONTROL: two missed runs must still show stale.
+  if (win > 35 * 60) return `the window is ${win}s, so two missed runs would still look fresh`;
+  return true;
+});
+
 // Small sync helpers for tests that need a scratch directory or a local server.
 import { mkdtempSync, mkdirSync, writeFileSync as _wfs } from 'fs';
 import { tmpdir } from 'os';

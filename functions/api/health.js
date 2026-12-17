@@ -22,13 +22,16 @@ export async function onRequest(context) {
       } else {
         const data = JSON.parse(raw);
         const ageSec = Math.round((Date.now() - (data.ts || 0)) / 1000);
-        const isFresh = ageSec <= 600; // 10 min freshness window
+        // The clock (engine-clock/) scans every 15 minutes, so a 10-minute window
+        // reported YELLOW for 5 minutes of every 15 while nothing was wrong (seen
+        // 17 Dec). Fresh = within two runs.
+        const isFresh = ageSec <= 2 * 15 * 60;
         checks.signals = {
           ok: isFresh,
           count: data.count || 0,
           ageSeconds: ageSec,
           fresh: isFresh,
-          msg: isFresh ? 'fresh' : `stale ${ageSec}s — open app to trigger rescan`,
+          msg: isFresh ? 'fresh' : `stale ${Math.round(ageSec / 60)} min — the 15-minute engine clock has missed at least two runs`,
         };
         if (!isFresh) allGreen = false;
       }
