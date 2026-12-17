@@ -1,31 +1,42 @@
 {
-  "ts": 1797475970565,
-  "isoTime": "2026-12-17T02:52:50.565Z",
+  "ts": 1797499550774,
+  "isoTime": "2026-12-17T09:25:50.774Z",
   "measuredOn": "every signal, not episode averages",
-  "signalsAnalysed": 153,
-  "won": 64,
-  "lost": 89,
+  "signalsAnalysed": 150,
+  "won": 60,
+  "lost": 90,
   "slicesClearingZero": 5,
   "chanceBaseline": {
     "mean": 1.6,
-    "sd": 1.4,
+    "sd": 1.3,
     "range": [
       0,
       5
     ],
     "shuffles": 30
   },
-  "threshold": 3,
+  "threshold": 2.9,
   "beatsChance": true,
   "findings": [
     {
+      "feature": "session",
+      "value": "16-19 UTC",
+      "n": 20,
+      "avgR": -0.625,
+      "ci": [
+        -0.93,
+        -0.245
+      ],
+      "direction": "negative"
+    },
+    {
       "feature": "strategy",
       "value": "MACD",
-      "n": 33,
-      "avgR": -0.556,
+      "n": 32,
+      "avgR": -0.586,
       "ci": [
-        -0.788,
-        -0.268
+        -0.825,
+        -0.296
       ],
       "direction": "negative"
     },
@@ -35,8 +46,8 @@
       "n": 39,
       "avgR": -0.501,
       "ci": [
-        -0.75,
-        -0.228
+        -0.751,
+        -0.223
       ],
       "direction": "negative"
     },
@@ -47,7 +58,7 @@
       "avgR": -0.481,
       "ci": [
         -0.835,
-        -0.075
+        -0.078
       ],
       "direction": "negative"
     },
@@ -57,42 +68,19 @@
       "n": 20,
       "avgR": -0.468,
       "ci": [
-        -0.793,
-        -0.09
+        -0.815,
+        -0.098
       ],
       "direction": "negative"
-    },
-    {
-      "feature": "session",
-      "value": "20-23 UTC",
-      "n": 21,
-      "avgR": 0.562,
-      "ci": [
-        0.003,
-        1.089
-      ],
-      "direction": "positive"
     }
   ],
-  "positiveFindings": [
-    {
-      "feature": "session",
-      "value": "20-23 UTC",
-      "n": 21,
-      "avgR": 0.562,
-      "ci": [
-        0.003,
-        1.089
-      ],
-      "direction": "positive"
-    }
-  ],
+  "positiveFindings": [],
   "lossShape": {
-    "total": 89,
-    "fullStopOuts": 89,
+    "total": 90,
+    "fullStopOuts": 90,
     "partial": 0,
     "reachedTp1First": 0,
     "note": "Losses that first reached TP1 then reversed are the ones trade management can address; full stop-outs without reaching TP1 are not."
   },
-  "verdict": "5 slices clear zero against a chance baseline of 1.6, including 1 positive — worth investigating, not yet worth trading."
+  "verdict": "5 slices clear zero against a chance baseline of 1.6, but every one is NEGATIVE. The system loses broadly rather than in a removable subset."
 }
