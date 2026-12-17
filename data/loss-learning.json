@@ -1,21 +1,21 @@
 {
-  "ts": 1797523590572,
-  "isoTime": "2026-12-17T16:06:30.572Z",
+  "ts": 1797539273912,
+  "isoTime": "2026-12-17T20:27:53.912Z",
   "measuredOn": "every signal, not episode averages",
-  "signalsAnalysed": 162,
-  "won": 59,
-  "lost": 103,
-  "slicesClearingZero": 9,
+  "signalsAnalysed": 166,
+  "won": 56,
+  "lost": 110,
+  "slicesClearingZero": 14,
   "chanceBaseline": {
-    "mean": 5.3,
-    "sd": 2.4,
+    "mean": 9.4,
+    "sd": 1.6,
     "range": [
-      0,
-      11
+      6,
+      13
     ],
     "shuffles": 30
   },
-  "threshold": 7.7,
+  "threshold": 11,
   "beatsChance": true,
   "findings": [
     {
@@ -25,18 +25,29 @@
       "avgR": -0.629,
       "ci": [
         -0.862,
-        -0.352
+        -0.34
+      ],
+      "direction": "negative"
+    },
+    {
+      "feature": "pair",
+      "value": "BTC/USD",
+      "n": 23,
+      "avgR": -0.616,
+      "ci": [
+        -0.878,
+        -0.274
       ],
       "direction": "negative"
     },
     {
       "feature": "confidenceBand",
       "value": "conf 70-85",
-      "n": 40,
-      "avgR": -0.548,
+      "n": 42,
+      "avgR": -0.57,
       "ci": [
-        -0.791,
-        -0.272
+        -0.802,
+        -0.306
       ],
       "direction": "negative"
     },
@@ -47,51 +58,84 @@
       "avgR": -0.545,
       "ci": [
         -0.867,
-        -0.15
+        -0.156
       ],
       "direction": "negative"
     },
     {
       "feature": "pair",
-      "value": "BTC/USD",
-      "n": 23,
-      "avgR": -0.526,
+      "value": "XAU/USD",
+      "n": 22,
+      "avgR": -0.516,
       "ci": [
-        -0.817,
-        -0.137
+        -0.842,
+        -0.17
       ],
       "direction": "negative"
     },
     {
       "feature": "independence",
       "value": "2 independent",
-      "n": 37,
-      "avgR": -0.373,
+      "n": 40,
+      "avgR": -0.42,
       "ci": [
-        -0.65,
-        -0.064
-      ],
-      "direction": "negative"
-    },
-    {
-      "feature": "strategyCount",
-      "value": "4 strategies",
-      "n": 28,
-      "avgR": -0.352,
-      "ci": [
-        -0.65,
-        -0.013
+        -0.687,
+        -0.124
       ],
       "direction": "negative"
     },
     {
       "feature": "adxBand",
       "value": "ADX 30+",
-      "n": 67,
-      "avgR": -0.319,
+      "n": 70,
+      "avgR": -0.407,
       "ci": [
-        -0.556,
-        -0.069
+        -0.642,
+        -0.167
+      ],
+      "direction": "negative"
+    },
+    {
+      "feature": "regime",
+      "value": "TRENDING",
+      "n": 43,
+      "avgR": -0.397,
+      "ci": [
+        -0.681,
+        -0.068
+      ],
+      "direction": "negative"
+    },
+    {
+      "feature": "killzone",
+      "value": "in killzone",
+      "n": 36,
+      "avgR": -0.376,
+      "ci": [
+        -0.711,
+        -0.008
+      ],
+      "direction": "negative"
+    },
+    {
+      "feature": "strategyCount",
+      "value": "4 strategies",
+      "n": 29,
+      "avgR": -0.375,
+      "ci": [
+        -0.687,
+        -0.045
+      ],
+      "direction": "negative"
+    },
+    {
+      "feature": "strategy",
+      "value": "TREND",
+      "n": 68,
+      "avgR": -0.321,
+      "ci": [
+        -0.56,
+        -0.053
       ],
       "direction": "negative"
     },
@@ -101,30 +145,41 @@
       "n": 59,
       "avgR": -0.313,
       "ci": [
-        -0.575,
-        -0.035
+        -0.557,
+        -0.029
       ],
       "direction": "negative"
     },
     {
       "feature": "strategy",
-      "value": "TREND",
-      "n": 65,
-      "avgR": -0.29,
+      "value": "VWAP",
+      "n": 88,
+      "avgR": -0.286,
       "ci": [
-        -0.541,
-        -0.022
+        -0.505,
+        -0.049
+      ],
+      "direction": "negative"
+    },
+    {
+      "feature": "htfAlignment",
+      "value": "aligned",
+      "n": 103,
+      "avgR": -0.247,
+      "ci": [
+        -0.463,
+        -0.01
       ],
       "direction": "negative"
     }
   ],
   "positiveFindings": [],
   "lossShape": {
-    "total": 103,
-    "fullStopOuts": 103,
+    "total": 110,
+    "fullStopOuts": 110,
     "partial": 0,
     "reachedTp1First": 0,
     "note": "Losses that first reached TP1 then reversed are the ones trade management can address; full stop-outs without reaching TP1 are not."
   },
-  "verdict": "9 slices clear zero against a chance baseline of 5.3, but every one is NEGATIVE. The system loses broadly rather than in a removable subset."
+  "verdict": "14 slices clear zero against a chance baseline of 9.4, but every one is NEGATIVE. The system loses broadly rather than in a removable subset."
 }
