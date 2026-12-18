@@ -1,12 +1,94 @@
 {
   "ok": true,
   "version": "v379-setup-radar",
-  "timestamp": "2026-12-18T11:11:00.243Z",
+  "timestamp": "2026-12-18T16:38:57.171Z",
   "scanned": 15,
-  "setupsFound": 0,
+  "setupsFound": 2,
   "passedMainGate": 0,
-  "heldBackButValid": 0,
+  "heldBackButValid": 2,
   "minStrengthFilter": 30,
-  "radar": [],
+  "radar": [
+    {
+      "pair": "NAS100",
+      "direction": "BUY",
+      "confidence": 61,
+      "strength": 59,
+      "verdict": "WEAK LONG — 61% conviction",
+      "timeHorizon": "2-4 hours",
+      "entry": 27715.9,
+      "sl": 27549.6,
+      "tp1": 28092,
+      "tp3": 29032.2,
+      "slPips": 166,
+      "tp1Pips": 376,
+      "tp3Pips": 1316,
+      "rrTP1": 2.26,
+      "rrTP3": 7.92,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "daily HTF opposed",
+      "topFactors": [
+        {
+          "name": "Higher timeframe (4H) trend UP",
+          "weight": 20,
+          "note": ""
+        },
+        {
+          "name": "Price > EMA20 > EMA50 (bullish stack)",
+          "weight": 15,
+          "note": ""
+        },
+        {
+          "name": "MACD histogram positive (bullish momentum)",
+          "weight": 15,
+          "note": ""
+        }
+      ],
+      "bullVsBear": {
+        "bull": 50,
+        "bear": 15,
+        "marginPct": 54
+      },
+      "reasoning": "Weighted consensus favors LONG with 61% conviction. Top drivers: Higher timeframe (4H) trend UP; Price > EMA20 > EMA50 (bullish stack); MACD histogram positive (bullish momentum). HTF up. Structure range. Manage risk with the levels below."
+    },
+    {
+      "pair": "US30",
+      "direction": "SELL",
+      "confidence": 61,
+      "strength": 55,
+      "verdict": "WEAK SHORT — 61% conviction",
+      "timeHorizon": "2-4 hours",
+      "entry": 49790.6,
+      "sl": 50039.6,
+      "tp1": 49372.5,
+      "tp3": 48327,
+      "slPips": 249,
+      "tp1Pips": 418,
+      "tp3Pips": 1464,
+      "rrTP1": 1.68,
+      "rrTP3": 5.88,
+      "passedMainGate": false,
+      "mainTier": null,
+      "heldBackReason": "Not scanned by strict pipeline (or filtered before platinum gate)",
+      "topFactors": [
+        {
+          "name": "Higher timeframe (4H) trend DOWN",
+          "weight": 20,
+          "note": ""
+        },
+        {
+          "name": "RSI 74.6 — overbought (reversal risk)",
+          "weight": 15,
+          "note": ""
+        }
+      ],
+      "bullVsBear": {
+        "bull": 15,
+        "bear": 35,
+        "marginPct": 40
+      },
+      "reasoning": "Weighted consensus favors SHORT with 61% conviction. Top drivers: Higher timeframe (4H) trend DOWN; RSI 74.6 — overbought (reversal risk). HTF down. Structure range. Manage risk with the levels below."
+    }
+  ],
   "note": "Every pair with meaningful directional bias appears here. mainTier is set if it passed the strict signal gate. Otherwise heldBackReason explains why — the setup is still real."
 }
