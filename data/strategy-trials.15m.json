@@ -1,9 +1,9 @@
 {
-  "ts": 1797591796906,
-  "isoTime": "2026-12-18T11:03:16.906Z",
+  "ts": 1797612053335,
+  "isoTime": "2026-12-18T16:40:53.335Z",
   "builtBy": "tools/strategy-trials.mjs",
   "instruments": 19,
-  "totalDailyBars": 96936,
+  "totalDailyBars": 97280,
   "hypotheses": 288,
   "bonferroniBarT": 3.75,
   "method": "daily bars, entry at next open, v442 managed ladder, costs charged, NON-OVERLAPPING trades, three-way split with the newest 25% opened once, random-entry null at matched trade count",
@@ -11,62 +11,62 @@
     {
       "name": "rsi-reversion × above-200 × SL4",
       "n": 245,
-      "avgR": 0.2301,
-      "t": 2.79
+      "avgR": 0.2068,
+      "t": 2.52
+    },
+    {
+      "name": "rsi-trend × below-200 × SL4",
+      "n": 400,
+      "avgR": 0.084,
+      "t": 1.38
+    },
+    {
+      "name": "rsi-reversion × vol-high × SL4",
+      "n": 276,
+      "avgR": 0.0975,
+      "t": 1.32
     },
     {
       "name": "rsi-reversion × above-200 × SL3",
       "n": 317,
-      "avgR": 0.107,
-      "t": 1.49
-    },
-    {
-      "name": "rsi-reversion × vol-high × SL4",
-      "n": 272,
-      "avgR": 0.1046,
-      "t": 1.41
-    },
-    {
-      "name": "rsi-trend × below-200 × SL4",
-      "n": 396,
-      "avgR": 0.0798,
-      "t": 1.31
+      "avgR": 0.0915,
+      "t": 1.28
     },
     {
       "name": "rsi-reversion × contracting × SL4",
-      "n": 257,
-      "avgR": 0.1017,
-      "t": 1.26
-    },
-    {
-      "name": "rsi-reversion × vol-high × SL3",
-      "n": 379,
-      "avgR": 0.0754,
+      "n": 258,
+      "avgR": 0.0974,
       "t": 1.21
     },
     {
       "name": "rsi-trend × below-200 × SL3",
-      "n": 603,
-      "avgR": 0.0605,
-      "t": 1.2
+      "n": 609,
+      "avgR": 0.0585,
+      "t": 1.17
     },
     {
-      "name": "rsi-trend × contracting × SL3",
-      "n": 674,
-      "avgR": 0.0459,
-      "t": 0.96
+      "name": "rsi-reversion × vol-high × SL3",
+      "n": 386,
+      "avgR": 0.0657,
+      "t": 1.06
     },
     {
       "name": "ma-cross-20-50 × none × SL3",
-      "n": 529,
-      "avgR": 0.0503,
+      "n": 532,
+      "avgR": 0.0501,
       "t": 0.94
     },
     {
-      "name": "rsi-reversion × against-200 × SL4",
-      "n": 395,
-      "avgR": 0.0536,
-      "t": 0.84
+      "name": "rsi-trend × contracting × SL3",
+      "n": 681,
+      "avgR": 0.0368,
+      "t": 0.78
+    },
+    {
+      "name": "ma-cross-20-50 × vol-high × SL2.25",
+      "n": 312,
+      "avgR": 0.0518,
+      "t": 0.72
     }
   ],
   "survivors": [
@@ -74,13 +74,13 @@
       "name": "rsi-reversion × above-200 × SL4",
       "train": {
         "n": 245,
-        "avgR": 0.2301,
-        "t": 2.79
+        "avgR": 0.2068,
+        "t": 2.52
       },
       "validate": {
-        "n": 126,
-        "avgR": 0.3025,
-        "t": 2.42
+        "n": 125,
+        "avgR": 0.3242,
+        "t": 2.59
       }
     }
   ],
@@ -91,21 +91,21 @@
       "filter": "above-200",
       "train": {
         "n": 245,
-        "avgR": 0.2301,
-        "t": 2.79
+        "avgR": 0.2068,
+        "t": 2.52
       },
       "validate": {
-        "n": 126,
-        "avgR": 0.3025,
-        "t": 2.42
+        "n": 125,
+        "avgR": 0.3242,
+        "t": 2.59
       },
       "sealed": {
-        "n": 147,
-        "avgR": -0.0194,
-        "t": -0.2,
-        "nullP95": 0.1106,
-        "nullMean": -0.0331,
-        "nullP05": -0.1873,
+        "n": 155,
+        "avgR": -0.008,
+        "t": -0.08,
+        "nullP95": 0.1198,
+        "nullMean": -0.0353,
+        "nullP05": -0.1877,
         "nullTrades": 152,
         "beatsNull": false,
         "clearsBar": false,
