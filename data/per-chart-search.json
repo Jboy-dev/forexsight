@@ -1,13 +1,13 @@
 {
-  "ts": 1797551256286,
-  "isoTime": "2026-12-17T23:47:36.286Z",
+  "ts": 1797569367650,
+  "isoTime": "2026-12-18T04:49:27.650Z",
   "builtBy": "tools/per-chart-search.mjs",
   "chartsTested": 57,
   "combinations": 42,
   "hypotheses": 2394,
   "correctedBarT": 4.26,
   "backtestsRun": 2394,
-  "survivedTrainAndValidate": 60,
+  "survivedTrainAndValidate": 57,
   "passedSealed": 0,
   "passed": [],
   "top": [
@@ -58,14 +58,14 @@
       "tf": "1h",
       "combo": "rsi-trend × vol-low",
       "train": {
-        "n": 223,
-        "avgR": 0.1729,
-        "t": 1.95
+        "n": 222,
+        "avgR": 0.1786,
+        "t": 2.01
       },
       "validate": {
-        "n": 118,
-        "avgR": 0.1247,
-        "t": 1.09
+        "n": 117,
+        "avgR": 0.1349,
+        "t": 1.17
       },
       "sealed": {
         "n": 114,
@@ -390,27 +390,6 @@
       "passes": false
     },
     {
-      "pair": "BTC/USD",
-      "tf": "1h",
-      "combo": "pullback-trend × expanding",
-      "train": {
-        "n": 32,
-        "avgR": 0.4271,
-        "t": 1.64
-      },
-      "validate": {
-        "n": 25,
-        "avgR": 0.2877,
-        "t": 1.07
-      },
-      "sealed": {
-        "n": 16,
-        "avgR": 0.265,
-        "t": 0.89
-      },
-      "passes": false
-    },
-    {
       "pair": "XAG/USD",
       "tf": "daily",
       "combo": "rsi-trend × none",
@@ -436,14 +415,14 @@
       "tf": "1h",
       "combo": "rsi-trend × vol-high",
       "train": {
-        "n": 237,
-        "avgR": 0.1423,
-        "t": 1.74
+        "n": 239,
+        "avgR": 0.1428,
+        "t": 1.76
       },
       "validate": {
         "n": 118,
-        "avgR": 0.1558,
-        "t": 1.31
+        "avgR": 0.1585,
+        "t": 1.35
       },
       "sealed": {
         "n": 105,
@@ -535,8 +514,29 @@
         "t": 0.66
       },
       "passes": false
+    },
+    {
+      "pair": "NAS100",
+      "tf": "1h",
+      "combo": "ma-cross-20-50 × none",
+      "train": {
+        "n": 43,
+        "avgR": 0.3407,
+        "t": 1.83
+      },
+      "validate": {
+        "n": 29,
+        "avgR": 0.4214,
+        "t": 1.71
+      },
+      "sealed": {
+        "n": 27,
+        "avgR": 0.1541,
+        "t": 0.59
+      },
+      "passes": false
     }
   ],
   "method": "Each instrument and timeframe tested on its own. Entry at next open, v442 managed ladder, costs charged, stop checked before targets within a bar, non-overlapping trades, three-way split with the newest 25% opened once. The significance bar is corrected for EVERY hypothesis in the sweep, not per chart — correcting per chart would be the same mistake as not correcting, only better disguised.",
-  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 60 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
+  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 57 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
 }
