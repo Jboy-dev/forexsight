@@ -1,13 +1,13 @@
 {
-  "ts": 1797627629163,
-  "isoTime": "2026-12-18T21:00:29.163Z",
+  "ts": 1797639214543,
+  "isoTime": "2026-12-19T00:13:34.543Z",
   "builtBy": "tools/per-chart-search.mjs",
   "chartsTested": 57,
   "combinations": 42,
   "hypotheses": 2394,
   "correctedBarT": 4.26,
   "backtestsRun": 2394,
-  "survivedTrainAndValidate": 57,
+  "survivedTrainAndValidate": 58,
   "passedSealed": 0,
   "passed": [],
   "top": [
@@ -48,7 +48,7 @@
       },
       "sealed": {
         "n": 22,
-        "avgR": 0.5788,
+        "avgR": 0.5785,
         "t": 1.87
       },
       "passes": false
@@ -79,9 +79,9 @@
       "tf": "1h",
       "combo": "rsi-trend × vol-low",
       "train": {
-        "n": 220,
-        "avgR": 0.1898,
-        "t": 2.13
+        "n": 221,
+        "avgR": 0.1842,
+        "t": 2.07
       },
       "validate": {
         "n": 118,
@@ -495,6 +495,27 @@
       "passes": false
     },
     {
+      "pair": "SOL/USD",
+      "tf": "1h",
+      "combo": "rsi-trend × vol-high",
+      "train": {
+        "n": 234,
+        "avgR": 0.1344,
+        "t": 1.64
+      },
+      "validate": {
+        "n": 124,
+        "avgR": 0.0082,
+        "t": 0.07
+      },
+      "sealed": {
+        "n": 97,
+        "avgR": 0.082,
+        "t": 0.63
+      },
+      "passes": false
+    },
+    {
       "pair": "GBP/USD",
       "tf": "1h",
       "combo": "donchian-20 × vol-low",
@@ -514,29 +535,8 @@
         "t": 0.61
       },
       "passes": false
-    },
-    {
-      "pair": "ETH/USD",
-      "tf": "1h",
-      "combo": "rsi-trend × vol-high",
-      "train": {
-        "n": 239,
-        "avgR": 0.1428,
-        "t": 1.76
-      },
-      "validate": {
-        "n": 117,
-        "avgR": 0.1659,
-        "t": 1.39
-      },
-      "sealed": {
-        "n": 107,
-        "avgR": 0.0661,
-        "t": 0.52
-      },
-      "passes": false
     }
   ],
   "method": "Each instrument and timeframe tested on its own. Entry at next open, v442 managed ladder, costs charged, stop checked before targets within a bar, non-overlapping trades, three-way split with the newest 25% opened once. The significance bar is corrected for EVERY hypothesis in the sweep, not per chart — correcting per chart would be the same mistake as not correcting, only better disguised.",
-  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 57 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
+  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 58 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
 }
