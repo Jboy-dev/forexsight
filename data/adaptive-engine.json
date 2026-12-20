@@ -1,6 +1,6 @@
 {
-  "ts": 1797756047049,
-  "isoTime": "2026-12-20T08:40:47.049Z",
+  "ts": 1797779457441,
+  "isoTime": "2026-12-20T15:10:57.441Z",
   "builtBy": "tools/adaptive-engine.mjs",
   "instruments": 19,
   "rules": 8,
@@ -29,51 +29,51 @@
       "winRate": 45.9
     },
     "sealed": {
-      "n": 3578,
-      "avgR": -0.0595,
-      "t": -2.94,
+      "n": 3579,
+      "avgR": -0.0597,
+      "t": -2.96,
       "ci": [
-        -0.0991,
-        -0.0199
+        -0.0993,
+        -0.0201
       ],
       "winRate": 45
     },
     "all": {
-      "n": 15395,
-      "avgR": -0.0494,
-      "t": -5.05,
+      "n": 15396,
+      "avgR": -0.0495,
+      "t": -5.06,
       "ci": [
         -0.0686,
-        -0.0302
+        -0.0303
       ],
       "winRate": 44.9
     }
   },
   "staticBaseline": {
     "sealed": {
-      "n": 218452,
-      "avgR": -0.0338,
-      "t": -12.93,
+      "n": 218472,
+      "avgR": -0.034,
+      "t": -13.02,
       "ci": [
-        -0.0389,
-        -0.0287
+        -0.0391,
+        -0.0289
       ],
       "winRate": 45.9
     },
     "all": {
-      "n": 910882,
+      "n": 910950,
       "avgR": -0.033,
-      "t": -25.75,
+      "t": -25.8,
       "ci": [
         -0.0355,
-        -0.0304
+        -0.0305
       ],
       "winRate": 45.5
     }
   },
   "selectionGainR": -0.0257,
   "ruleUsage": {
-    "momentum-60": 6839,
+    "momentum-60": 6840,
     "momentum-120": 2008,
     "ma-cross": 947,
     "rsi-reversion": 1635,
@@ -83,5 +83,5 @@
     "trend-with-vol": 950
   },
   "method": "Online learning with no lookahead. At each bar a rule is traded only if its own recently RESOLVED trades (closed strictly before that bar) average above an ABSOLUTE positive bar. Non-overlapping. Compared against the same rules with no selection at all.",
-  "verdict": "Adapting does not rescue it. On the sealed quarter the adaptive engine returned -0.0595R against -0.0338R for no selection at all — a difference of -0.0257R with the interval [-0.0991, -0.0199] including zero. Choosing rules by their recent record does not predict their next trade."
+  "verdict": "Adapting does not rescue it. On the sealed quarter the adaptive engine returned -0.0597R against -0.034R for no selection at all — a difference of -0.0257R with the interval [-0.0993, -0.0201] including zero. Choosing rules by their recent record does not predict their next trade."
 }
