@@ -2668,6 +2668,25 @@ t('there is one signal list: nothing else produces, replaces or competes with it
   return true;
 });
 
+t('the clock notices when the alert address is missing, not only when it errors', () => {
+  const o = probe(`
+    let page = false, beat = null, key = null;
+    globalThis.fetch = async (u, init = {}) => { u = String(u);
+      if (u.endsWith('/api/cron-heartbeat')) { beat = JSON.parse(init.body); return Response.json({ ok: true }); }
+      key = init.headers && init.headers['x-clock-key'];
+      return page ? new Response('<!doctype html>', { headers: { 'content-type': 'text/html' } }) : Response.json({ ok: true }); };
+    const clock = (await import(${JSON.stringify(process.cwd() + '/engine-clock/index.js')})).default;
+    const run = async () => { const w = []; await clock.scheduled({}, { TARGET_BASE: 'https://x.test', CLOCK_KEY: 'ck' }, { waitUntil: (p) => w.push(p) }); await Promise.all(w); return beat.results; };
+    console.log = ((log) => (...a) => { if (String(a[0]).startsWith('@@')) log(...a); })(console.log);
+    const good = await run(); page = true; out({ good, gone: await run(), key });`);
+  if (o.error) return o.error;
+  if (o.key !== 'ck') return 'the clock does not send its key, so every alert check would be refused';
+  // CONTROL first: a real answer is healthy.
+  if (o.good.length !== 1 || o.good[0].status !== 200 || !o.good[0].ok) return `control failed: a real answer was recorded as ${JSON.stringify(o.good)}`;
+  if (o.gone[0].status === 200 || o.gone[0].ok) return 'the home page, served in place of a missing address, is recorded as a healthy alert check';
+  return true;
+});
+
 t('the History total is not shown as a win while it could be luck', () => {
   const src = V2(), f = new Function(`${liftFrom(src, 'totalNote')}; return totalNote;`)();
   const unsure = f('all', { ci95: [-0.043, 0.095] }), none = f('all', null);

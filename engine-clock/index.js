@@ -13,7 +13,11 @@ async function call(base, path, key) {
   try {
     const res = await fetch(base + path, { headers: { 'user-agent': 'forexsight-clock', 'x-clock-key': key || '' } });
     await res.text().catch(() => '');
-    return { path, status: res.status, ok: res.ok, ms: Date.now() - t0 };
+    // Pages answers an address that does not exist with the HOME PAGE and a 200.
+    // Without this, deleting or breaking the alerts file would look healthy.
+    const real = /json/.test(res.headers.get('content-type') || '');
+    const status = res.ok && !real ? 404 : res.status;
+    return { path, status, ok: res.ok && real, ms: Date.now() - t0, ...(res.ok && !real ? { error: 'answered with a web page' } : {}) };
   } catch (e) {
     return { path, status: 0, ok: false, ms: Date.now() - t0, error: String(e && e.message || e).slice(0, 100) };
   }
