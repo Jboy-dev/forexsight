@@ -1,34 +1,33 @@
 {
-  "ts": 1797789022342,
-  "isoTime": "2026-12-20T17:50:22.342Z",
+  "ts": 1797795013086,
+  "isoTime": "2026-12-20T19:30:13.086Z",
   "count": 1,
   "signals": [
     {
-      "pair": "SOL/USD",
+      "pair": "BTC/USD",
       "direction": "BUY",
-      "confidence": 75,
+      "confidence": 97,
       "tier": "best",
       "chartStudy": {
-        "score": 81,
+        "score": 75,
         "reasons": [
-          "Trend clean: 10/20 bars in direction (+14)",
+          "Trend clean: 11/20 bars in direction (+15)",
           "Pullback to EMA20 (+15)",
-          "Candle conviction: 66% body (+15)",
-          "Compression 42% (+7)",
+          "Candle conviction: 73% body (+15)",
+          "Compression 36% (+7)",
           "HTF alignment (EMA50 vs EMA200) (+20)",
-          "Rejection wicks (+6)",
-          "Momentum (RSI) (+4)"
+          "Rejection wicks (+3)",
+          "Momentum (RSI) (+0)"
         ]
       },
       "htfStudy": {
-        "direction": "BUY",
-        "strength": 78,
-        "alignment": "aligned",
-        "score": 93,
-        "adx4h": 28,
+        "direction": "NEUTRAL",
+        "strength": 32,
+        "alignment": "neutral",
+        "score": 50,
+        "adx4h": 18,
         "reasons": [
-          "4H trend UP (price > EMA20 > EMA50, ADX 28)",
-          "✓ Signal direction matches 4H trend (+42.788130490065)"
+          "4H ranging (ADX 18)"
         ]
       },
       "dailyHtf": {
@@ -39,48 +38,54 @@
       },
       "regime": {
         "label": "BREAKOUT",
-        "adx": 23,
-        "atrRatio": 1.68,
-        "compression": 1.68
+        "adx": 20,
+        "atrRatio": 1.43,
+        "compression": 1.44
       },
-      "entry": 60.07,
-      "sl": 58.41249,
-      "tp1": 62.05901,
-      "tp2": 63.38502,
-      "tp3": 65.87129,
-      "adx": 23,
-      "agreement": 78,
-      "indicators": 4.6,
-      "strategies": 2,
+      "entry": 46837.03906,
+      "sl": 45790.4348,
+      "tp1": 48092.96418,
+      "tp2": 48930.24759,
+      "tp3": 50500.15398,
+      "adx": 20,
+      "agreement": 100,
+      "indicators": 9.6,
+      "strategies": 6,
       "namedStrategies": [
+        "MOMENTUM",
+        "SMC",
         "TREND",
-        "SR"
+        "MACD",
+        "VWAP"
       ],
-      "comboKey": "BUY_SR+TREND",
+      "comboKey": "BUY_MACD+MOMENTUM+SMC+TREND+VWAP",
       "independentFamilies": 2,
       "familyBreakdown": {
         "moving-average": [
-          "TREND"
+          "MOMENTUM",
+          "TREND",
+          "MACD",
+          "VWAP"
         ],
         "structure": [
-          "SR"
+          "SMC"
         ]
       },
       "dominantFamily": "moving-average",
-      "redundantCount": 0,
+      "redundantCount": 3,
       "isEliteBrainPattern": false,
       "eliteBrainWR": null,
       "inKillzone": false,
       "weakSignal": false,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 1.16,
-      "pipPotential": 580,
-      "pipsToTp1": 199,
-      "pipsToTp2": 332,
-      "pipsToTp3": 580,
-      "pipsToSl": 166,
-      "atrV": 0.5525033998092648,
+      "atrExpansion": 1.15,
+      "pipPotential": 3663,
+      "pipsToTp1": 1256,
+      "pipsToTp2": 2093,
+      "pipsToTp3": 3663,
+      "pipsToSl": 1047,
+      "atrV": 348.86808769805083,
       "slDistAtr": 3,
       "tp1DistAtr": 3.6,
       "tp2DistAtr": 6,
@@ -88,20 +93,20 @@
       "slMethod": "atr-floor",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 60.07,
-        "afterTp2": 62.05901,
+        "afterTp1": 46837.03906,
+        "afterTp2": 48092.96418,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-20T17:50:22.098Z",
+      "detectedAt": "2026-12-20T19:30:12.686Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": 0.08,
-        "hitTp1Pct": 44,
-        "hitTp2Pct": 24,
+        "expectedR": 0,
+        "hitTp1Pct": 41,
+        "hitTp2Pct": 22,
         "hitTp3Pct": 5,
-        "hitSlPct": 50,
-        "undecidedPct": 24,
-        "winProbability": 44,
+        "hitSlPct": 53,
+        "undecidedPct": 23,
+        "winProbability": 41,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
       "generatedOffline": true,
@@ -118,43 +123,35 @@
         }
       },
       "costProfile": {
-        "spreadPips": 1.5,
-        "riskPips": 16575.1,
-        "spreadAsPctOfRisk": 0,
-        "tp1NetR": 1.2,
+        "spreadPips": 20,
+        "riskPips": 1046.6,
+        "spreadAsPctOfRisk": 1.9,
+        "tp1NetR": 1.16,
         "grade": "low",
-        "note": "The spread costs 0.0% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
-      },
-      "repeatOf": {
-        "count": 4,
-        "runningForHours": 21.7,
-        "stillOpen": 4,
-        "alreadyResolved": 0,
-        "alreadyLost": 0,
-        "note": "Same SOL/USD BUY has been signalled 4 time(s) over the last 21.7h and 4 is still open. This is that setup continuing, not a new one."
+        "note": "The spread costs 1.9% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
       }
     }
   ],
   "source": "offline-generator",
   "scanned": 19,
   "faults": 0,
-  "correlationFiltered": 1,
+  "correlationFiltered": 3,
   "note": "Generated by tools/generate-signals.mjs (GitHub Actions) using the same strictAnalyze() the live endpoint uses. Produced independently of Cloudflare so signals stay current when Functions are unavailable.",
   "errors": [
-    "NAS100: market closed for the weekend (last bar 45h old) — not a fault",
-    "US30: market closed for the weekend (last bar 45h old) — not a fault",
-    "USD/JPY: market closed for the weekend (last bar 45h old) — not a fault",
-    "XAG/USD: market closed for the weekend (last bar 44h old) — not a fault",
-    "EUR/USD: market closed for the weekend (last bar 42h old) — not a fault",
-    "XAU/USD: market closed for the weekend (last bar 44h old) — not a fault",
-    "NZD/USD: market closed for the weekend (last bar 44h old) — not a fault",
-    "EUR/JPY: market closed for the weekend (last bar 44h old) — not a fault",
-    "AUD/USD: market closed for the weekend (last bar 43h old) — not a fault",
-    "GBP/JPY: market closed for the weekend (last bar 44h old) — not a fault",
-    "EUR/GBP: market closed for the weekend (last bar 44h old) — not a fault",
-    "GBP/USD: market closed for the weekend (last bar 42h old) — not a fault",
-    "USD/CAD: market closed for the weekend (last bar 43h old) — not a fault",
-    "USD/CHF: market closed for the weekend (last bar 45h old) — not a fault",
-    "AUD/JPY: market closed for the weekend (last bar 44h old) — not a fault"
+    "EUR/USD: market closed for the weekend (last bar 44h old) — not a fault",
+    "NAS100: market closed for the weekend (last bar 47h old) — not a fault",
+    "EUR/JPY: market closed for the weekend (last bar 46h old) — not a fault",
+    "USD/JPY: market closed for the weekend (last bar 47h old) — not a fault",
+    "AUD/JPY: market closed for the weekend (last bar 46h old) — not a fault",
+    "EUR/GBP: market closed for the weekend (last bar 46h old) — not a fault",
+    "USD/CAD: market closed for the weekend (last bar 45h old) — not a fault",
+    "US30: market closed for the weekend (last bar 47h old) — not a fault",
+    "XAG/USD: market closed for the weekend (last bar 46h old) — not a fault",
+    "GBP/JPY: market closed for the weekend (last bar 46h old) — not a fault",
+    "NZD/USD: market closed for the weekend (last bar 46h old) — not a fault",
+    "USD/CHF: market closed for the weekend (last bar 47h old) — not a fault",
+    "XAU/USD: market closed for the weekend (last bar 46h old) — not a fault",
+    "AUD/USD: market closed for the weekend (last bar 45h old) — not a fault",
+    "GBP/USD: market closed for the weekend (last bar 44h old) — not a fault"
   ]
 }
