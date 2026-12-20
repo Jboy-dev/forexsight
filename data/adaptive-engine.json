@@ -1,6 +1,6 @@
 {
-  "ts": 1797722517998,
-  "isoTime": "2026-12-19T23:21:57.998Z",
+  "ts": 1797732883706,
+  "isoTime": "2026-12-20T02:14:43.706Z",
   "builtBy": "tools/adaptive-engine.mjs",
   "instruments": 19,
   "rules": 8,
@@ -9,22 +9,22 @@
   "absoluteBarR": 0,
   "adaptive": {
     "train": {
-      "n": 7938,
-      "avgR": -0.0546,
-      "t": -4.01,
+      "n": 7941,
+      "avgR": -0.0541,
+      "t": -3.97,
       "ci": [
-        -0.0814,
-        -0.0279
+        -0.0809,
+        -0.0274
       ],
       "winRate": 44.4
     },
     "validate": {
-      "n": 3878,
-      "avgR": -0.0297,
-      "t": -1.53,
+      "n": 3875,
+      "avgR": -0.0305,
+      "t": -1.57,
       "ci": [
-        -0.0679,
-        0.0085
+        -0.0687,
+        0.0077
       ],
       "winRate": 45.9
     },
@@ -40,7 +40,7 @@
     },
     "all": {
       "n": 15394,
-      "avgR": -0.0495,
+      "avgR": -0.0494,
       "t": -5.06,
       "ci": [
         -0.0686,
@@ -51,31 +51,31 @@
   },
   "staticBaseline": {
     "sealed": {
-      "n": 218524,
-      "avgR": -0.0337,
-      "t": -12.91,
+      "n": 218474,
+      "avgR": -0.0339,
+      "t": -12.97,
       "ci": [
-        -0.0388,
-        -0.0286
+        -0.039,
+        -0.0288
       ],
       "winRate": 45.9
     },
     "all": {
-      "n": 911155,
-      "avgR": -0.0331,
-      "t": -25.9,
+      "n": 910910,
+      "avgR": -0.033,
+      "t": -25.78,
       "ci": [
-        -0.0357,
-        -0.0306
+        -0.0355,
+        -0.0305
       ],
       "winRate": 45.5
     }
   },
-  "selectionGainR": -0.0257,
+  "selectionGainR": -0.0255,
   "ruleUsage": {
     "momentum-60": 6839,
-    "momentum-120": 2008,
-    "ma-cross": 947,
+    "momentum-120": 2009,
+    "ma-cross": 946,
     "rsi-reversion": 1635,
     "rsi-trend": 1263,
     "donchian-20": 1349,
@@ -83,5 +83,5 @@
     "trend-with-vol": 950
   },
   "method": "Online learning with no lookahead. At each bar a rule is traded only if its own recently RESOLVED trades (closed strictly before that bar) average above an ABSOLUTE positive bar. Non-overlapping. Compared against the same rules with no selection at all.",
-  "verdict": "Adapting does not rescue it. On the sealed quarter the adaptive engine returned -0.0594R against -0.0337R for no selection at all — a difference of -0.0257R with the interval [-0.099, -0.0199] including zero. Choosing rules by their recent record does not predict their next trade."
+  "verdict": "Adapting does not rescue it. On the sealed quarter the adaptive engine returned -0.0594R against -0.0339R for no selection at all — a difference of -0.0255R with the interval [-0.099, -0.0199] including zero. Choosing rules by their recent record does not predict their next trade."
 }
