@@ -53,8 +53,8 @@ const TOPICS = [
 
       // ── 2. what runs without being asked
       out.push(`<p><strong>What I do on my own.</strong> I reload every published file every two minutes, which costs no API quota
-        because they are static. A scheduled job re-runs the engine and republishes the feed. When a new setup appears and you have
-        allowed notifications, I send one. I never place an order, and I have no connection to any broker — everything here is a
+        because they are static. A scheduled job scans ${feed && feed.scanned ? KB_ESC(feed.scanned) : 'the'} markets and publishes one list, which is also the list I keep score on. Every 15 minutes a
+        separate clock checks open trades. If you have turned alerts on, your phone hears about a new setup, a target reached, or an ending. I never place an order, and I have no connection to any broker — everything here is a
         description, not an action.</p>`);
 
       // ── 3. the record, stated honestly
@@ -205,7 +205,7 @@ const TOPICS = [
         <tr><td>TP3</td><td>3.5R</td><td>close the rest, stop having moved to TP1</td></tr></table>
         <p>A full run pays <strong>(1.2 + 2.0 + 3.5) ÷ 3 = +2.233R</strong> against −1.000R if it stops out immediately. The site refuses to publish any setup where that arithmetic does not favour the run, and TP1 must always exceed the stop distance.</p>
         <p>What that is <em>not</em>: evidence the setup wins. It is the shape of the payoff if it does. Geometry and probability are separate questions, and only the first is settled here.</p>`,
-        source: 'the invariants enforced in functions/api/check-signals.js' };
+        source: 'the rules in functions/api/check-signals.js, enforced by tools/validate-signals.mjs' };
     },
   },
   {

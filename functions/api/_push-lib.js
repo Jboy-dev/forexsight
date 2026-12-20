@@ -129,7 +129,7 @@ async function encryptPayload(payload, p256dh, auth) {
 }
 
 // ── Public API ─────────────────────────────────────────────────────────
-export async function sendPush(subscription, payloadObj) {
+export async function sendPush(subscription, payloadObj, ttlSeconds = 3600) {
   const url = subscription.endpoint;
   const audience = new URL(url).origin;
   const jwt = await buildVapidJwt(audience);
@@ -144,10 +144,29 @@ export async function sendPush(subscription, payloadObj) {
       'Content-Type': 'application/octet-stream',
       'Content-Encoding': 'aes128gcm',
       'Authorization': `vapid t=${jwt}, k=${VAPID_PUBLIC}`,
-      'TTL': '300',
+      // Was five minutes: a phone with no signal for six never got the alert.
+      'TTL': String(ttlSeconds),
       'Urgency': 'high',
     },
     body,
   });
   return res;
+}
+
+// Send one message to every phone that turned alerts on, and forget the ones
+// that have gone (404/410 from the push service means the subscription is dead).
+export async function broadcast(env, payload) {
+  const list = await env.TRADES_KV.list({ prefix: 'pushsub:' });
+  const out = { subscribers: list.keys.length, sent: 0, failed: 0, removed: 0, errors: [] };
+  for (const k of list.keys) {
+    try {
+      const rec = await env.TRADES_KV.get(k.name, 'json');
+      if (!rec || !rec.subscription) continue;
+      const res = await sendPush(rec.subscription, payload);
+      if (res.ok) out.sent++;
+      else if (res.status === 404 || res.status === 410) { await env.TRADES_KV.delete(k.name).catch(() => {}); out.removed++; }
+      else { out.failed++; out.errors.push(`HTTP ${res.status}`); }
+    } catch (e) { out.failed++; out.errors.push(String(e && e.message || e).slice(0, 80)); }
+  }
+  return out;
 }

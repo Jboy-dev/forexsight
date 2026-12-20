@@ -51,14 +51,6 @@ jobs:
       - name: Verify chart data
         run: node tools/verify-data.mjs
 
-      # v491 — the proven strategies previously lived only in the standby
-      # generator, which runs solely when Cloudflare fails. With Cloudflare
-      # healthy the mirror took its output and the backtested rules never ran
-      # at all. This merges them in unconditionally, appending to whatever the
-      # mirror obtained rather than replacing it.
-      - name: Merge proven-strategy signals
-        run: node tools/merge-proven.mjs
-
       # v475 — Ask an unrelated provider what the price is. verify-data proves
       # the bars are internally consistent; a single source that is confidently
       # wrong passes that and produces a clean-looking bad signal.
@@ -67,6 +59,12 @@ jobs:
 
       - name: Watch open setups
         run: node tools/watch-setups.mjs
+
+      # The History and Ledger tabs read this. It was built only by the other
+      # job, so after this one ran they were behind the record it had updated.
+      - name: Build signal ledger
+        run: node tools/build-ledger.mjs
+        continue-on-error: true
 
       # v463 — SELF-EVALUATION, WITH THE POWER TO FIND NOTHING.
       #

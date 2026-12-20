@@ -17,17 +17,20 @@
 // runner fires every 15 minutes or once a day — the only thing cadence
 // affects is how quickly a result is published, not whether it is correct.
 //
-// The ladder matches shadow-tracker._walkTrade and the v442 plan on every
-// card exactly: a third banked at each target, stop to entry after TP1.
+// The grading itself is shared/walk.mjs, which the phone alerts also use.
 //
 //   node tools/watch-setups.mjs            # updates data/shadow-tracker.json
 //   node tools/watch-setups.mjs --dry-run
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { writeJsonAtomic } from './_atomic.mjs';
+import { MARKETS, hourlyBarsUrl, parseBars } from '../shared/markets.mjs';
+import { walk, firstOfEachMove, EXPIRY_HOURS } from '../shared/walk.mjs';
 
 const DRY = process.argv.includes('--dry-run');
 const BOOK = 'data/open-setups.json';
 const OUT = 'data/shadow-tracker.json';
+const MOVES = 'data/open-now.json';
 // How long a setup is watched before it is given up on and closed at market.
 //
 // This was 48 hours, and it was the single biggest thing wrong with the book:
@@ -52,98 +55,26 @@ const OUT = 'data/shadow-tracker.json';
 // KNOWN GAP: the cost model charges spread only. Financing/swap on a multi-day
 // hold is not modelled, and over ten days that is not nothing. The figures above
 // are therefore optimistic for the longer windows by an amount not yet measured.
-const EXPIRY_HOURS = 240;
-
-const PAIR_SYMBOLS = {
-  'EUR/USD': 'EURUSD=X', 'GBP/USD': 'GBPUSD=X', 'USD/JPY': 'USDJPY=X',
-  'AUD/USD': 'AUDUSD=X', 'USD/CAD': 'USDCAD=X', 'NZD/USD': 'NZDUSD=X',
-  'USD/CHF': 'USDCHF=X', 'XAU/USD': 'GC=F',
-  'BTC/USD': 'BTC-USD', 'ETH/USD': 'ETH-USD',
-};
 
 const STATE = 'data/watch-state.json';
 const readJson = (p, fb) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return fb; } };
 
-async function fetchBars(symbol) {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?interval=1h&range=60d`;
-  const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20000) });
+async function fetchBars(symbol, fromMs) {
+  const res = await fetch(hourlyBarsUrl(symbol, fromMs), { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const r = (await res.json())?.chart?.result?.[0];
-  if (!r) throw new Error('no result');
-  const ts = r.timestamp || [], q = r.indicators?.quote?.[0] || {};
-  const out = [];
-  for (let i = 0; i < ts.length; i++) {
-    const o = q.open?.[i], h = q.high?.[i], l = q.low?.[i], c = q.close?.[i];
-    if ([o, h, l, c].some(v => v == null || !Number.isFinite(v))) continue;
-    out.push({ t: ts[i] * 1000, o, h, l, c });
-  }
-  return out;
-}
-
-// Identical to shadow-tracker._walkTrade. Kept in step deliberately — if the
-// two ever disagree, the same setup would resolve differently depending on
-// which system happened to be up, and the history would be meaningless.
-function walk(s, bars) {
-  const isBuy = s.direction === 'BUY';
-  const slDist = Math.abs(s.entry - s.sl);
-  if (!(slDist > 0)) return null;
-  const rOf = px => (typeof px === 'number' && Number.isFinite(px)) ? Math.abs(px - s.entry) / slDist : null;
-  const r1 = rOf(s.tp1), r2 = rOf(s.tp2), r3 = rOf(s.tp3);
-  let tp = 0, banked = 0, open = 1, stop = s.sl, mae = 0, mfe = 0, lastClose = null;
-
-  for (let i = 0; i < bars.length; i++) {
-    const b = bars[i];
-    lastClose = b.c;
-    const adv = isBuy ? s.entry - b.l : b.h - s.entry;
-    const fav = isBuy ? b.h - s.entry : s.entry - b.l;
-    if (adv > mae) mae = adv;
-    if (fav > mfe) mfe = fav;
-
-    const stopHit = isBuy ? b.l <= stop : b.h >= stop;
-    let reached = 0;
-    if (r1 != null && (isBuy ? b.h >= s.tp1 : b.l <= s.tp1)) reached = 1;
-    if (r2 != null && (isBuy ? b.h >= s.tp2 : b.l <= s.tp2)) reached = 2;
-    if (r3 != null && (isBuy ? b.h >= s.tp3 : b.l <= s.tp3)) reached = 3;
-
-    // A bar spanning both stop and target is ambiguous at this resolution —
-    // read it as the stop, and credit only targets banked on earlier bars.
-    if (stopHit) {
-      banked += open * (tp === 0 ? -1 : 0);
-      return { status: tp > 0 ? 'won' : 'lost', tpReached: tp, resultR: banked,
-               maeR: mae / slDist, mfeR: mfe / slDist, bars: i + 1 };
-    }
-    while (reached > tp) {
-      const nx = tp + 1, rh = nx === 1 ? r1 : nx === 2 ? r2 : r3;
-      if (rh == null) break;
-      tp = nx; banked += rh / 3; open = Math.max(0, open - 1 / 3);
-      if (tp === 1) stop = s.entry;          // from here the trade cannot lose
-    }
-    if (tp === 3) {
-      return { status: 'won', tpReached: 3, resultR: banked,
-               maeR: mae / slDist, mfeR: mfe / slDist, bars: i + 1 };
-    }
-  }
-
-  const ageH = (Date.now() - Date.parse(s.firedAt)) / 3600000;
-  // Closing at market needs a price that is actually current. Without this a
-  // feed outage would eventually mark everything expired against a stale close,
-  // inventing results for trades nobody could see.
-  const freshEnough = bars.length && (Date.now() - bars[bars.length - 1].t) < STALE_BARS_MS;
-  if (ageH >= EXPIRY_HOURS && lastClose != null && freshEnough) {
-    const moved = isBuy ? lastClose - s.entry : s.entry - lastClose;
-    banked += open * (moved / slDist);
-    return { status: 'expired', tpReached: tp, resultR: banked,
-             maeR: mae / slDist, mfeR: mfe / slDist, bars: bars.length,
-             closedAtMarket: true };
-  }
-  return { status: 'open', tpReached: tp, resultR: null,
-           maeR: mae / slDist, mfeR: mfe / slDist, bars: bars.length };
+  const bars = parseBars(await res.json());
+  if (!bars) throw new Error('no result');
+  return bars;
 }
 
 // ── Add any newly published signals to the book ────────────────────────────
 const book = readJson(BOOK, []);
 const known = new Set(book.map(s => s.key));
 const latest = readJson('data/latest-signals.json', { signals: [] });
+// The same rule as proofOf() on the page: a signal is proven only if it comes
+// from the strategy that passed the sealed test. Today none has.
+const activeName = (readJson('data/active-strategy.json', {}).active || {}).name || null;
+const isProven = (s) => !!activeName && String(s.strategyName ?? s.promotedStrategy ?? '') === activeName;
 let added = 0;
 for (const s of (latest.signals || [])) {
   if (!s.pair || !s.direction || s.entry == null || s.sl == null) continue;
@@ -171,6 +102,7 @@ for (const s of (latest.signals || [])) {
     regime: s.regime && s.regime.label ? s.regime.label : null,
     htfAlignment: s.htfStudy && s.htfStudy.alignment ? s.htfStudy.alignment : null,
     inKillzone: s.inKillzone === true,
+    proven: isProven(s),
     firedAt: new Date(latest.ts || Date.now()).toISOString(),
     status: 'open',
   });
@@ -217,15 +149,17 @@ const pairs = [...new Set(book.filter(s => s.status === 'open').map(s => s.pair)
 // long enough that its setups age past the expiry while nothing can be seen:
 // they would then be closed "at market" against whatever stale price finally
 // arrived. A setup is only ever expired against bars that are actually current.
-const STALE_BARS_MS = 6 * 3600000;        // bars older than this cannot close anything
 const watchState = readJson(STATE, { runs: 0, lastRunAt: null, pairs: {} });
 watchState.runs = (watchState.runs || 0) + 1;
 const barsByPair = {};
 await Promise.all(pairs.map(async p => {
-  const sym = PAIR_SYMBOLS[p];
-  if (!sym) return;
+  const sym = MARKETS[p];
+  if (!sym) { watchState.pairs[p] = { ok: false, unwatched: true }; return; }
+  // Far enough back to cover the oldest signal still open here, plus a week so
+  // the first bar is always before it fired, weekend or not.
+  const oldest = Math.min(...book.filter((s) => s.status === 'open' && s.pair === p).map((s) => Date.parse(s.firedAt)));
   try {
-    barsByPair[p] = await fetchBars(sym);
+    barsByPair[p] = await fetchBars(sym, oldest - 7 * 86400000);
     const last = barsByPair[p].length ? barsByPair[p][barsByPair[p].length - 1].t : null;
     watchState.pairs[p] = { ok: true, lastBarAt: last, at: Date.now() };
   } catch (e) {
@@ -235,6 +169,9 @@ await Promise.all(pairs.map(async p => {
     watchState.pairs[p] = { ...(watchState.pairs[p] || {}), ok: false, failedAt: Date.now(), lastError: String(e.message).slice(0, 120) };
   }
 }));
+// Said out loud, because the silent version of this hid 1,005 ungraded signals.
+const unwatched = pairs.filter((p) => !MARKETS[p]);
+if (unwatched.length) console.error(`  NOT GRADED: ${unwatched.join(', ')} — not in shared/markets.mjs, so these signals can never finish`);
 
 let resolvedNow = 0;
 for (const s of book) {
@@ -242,8 +179,6 @@ for (const s of book) {
   const bars = barsByPair[s.pair];
   const firedMs = Date.parse(s.firedAt);
   if (!bars || !Number.isFinite(firedMs)) continue;
-  const after = bars.filter(b => b.t > firedMs);
-  if (!after.length) continue;
 
   // v478 — REFUSE TO JUDGE A SETUP AGAINST THE WRONG PRICE SCALE.
   //
@@ -280,7 +215,7 @@ for (const s of book) {
     }
   }
 
-  const r = walk(s, after);
+  const r = walk(s, bars);
   if (!r) continue;
   s.tpReached = r.tpReached;
   s.maeR = Math.round(r.maeR * 100) / 100;
@@ -290,7 +225,9 @@ for (const s of book) {
   if (r.status !== 'open') {
     s.status = r.status;
     s.resultR = Math.round(r.resultR * 100) / 100;
-    s.resolvedAt = new Date().toISOString();
+    // When the MARKET ended it, not when this job noticed, which can be hours later.
+    s.resolvedAt = new Date(r.endedAt).toISOString();
+    s.gradedAt = new Date().toISOString();
     if (r.closedAtMarket) s.expiryClosedAtMarket = true;
     resolvedNow++;
   }
@@ -347,7 +284,15 @@ if (!DRY) {
   // Written every run, including a run where some pairs failed, so the next one
   // can see exactly where this one got to.
   writeFileSync(STATE, JSON.stringify(watchState, null, 2));
-  writeFileSync(BOOK, JSON.stringify(book, null, 2));
-  writeFileSync(OUT, JSON.stringify(payload, null, 2));
-  console.log(`  wrote ${BOOK} and ${OUT}`);
+  writeJsonAtomic(BOOK, book);
+  writeJsonAtomic(OUT, payload);
+  // What the alert checker follows: one row per real move, not one per
+  // republication, and moves that ended in the last day so their ending can
+  // still be announced.
+  const moves = firstOfEachMove(book)
+    .filter((s) => s.status === 'open' || (s.resolvedAt && Date.now() - Date.parse(s.resolvedAt) < 86400000))
+    .map((s) => ({ key: s.key, pair: s.pair, direction: s.direction, entry: s.entry, sl: s.sl,
+      tp1: s.tp1, tp2: s.tp2, tp3: s.tp3, firedAt: s.firedAt, status: s.status, proven: s.proven === true }));
+  writeJsonAtomic(MOVES, { ts: Date.now(), isoTime: new Date().toISOString(), count: moves.length, moves });
+  console.log(`  wrote ${BOOK}, ${OUT} and ${MOVES} (${moves.length} move(s) to follow)`);
 }

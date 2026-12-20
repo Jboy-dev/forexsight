@@ -1,6 +1,6 @@
-// Sends a Web Push notification to all stored subscriptions in KV.
-// Called by the cron worker after fresh signals are detected, OR via
-// direct HTTP request with a payload (e.g., for manual testing).
+// Sends one hand-written notification to every subscribed phone, for testing
+// that alerts arrive. Signal alerts do NOT come through here: /api/alerts is the
+// only thing that announces signals.
 //
 // Body schema (POST JSON):
 //   {
@@ -14,7 +14,7 @@
 // Requires the PUSH_KEY secret, sent as the x-push-key header. With no
 // PUSH_KEY configured it refuses everything (503) rather than sending to anyone.
 
-import { sendPush } from './_push-lib.js';
+import { broadcast } from './_push-lib.js';
 
 function bad(msg, status = 400) {
   return new Response(JSON.stringify({ error: msg }), {
@@ -58,35 +58,7 @@ export async function onRequest(context) {
     data: payload.data || { url: payload.url || '/' },
   };
 
-  // Iterate all subscriptions and send
-  const list = await env.TRADES_KV.list({ prefix: 'pushsub:' });
-  let sent = 0, failed = 0, removed = 0;
-  const errors = [];
-
-  for (const k of list.keys) {
-    let record;
-    try { record = await env.TRADES_KV.get(k.name, 'json'); }
-    catch (e) { errors.push(`read ${k.name}: ${e.message}`); continue; }
-    if (!record || !record.subscription) continue;
-
-    try {
-      const res = await sendPush(record.subscription, pushPayload);
-      if (res.ok) {
-        sent++;
-      } else if (res.status === 404 || res.status === 410) {
-        // Subscription expired/invalid — remove it
-        await env.TRADES_KV.delete(k.name).catch(() => {});
-        removed++;
-      } else {
-        failed++;
-        errors.push(`${k.name}: HTTP ${res.status}`);
-      }
-    } catch (e) {
-      failed++;
-      errors.push(`${k.name}: ${e.message}`);
-    }
-  }
-
+  const { sent, failed, removed, errors } = await broadcast(env, pushPayload);
   return new Response(JSON.stringify({ ok: true, sent, failed, removed, errors: errors.slice(0, 10) }), {
     headers: { 'Content-Type': 'application/json' },
   });

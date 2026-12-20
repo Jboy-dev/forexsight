@@ -1,14 +1,14 @@
 {
-  "ts": 1797750011149,
-  "isoTime": "2026-12-20T07:00:11.149Z",
-  "samples": 51,
-  "rawPublications": 153,
-  "inflationFactor": 3,
+  "ts": 1797753031190,
+  "isoTime": "2026-12-20T07:50:31.190Z",
+  "samples": 181,
+  "rawPublications": 1109,
+  "inflationFactor": 6.13,
   "overall": {
-    "avgR": -0.242,
+    "avgR": -0.375,
     "ci": [
-      -0.547,
-      0.094
+      -0.515,
+      -0.235
     ]
   },
   "rules": {
@@ -23,28 +23,31 @@
       "belief": "A setup with more strategies agreeing should perform better than one with fewer.",
       "holds": false,
       "observed": [
-        "3 strategies: -0.141R (n=8)",
-        "4 strategies: -0.677R (n=10)"
+        "1 strategies: -0.793R (n=6)",
+        "2 strategies: -0.487R (n=19)",
+        "3 strategies: -0.208R (n=31)",
+        "4 strategies: -0.751R (n=31)"
       ],
       "note": "The record runs against this. Treat the belief as unsupported, not as fact."
     },
     {
       "name": "Independent confirmation beats redundant confirmation",
       "belief": "A setup confirmed by two different KINDS of evidence should beat one confirmed by several restatements of the same kind.",
-      "holds": false,
+      "holds": true,
       "observed": [
-        "1 independent: -0.466R (n=22)",
-        "2 independent: -0.617R (n=8)"
+        "1 independent: -0.559R (n=65)",
+        "2 independent: -0.589R (n=48)",
+        "3 independent: -0.633R (n=15)"
       ],
-      "note": "The record runs against this. Treat the belief as unsupported, not as fact."
+      "note": "The record is consistent with this."
     },
     {
       "name": "Higher-timeframe alignment confirms",
       "belief": "A setup aligned with the 4H trend should perform better than one that is not.",
       "holds": true,
       "observed": [
-        "neutral: -0.243R (n=23)",
-        "aligned: -0.164R (n=25)"
+        "neutral: -0.467R (n=100)",
+        "aligned: -0.314R (n=66)"
       ],
       "note": "The record is consistent with this."
     },
@@ -53,9 +56,9 @@
       "belief": "A higher ADX reading should mark a better environment to enter.",
       "holds": false,
       "observed": [
-        "ADX <20: -0.134R (n=15)",
-        "ADX 20-30: +0.07R (n=14)",
-        "ADX 30+: -0.513R (n=22)"
+        "ADX <20: -0.413R (n=59)",
+        "ADX 20-30: -0.227R (n=54)",
+        "ADX 30+: -0.459R (n=68)"
       ],
       "note": "The record runs against this. Treat the belief as unsupported, not as fact."
     }
@@ -65,215 +68,335 @@
     "strategyCount": [
       {
         "value": "0 strategies",
-        "n": 17,
-        "avgR": 0.289,
+        "n": 53,
+        "avgR": 0.117,
         "ci": [
-          -0.396,
-          1.018
+          -0.192,
+          0.444
         ],
-        "recentN": 8,
-        "recentAvgR": 1.023,
-        "verdict": "not enough evidence"
+        "recentN": 28,
+        "recentAvgR": 0.15,
+        "verdict": "indistinguishable from zero"
       },
       {
         "value": "3 strategies",
-        "n": 8,
-        "avgR": -0.141,
+        "n": 31,
+        "avgR": -0.208,
         "ci": [
-          -0.948,
-          1.019
+          -0.552,
+          0.182
         ],
-        "recentN": 4,
-        "recentAvgR": -0.089,
+        "recentN": 13,
+        "recentAvgR": -0.289,
+        "verdict": "indistinguishable from zero"
+      },
+      {
+        "value": "2 strategies",
+        "n": 19,
+        "avgR": -0.487,
+        "ci": [
+          -0.851,
+          -0.048
+        ],
+        "recentN": 8,
+        "recentAvgR": -0.325,
         "verdict": "not enough evidence"
       },
       {
-        "value": "4 strategies",
-        "n": 10,
-        "avgR": -0.677,
-        "ci": [
-          -0.915,
-          -0.379
-        ],
-        "recentN": 7,
-        "recentAvgR": -0.585,
-        "verdict": "not enough evidence"
-      },
-      {
-        "value": "5 strategies",
-        "n": 9,
-        "avgR": -0.73,
-        "ci": [
-          -0.938,
-          -0.453
-        ],
-        "recentN": 4,
-        "recentAvgR": -0.93,
-        "verdict": "not enough evidence"
-      }
-    ],
-    "strategy": [
-      {
-        "value": "ICHIMOKU",
-        "n": 24,
-        "avgR": -0.385,
-        "ci": [
-          -0.752,
-          0.058
-        ],
-        "recentN": 12,
-        "recentAvgR": -0.379,
-        "verdict": "not enough evidence"
-      },
-      {
-        "value": "ICT",
-        "n": 5,
-        "avgR": -0.4,
-        "ci": [
-          -1,
-          0.241
-        ],
-        "recentN": 3,
-        "recentAvgR": 0,
-        "verdict": "not enough evidence"
-      },
-      {
-        "value": "MOMENTUM",
-        "n": 16,
-        "avgR": -0.47,
-        "ci": [
-          -0.844,
-          -0.006
-        ],
-        "recentN": 7,
-        "recentAvgR": -0.456,
-        "verdict": "not enough evidence"
-      },
-      {
-        "value": "VWAP",
-        "n": 30,
-        "avgR": -0.475,
-        "ci": [
-          -0.778,
-          -0.094
-        ],
-        "recentN": 17,
-        "recentAvgR": -0.545,
-        "verdict": "reliably negative"
-      },
-      {
-        "value": "ORB",
+        "value": "7 strategies",
         "n": 7,
-        "avgR": -0.623,
+        "avgR": -0.506,
         "ci": [
-          -0.95,
-          -0.166
+          -0.831,
+          -0.135
+        ],
+        "recentN": 4,
+        "recentAvgR": -0.589,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "6 strategies",
+        "n": 8,
+        "avgR": -0.582,
+        "ci": [
+          -0.942,
+          -0.123
         ],
         "recentN": 3,
         "recentAvgR": -0.466,
         "verdict": "not enough evidence"
       },
       {
-        "value": "TREND",
-        "n": 16,
-        "avgR": -0.693,
+        "value": "4 strategies",
+        "n": 31,
+        "avgR": -0.751,
         "ci": [
-          -0.895,
-          -0.451
+          -0.877,
+          -0.604
         ],
-        "recentN": 11,
-        "recentAvgR": -0.655,
+        "recentN": 15,
+        "recentAvgR": -0.733,
+        "verdict": "reliably negative"
+      },
+      {
+        "value": "1 strategies",
+        "n": 6,
+        "avgR": -0.793,
+        "ci": [
+          -1,
+          -0.406
+        ],
+        "recentN": 2,
+        "recentAvgR": -0.96,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "5 strategies",
+        "n": 22,
+        "avgR": -0.889,
+        "ci": [
+          -0.984,
+          -0.759
+        ],
+        "recentN": 15,
+        "recentAvgR": -0.838,
+        "verdict": "not enough evidence"
+      }
+    ],
+    "strategy": [
+      {
+        "value": "VWAP",
+        "n": 101,
+        "avgR": -0.541,
+        "ci": [
+          -0.689,
+          -0.379
+        ],
+        "recentN": 48,
+        "recentAvgR": -0.554,
+        "verdict": "reliably negative"
+      },
+      {
+        "value": "ICHIMOKU",
+        "n": 82,
+        "avgR": -0.552,
+        "ci": [
+          -0.712,
+          -0.375
+        ],
+        "recentN": 43,
+        "recentAvgR": -0.539,
+        "verdict": "reliably negative"
+      },
+      {
+        "value": "MOMENTUM",
+        "n": 49,
+        "avgR": -0.554,
+        "ci": [
+          -0.758,
+          -0.312
+        ],
+        "recentN": 27,
+        "recentAvgR": -0.589,
+        "verdict": "reliably negative"
+      },
+      {
+        "value": "TREND",
+        "n": 51,
+        "avgR": -0.61,
+        "ci": [
+          -0.763,
+          -0.441
+        ],
+        "recentN": 29,
+        "recentAvgR": -0.63,
+        "verdict": "reliably negative"
+      },
+      {
+        "value": "BOLLINGER",
+        "n": 22,
+        "avgR": -0.61,
+        "ci": [
+          -0.832,
+          -0.363
+        ],
+        "recentN": 13,
+        "recentAvgR": -0.713,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "ICT",
+        "n": 31,
+        "avgR": -0.624,
+        "ci": [
+          -0.804,
+          -0.416
+        ],
+        "recentN": 13,
+        "recentAvgR": -0.496,
+        "verdict": "reliably negative"
+      },
+      {
+        "value": "SMC",
+        "n": 12,
+        "avgR": -0.688,
+        "ci": [
+          -0.953,
+          -0.366
+        ],
+        "recentN": 9,
+        "recentAvgR": -0.583,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "SR",
+        "n": 6,
+        "avgR": -0.69,
+        "ci": [
+          -0.922,
+          -0.421
+        ],
+        "recentN": 2,
+        "recentAvgR": -0.303,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "ORB",
+        "n": 20,
+        "avgR": -0.691,
+        "ci": [
+          -0.901,
+          -0.435
+        ],
+        "recentN": 12,
+        "recentAvgR": -0.701,
         "verdict": "not enough evidence"
       },
       {
         "value": "MACD",
-        "n": 20,
-        "avgR": -0.721,
+        "n": 54,
+        "avgR": -0.702,
         "ci": [
-          -0.948,
-          -0.349
+          -0.838,
+          -0.538
         ],
-        "recentN": 11,
-        "recentAvgR": -0.617,
-        "verdict": "not enough evidence"
-      },
-      {
-        "value": "BOLLINGER",
-        "n": 7,
-        "avgR": -0.902,
-        "ci": [
-          -1,
-          -0.706
-        ],
-        "recentN": 3,
-        "recentAvgR": -1,
-        "verdict": "not enough evidence"
+        "recentN": 30,
+        "recentAvgR": -0.695,
+        "verdict": "reliably negative"
       }
     ],
     "combo": [
       {
         "value": "SELL_",
-        "n": 17,
-        "avgR": 0.289,
+        "n": 52,
+        "avgR": 0.128,
         "ci": [
-          -0.398,
-          0.998
+          -0.193,
+          0.468
         ],
-        "recentN": 8,
-        "recentAvgR": 1.023,
+        "recentN": 28,
+        "recentAvgR": 0.15,
+        "verdict": "indistinguishable from zero"
+      },
+      {
+        "value": "BUY_ICHIMOKU+VWAP",
+        "n": 9,
+        "avgR": -0.369,
+        "ci": [
+          -0.974,
+          0.504
+        ],
+        "recentN": 5,
+        "recentAvgR": -0.474,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "BUY_ICHIMOKU+MACD+MOMENTUM+VWAP",
+        "n": 5,
+        "avgR": -1,
+        "ci": [
+          -1,
+          -1
+        ],
+        "recentN": 4,
+        "recentAvgR": -1,
         "verdict": "not enough evidence"
       }
     ],
     "independence": [
       {
         "value": "0 independent",
-        "n": 17,
-        "avgR": 0.289,
+        "n": 53,
+        "avgR": 0.117,
         "ci": [
-          -0.378,
-          0.999
+          -0.194,
+          0.443
         ],
-        "recentN": 8,
-        "recentAvgR": 1.023,
-        "verdict": "not enough evidence"
+        "recentN": 28,
+        "recentAvgR": 0.15,
+        "verdict": "indistinguishable from zero"
       },
       {
         "value": "1 independent",
-        "n": 22,
-        "avgR": -0.466,
+        "n": 65,
+        "avgR": -0.559,
         "ci": [
-          -0.854,
-          0.008
+          -0.746,
+          -0.339
         ],
-        "recentN": 11,
-        "recentAvgR": -0.596,
-        "verdict": "not enough evidence"
+        "recentN": 34,
+        "recentAvgR": -0.595,
+        "verdict": "reliably negative"
       },
       {
         "value": "2 independent",
-        "n": 8,
-        "avgR": -0.617,
+        "n": 48,
+        "avgR": -0.589,
         "ci": [
-          -0.912,
-          -0.265
+          -0.76,
+          -0.393
         ],
-        "recentN": 5,
-        "recentAvgR": -0.524,
+        "recentN": 20,
+        "recentAvgR": -0.543,
+        "verdict": "reliably negative"
+      },
+      {
+        "value": "3 independent",
+        "n": 15,
+        "avgR": -0.633,
+        "ci": [
+          -0.893,
+          -0.329
+        ],
+        "recentN": 9,
+        "recentAvgR": -0.677,
         "verdict": "not enough evidence"
       }
     ],
     "dominantFamily": [
       {
         "value": "moving-average",
-        "n": 33,
-        "avgR": -0.513,
+        "n": 118,
+        "avgR": -0.575,
         "ci": [
-          -0.798,
-          -0.179
+          -0.697,
+          -0.434
         ],
-        "recentN": 17,
-        "recentAvgR": -0.545,
+        "recentN": 57,
+        "recentAvgR": -0.612,
         "verdict": "reliably negative"
+      },
+      {
+        "value": "structure",
+        "n": 10,
+        "avgR": -0.63,
+        "ci": [
+          -0.93,
+          -0.277
+        ],
+        "recentN": 6,
+        "recentAvgR": -0.383,
+        "verdict": "not enough evidence"
       }
     ],
     "pair": [
@@ -283,10 +406,10 @@
         "avgR": 0.487,
         "ci": [
           -0.539,
-          1.773
+          1.771
         ],
-        "recentN": 5,
-        "recentAvgR": 0.436,
+        "recentN": 7,
+        "recentAvgR": 0.487,
         "verdict": "not enough evidence"
       },
       {
@@ -297,8 +420,32 @@
           -0.931,
           1.227
         ],
-        "recentN": 3,
-        "recentAvgR": 1.295,
+        "recentN": 6,
+        "recentAvgR": 0.147,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "NAS100",
+        "n": 20,
+        "avgR": 0.02,
+        "ci": [
+          -0.419,
+          0.494
+        ],
+        "recentN": 7,
+        "recentAvgR": -0.328,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "GBP/JPY",
+        "n": 8,
+        "avgR": -0.13,
+        "ci": [
+          -0.63,
+          0.381
+        ],
+        "recentN": 2,
+        "recentAvgR": 0.481,
         "verdict": "not enough evidence"
       },
       {
@@ -309,8 +456,32 @@
           -1,
           0.703
         ],
-        "recentN": 4,
-        "recentAvgR": -0.869,
+        "recentN": 6,
+        "recentAvgR": -0.374,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "US30",
+        "n": 35,
+        "avgR": -0.396,
+        "ci": [
+          -0.699,
+          -0.064
+        ],
+        "recentN": 8,
+        "recentAvgR": -0.078,
+        "verdict": "reliably negative"
+      },
+      {
+        "value": "AUD/JPY",
+        "n": 7,
+        "avgR": -0.401,
+        "ci": [
+          -0.732,
+          -0.06
+        ],
+        "recentN": 2,
+        "recentAvgR": -0.653,
         "verdict": "not enough evidence"
       },
       {
@@ -321,8 +492,68 @@
           -0.96,
           0.504
         ],
-        "recentN": 5,
-        "recentAvgR": -0.298,
+        "recentN": 7,
+        "recentAvgR": -0.419,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "XRP/USD",
+        "n": 13,
+        "avgR": -0.507,
+        "ci": [
+          -0.888,
+          0.05
+        ],
+        "recentN": 4,
+        "recentAvgR": -0.93,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "EUR/GBP",
+        "n": 8,
+        "avgR": -0.569,
+        "ci": [
+          -0.826,
+          -0.258
+        ],
+        "recentN": 3,
+        "recentAvgR": -0.537,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "EUR/JPY",
+        "n": 15,
+        "avgR": -0.61,
+        "ci": [
+          -0.896,
+          -0.288
+        ],
+        "recentN": 7,
+        "recentAvgR": -0.8,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "SOL/USD",
+        "n": 12,
+        "avgR": -0.728,
+        "ci": [
+          -1,
+          -0.379
+        ],
+        "recentN": 3,
+        "recentAvgR": -1,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "XAG/USD",
+        "n": 12,
+        "avgR": -0.77,
+        "ci": [
+          -1,
+          -0.481
+        ],
+        "recentN": 4,
+        "recentAvgR": -0.865,
         "verdict": "not enough evidence"
       },
       {
@@ -333,8 +564,8 @@
           -1,
           -0.683
         ],
-        "recentN": 1,
-        "recentAvgR": -1,
+        "recentN": 5,
+        "recentAvgR": -0.894,
         "verdict": "not enough evidence"
       },
       {
@@ -343,227 +574,263 @@
         "avgR": -0.899,
         "ci": [
           -1,
-          -0.79
+          -0.783
         ],
-        "recentN": 4,
-        "recentAvgR": -0.93,
+        "recentN": 6,
+        "recentAvgR": -0.899,
         "verdict": "not enough evidence"
       }
     ],
     "direction": [
       {
         "value": "SELL",
-        "n": 30,
-        "avgR": -0.133,
+        "n": 92,
+        "avgR": -0.086,
         "ci": [
-          -0.558,
-          0.336
+          -0.289,
+          0.143
         ],
-        "recentN": 15,
-        "recentAvgR": 0.278,
+        "recentN": 51,
+        "recentAvgR": -0.179,
         "verdict": "indistinguishable from zero"
       },
       {
         "value": "BUY",
-        "n": 21,
-        "avgR": -0.397,
+        "n": 89,
+        "avgR": -0.674,
         "ci": [
-          -0.801,
-          0.097
+          -0.813,
+          -0.518
         ],
-        "recentN": 11,
-        "recentAvgR": -0.506,
-        "verdict": "not enough evidence"
+        "recentN": 40,
+        "recentAvgR": -0.597,
+        "verdict": "reliably negative"
       }
     ],
     "session": [
       {
-        "value": "08-11 UTC",
-        "n": 14,
-        "avgR": 0.025,
+        "value": "16-19 UTC",
+        "n": 47,
+        "avgR": -0.238,
         "ci": [
-          -0.669,
-          0.849
+          -0.507,
+          0.052
         ],
-        "recentN": 7,
-        "recentAvgR": 0.387,
-        "verdict": "not enough evidence"
+        "recentN": 15,
+        "recentAvgR": -0.302,
+        "verdict": "indistinguishable from zero"
       },
       {
-        "value": "12-15 UTC",
-        "n": 5,
-        "avgR": -0.072,
+        "value": "08-11 UTC",
+        "n": 29,
+        "avgR": -0.283,
         "ci": [
-          -1,
-          1.224
+          -0.659,
+          0.154
         ],
-        "recentN": 4,
-        "recentAvgR": 0.16,
-        "verdict": "not enough evidence"
+        "recentN": 19,
+        "recentAvgR": -0.066,
+        "verdict": "indistinguishable from zero"
       },
       {
         "value": "00-03 UTC",
-        "n": 14,
-        "avgR": -0.22,
+        "n": 30,
+        "avgR": -0.289,
         "ci": [
-          -0.783,
-          0.452
+          -0.625,
+          0.092
         ],
-        "recentN": 8,
-        "recentAvgR": -0.004,
-        "verdict": "not enough evidence"
+        "recentN": 22,
+        "recentAvgR": -0.352,
+        "verdict": "indistinguishable from zero"
+      },
+      {
+        "value": "12-15 UTC",
+        "n": 28,
+        "avgR": -0.448,
+        "ci": [
+          -0.747,
+          -0.083
+        ],
+        "recentN": 15,
+        "recentAvgR": -0.468,
+        "verdict": "reliably negative"
       },
       {
         "value": "20-23 UTC",
-        "n": 8,
-        "avgR": -0.391,
+        "n": 40,
+        "avgR": -0.564,
         "ci": [
-          -1,
-          0.417
+          -0.784,
+          -0.294
         ],
-        "recentN": 4,
-        "recentAvgR": -1,
-        "verdict": "not enough evidence"
+        "recentN": 15,
+        "recentAvgR": -0.578,
+        "verdict": "reliably negative"
       },
       {
-        "value": "16-19 UTC",
-        "n": 6,
-        "avgR": -0.56,
+        "value": "04-07 UTC",
+        "n": 7,
+        "avgR": -0.675,
         "ci": [
-          -0.942,
-          -0.027
+          -0.92,
+          -0.405
         ],
-        "recentN": 1,
-        "recentAvgR": 0.601,
+        "recentN": 5,
+        "recentAvgR": -0.749,
         "verdict": "not enough evidence"
       }
     ],
     "regime": [
       {
-        "value": "RANGING",
-        "n": 6,
-        "avgR": 0.313,
+        "value": "MIXED",
+        "n": 93,
+        "avgR": -0.311,
         "ci": [
-          -0.765,
-          1.395
+          -0.5,
+          -0.103
         ],
-        "recentN": 3,
-        "recentAvgR": 0.08,
+        "recentN": 47,
+        "recentAvgR": -0.462,
+        "verdict": "reliably negative"
+      },
+      {
+        "value": "BREAKOUT",
+        "n": 13,
+        "avgR": -0.406,
+        "ci": [
+          -0.892,
+          0.188
+        ],
+        "recentN": 6,
+        "recentAvgR": 0.134,
         "verdict": "not enough evidence"
       },
       {
-        "value": "MIXED",
-        "n": 28,
-        "avgR": -0.343,
+        "value": "RANGING",
+        "n": 32,
+        "avgR": -0.439,
         "ci": [
-          -0.698,
-          0.086
+          -0.718,
+          -0.121
         ],
-        "recentN": 15,
-        "recentAvgR": -0.128,
-        "verdict": "indistinguishable from zero"
+        "recentN": 14,
+        "recentAvgR": -0.141,
+        "verdict": "reliably negative"
       },
       {
         "value": "TRENDING",
-        "n": 15,
-        "avgR": -0.389,
+        "n": 43,
+        "avgR": -0.456,
         "ci": [
-          -0.883,
-          0.197
+          -0.702,
+          -0.179
         ],
-        "recentN": 8,
-        "recentAvgR": 0.037,
-        "verdict": "not enough evidence"
+        "recentN": 24,
+        "recentAvgR": -0.42,
+        "verdict": "reliably negative"
       }
     ],
     "htfAlignment": [
       {
-        "value": "aligned",
-        "n": 25,
-        "avgR": -0.164,
+        "value": "opposed",
+        "n": 15,
+        "avgR": -0.034,
         "ci": [
-          -0.622,
-          0.353
+          -0.498,
+          0.512
         ],
-        "recentN": 14,
-        "recentAvgR": -0.086,
-        "verdict": "indistinguishable from zero"
+        "recentN": 5,
+        "recentAvgR": -0.837,
+        "verdict": "not enough evidence"
+      },
+      {
+        "value": "aligned",
+        "n": 66,
+        "avgR": -0.314,
+        "ci": [
+          -0.549,
+          -0.056
+        ],
+        "recentN": 40,
+        "recentAvgR": -0.271,
+        "verdict": "reliably negative"
       },
       {
         "value": "neutral",
-        "n": 23,
-        "avgR": -0.243,
+        "n": 100,
+        "avgR": -0.467,
         "ci": [
-          -0.68,
-          0.261
+          -0.632,
+          -0.288
         ],
-        "recentN": 10,
-        "recentAvgR": 0.181,
-        "verdict": "not enough evidence"
+        "recentN": 46,
+        "recentAvgR": -0.391,
+        "verdict": "reliably negative"
       }
     ],
     "adxBand": [
       {
         "value": "ADX 20-30",
-        "n": 14,
-        "avgR": 0.07,
+        "n": 54,
+        "avgR": -0.227,
         "ci": [
-          -0.58,
-          0.804
+          -0.486,
+          0.037
         ],
-        "recentN": 4,
-        "recentAvgR": 0.746,
-        "verdict": "not enough evidence"
+        "recentN": 27,
+        "recentAvgR": -0.249,
+        "verdict": "indistinguishable from zero"
       },
       {
         "value": "ADX <20",
-        "n": 15,
-        "avgR": -0.134,
+        "n": 59,
+        "avgR": -0.413,
         "ci": [
-          -0.749,
-          0.531
+          -0.65,
+          -0.139
         ],
-        "recentN": 9,
-        "recentAvgR": -0.072,
-        "verdict": "not enough evidence"
+        "recentN": 27,
+        "recentAvgR": -0.246,
+        "verdict": "reliably negative"
       },
       {
         "value": "ADX 30+",
-        "n": 22,
-        "avgR": -0.513,
+        "n": 68,
+        "avgR": -0.459,
         "ci": [
-          -0.85,
-          -0.083
+          -0.644,
+          -0.243
         ],
-        "recentN": 13,
-        "recentAvgR": -0.287,
-        "verdict": "not enough evidence"
+        "recentN": 37,
+        "recentAvgR": -0.53,
+        "verdict": "reliably negative"
       }
     ],
     "killzone": [
       {
         "value": "outside killzone",
-        "n": 36,
-        "avgR": -0.179,
+        "n": 138,
+        "avgR": -0.339,
         "ci": [
-          -0.551,
-          0.224
+          -0.495,
+          -0.17
         ],
-        "recentN": 16,
-        "recentAvgR": 0.002,
-        "verdict": "indistinguishable from zero"
+        "recentN": 68,
+        "recentAvgR": -0.326,
+        "verdict": "reliably negative"
       },
       {
         "value": "in killzone",
-        "n": 15,
-        "avgR": -0.391,
+        "n": 43,
+        "avgR": -0.492,
         "ci": [
-          -0.888,
-          0.237
+          -0.731,
+          -0.209
         ],
-        "recentN": 10,
-        "recentAvgR": -0.143,
-        "verdict": "not enough evidence"
+        "recentN": 23,
+        "recentAvgR": -0.469,
+        "verdict": "reliably negative"
       }
     ]
   }

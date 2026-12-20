@@ -1,7 +1,9 @@
 // /api/health — single-page system status. Use this to verify the website
 // is fully operational from any browser.
 //
-// Visit https://forexsight-justice.pages.dev/api/health
+// Visit https://forexsight.pages.dev/api/health
+
+import { readPublished } from './_published.js';
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -10,80 +12,38 @@ export async function onRequest(context) {
   const checks = {};
   let allGreen = true;
 
-  // 1) Signals snapshot in KV
+  // 1) How old is the published signal list? GitHub is asked to scan about every
+  // 15 to 30 minutes and is often hours late, so this says which it is.
+  if (!env.TRADES_KV) { checks.kv = { ok: false, msg: 'KV not bound' }; allGreen = false; }
   try {
-    if (!env.TRADES_KV) {
-      checks.kv = { ok: false, msg: 'KV not bound' }; allGreen = false;
-    } else {
-      const raw = await env.TRADES_KV.get('latest-signals');
-      if (!raw) {
-        checks.signals = { ok: false, msg: 'no snapshot yet — first scan pending' };
-        allGreen = false;
-      } else {
-        const data = JSON.parse(raw);
-        const ageSec = Math.round((Date.now() - (data.ts || 0)) / 1000);
-        // The clock (engine-clock/) scans every 15 minutes, so a 10-minute window
-        // reported YELLOW for 5 minutes of every 15 while nothing was wrong (seen
-        // 17 Dec). Fresh = within two runs.
-        const isFresh = ageSec <= 2 * 15 * 60;
-        checks.signals = {
-          ok: isFresh,
-          count: data.count || 0,
-          ageSeconds: ageSec,
-          fresh: isFresh,
-          msg: isFresh ? 'fresh' : `stale ${Math.round(ageSec / 60)} min — the 15-minute engine clock has missed at least two runs`,
-        };
-        if (!isFresh) allGreen = false;
-      }
+    const got = await readPublished('latest-signals', context);
+    const ts = got ? Number(got.j.ts) || 0 : 0;
+    if (!ts) { checks.signals = { ok: false, msg: 'the published signal list could not be read' }; allGreen = false; }
+    else {
+      const ageMin = Math.round((Date.now() - ts) / 60000), isFresh = ageMin <= 60;
+      checks.signals = { ok: isFresh, count: (got.j.signals || []).length, ageMinutes: ageMin, fresh: isFresh, readFrom: got.src,
+        msg: isFresh ? 'fresh' : `the last market scan was ${ageMin} minutes ago — GitHub is starting the scan job late` };
+      if (!isFresh) allGreen = false;
     }
-  } catch (e) {
-    checks.signals = { ok: false, error: e.message }; allGreen = false;
-  }
+  } catch (e) { checks.signals = { ok: false, error: e.message }; allGreen = false; }
 
-  // v434 — DEEP CHECKS ARE NOW OPT-IN via ?deep=1.
-  //
-  // This endpoint used to fire check-signals on every call. check-signals
-  // fans out to ~13 endpoints, several of which fan out again, so a single
-  // /api/health cost ~94 Function invocations. Anything polling health on a
-  // timer therefore exhausted the 100k/day free tier on its own — which is
-  // exactly what kept taking the site down.
-  //
-  // The default response now reports status from KV and bindings only, which
-  // is what a health check actually needs. Pass ?deep=1 to run the live scan
-  // and price probes when you genuinely want them (manual diagnostics, the
-  // cron heartbeat), not on every automated poll.
+  // 1b) Is the 15-minute clock running, and did its last alert check work?
+  try {
+    const hb = env.TRADES_KV ? await env.TRADES_KV.get('cron-heartbeat-v2', 'json') : null;
+    const last = hb && hb.latest;
+    const ageMin = last ? Math.round((Date.now() - last.ts) / 60000) : null;
+    const bad = last ? (last.results || []).filter((r) => r.status !== 200) : [];
+    const ok = ageMin != null && ageMin <= 30 && bad.length === 0;
+    checks.clock = { ok, ageMinutes: ageMin, msg: last == null ? 'no heartbeat received'
+      : bad.length ? `its last run failed: ${bad.map((r) => `${r.path} ${r.status}`).join(', ')}` : ok ? 'running' : 'it has missed at least two runs' };
+    if (!ok) allGreen = false;
+  } catch (e) { checks.clock = { ok: false, error: e.message }; allGreen = false; }
+
+  // The price probe is opt-in (?deep=1) so that polling this page costs nothing.
   const deep = url.searchParams.get('deep') === '1';
-  const [scanRes, pricesRes] = deep
-    ? await Promise.allSettled([
-        fetch(`${origin}/api/check-signals`, {
-          headers: env.CRON_KEY ? { 'x-cron-key': env.CRON_KEY } : {},
-        }).then(async r => ({ r, data: await r.json() })),
-        fetch(`${origin}/api/prices?symbol=EURUSD=X`).then(async r => ({ r, data: await r.json() })),
-      ])
-    : [{ status: 'skipped' }, { status: 'skipped' }];
-
-  // 2) Live scan smoke test. 0 signals is a valid outcome: the engine scans the
-  // full universe and the gates often reject all of it. (The gold-only
-  // restriction this comment used to describe was removed in v355.)
-  // (nothing meeting criteria right now). Only failure if HTTP not OK.
-  if (scanRes.status === 'skipped') {
-    checks.scan = { ok: true, skipped: true, msg: 'deep scan not run — add ?deep=1 (avoids ~94 Function invocations per call)' };
-  } else if (scanRes.status === 'fulfilled') {
-    const { r, data } = scanRes.value;
-    const withStrats = (data.signals || []).filter(s => (s.strategies || 0) >= 2).length;
-    checks.scan = {
-      ok: r.ok,
-      status: r.status,
-      count: data.count || 0,
-      withStrategies2plus: withStrats,
-      pushSent: data.pushSent || 0,
-      msg: data.count > 0 ? 'signals firing' : 'no qualifying signals right now — the gates rejected everything scanned, which is a result, not a fault',
-    };
-    if (!r.ok) allGreen = false;
-  } else {
-    checks.scan = { ok: false, error: scanRes.reason?.message || String(scanRes.reason) };
-    allGreen = false;
-  }
+  const [pricesRes] = deep
+    ? await Promise.allSettled([fetch(`${origin}/api/prices?symbol=EURUSD=X`).then(async r => ({ r, data: await r.json() }))])
+    : [{ status: 'skipped' }];
 
   // 3) Prices endpoint
   if (pricesRes.status === 'skipped') {
@@ -131,8 +91,8 @@ export async function onRequest(context) {
   //     TP1 < TP3 (correct ordering)
   try {
     if (!deep) throw { _skip: true };
-    const r = await fetch(`${origin}/api/latest-signals`);
-    const data = await r.json();
+    const got = await readPublished('latest-signals', context);
+    const data = got ? got.j : {};
     const s = (data.signals || [])[0];
     if (s && s.entry && s.sl && s.tp1) {
       const slDist = Math.abs(s.entry - s.sl);
@@ -166,7 +126,7 @@ export async function onRequest(context) {
   return new Response(JSON.stringify({
     status: allGreen ? 'GREEN' : 'YELLOW',
     timestamp: new Date().toISOString(),
-    version: 'v462-tighter-stop-gbp-uptime',
+    version: 'one-list',
     summary: allGreen ? 'All systems operational' : 'Some checks need attention',
     checks,
   }, null, 2), {

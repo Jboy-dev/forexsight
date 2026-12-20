@@ -1,31 +1,20 @@
-name: Mirror signals to git
+name: Scan markets
 
-# v428 — Signal mirror, hardened.
+# The fast half of the engine: fetch candles, run the one signal engine over
+# every market in shared/markets.mjs, update the record, publish. About a minute.
+# watch-offset.yml does the same and then the slow research.
 #
-# Every 15 min, fetch each endpoint from whichever Cloudflare deployment
-# is currently healthy and commit the JSON to /data/*.json. Cloudflare
-# Pages serves those as STATIC assets (unlimited quota), so the app keeps
-# working even when Pages Functions are fully quota-exhausted.
-#
-# v428 fixes over v426:
-#   • Per-endpoint failover. v426 broke out of the URL loop as soon as
-#     data/latest-signals.json existed on disk — even when that file was
-#     a stale leftover from a previous run and THIS run had fetched
-#     nothing. Endpoints like algo-read / setup-radar therefore never got
-#     a mirror file at all. Now every endpoint independently tries every
-#     base URL until one returns real JSON.
-#   • Freshness guard. A response is only written if it parses as JSON
-#     AND is larger than a trivial error blob.
-#   • Cadence 30m → 15m (still ~3 min of Actions time/day, far inside
-#     the 2000 min/month free tier).
+# (The file name is historical: until 20 Dec 2026 this job copied a second
+# engine's output from Cloudflare instead, and the two lists overwrote each
+# other. engine-clock/dispatch.js restarts it by file name, so it stays.)
 
 on:
   schedule:
     # GitHub throttles scheduled workflows on free accounts: a */15 cron was
     # measured delivering a MEDIAN gap of 188 minutes across both workflows,
     # worst case 400. Listing several explicit times gives it more chances to
-    # fire one; it does not guarantee any of them. The page also falls back to
-    # the live endpoint when the published feed goes stale.
+    # fire one; it does not guarantee any of them. The page shows how old the last
+    # scan is rather than filling the gap from somewhere else.
     - cron: '*/15 * * * *'
     - cron: '5,20,35,50 * * * *'
   workflow_dispatch:
@@ -71,106 +60,6 @@ jobs:
       - name: Regression tests
         run: node tools/regression-tests.mjs
 
-      - name: Fetch each endpoint from whichever URL is healthy
-        run: |
-          set +e
-          mkdir -p data
-          # v447 — ORDER MATTERS, AND IT WAS WRONG.
-          #
-          # forexsight-justice was first, so it won every race — and it still
-          # runs v365, about eighty versions behind. The app has therefore
-          # been showing its output, which included a USD/CHF signal whose
-          # entry equalled its stop (zero risk, untradeable) and three
-          # "chart-read" tier signals that v413 banned from the feed as a 71%
-          # loser. Its FX prices were rounded to 2dp on 5dp pairs (the v401
-          # bug, fixed here, still live there).
-          #
-          # forexsight.pages.dev (personal account, since 16 Dec 2026) is the
-          # live home and goes first. preview (university account) is frozen
-          # at the last code deployed there and comes second. justice stays as a
-          # backstop, but nothing from either is trusted without passing
-          # tools/validate-signals.mjs below.
-          BASES="https://forexsight.pages.dev https://forexsight-preview.pages.dev https://forexsight-justice.pages.dev"
-          ENDPOINTS="latest-signals shadow-tracker self-trust conditions-score algo-read setup-radar"
-          OK_COUNT=0
-          FAIL_LIST=""
-
-          for ep in $ENDPOINTS; do
-            GOT=0
-            for BASE in $BASES; do
-              body=$(curl -sS --max-time 20 "$BASE/api/$ep" 2>/dev/null)
-              [ -z "$body" ] && continue
-              first=$(printf %.1s "$body")
-              # Must look like JSON, not the SPA's index.html fallback
-              [ "$first" != "{" ] && [ "$first" != "[" ] && continue
-              # Must actually parse
-              echo "$body" | python3 -c "import json,sys; json.load(sys.stdin)" 2>/dev/null || continue
-              # Must be non-trivial (an error blob is usually < 100 bytes)
-              size=$(printf %s "$body" | wc -c)
-              [ "$size" -lt 60 ] && continue
-              # v447 — signals must also be TRADEABLE, not merely well-formed
-              # JSON. An old deployment served entry==sl (zero risk) and
-              # banned chart-read tiers, and the mirror copied it verbatim.
-              if [ "$ep" = "latest-signals" ]; then
-                printf '%s' "$body" > /tmp/candidate.json
-                if ! node tools/validate-signals.mjs /tmp/candidate.json; then
-                  echo "  ⚠ ${ep} from ${BASE} failed validation — trying next source"
-                  continue
-                fi
-              fi
-              printf '%s' "$body" > "data/${ep}.json"
-              echo "  ✓ ${ep}.json  ${size}b  from ${BASE}"
-              GOT=1
-              OK_COUNT=$((OK_COUNT+1))
-              break
-            done
-            if [ "$GOT" = "0" ]; then
-              echo "  ✗ ${ep}: no healthy source this run (keeping previous file if any)"
-              FAIL_LIST="$FAIL_LIST $ep"
-            fi
-          done
-
-          cat > data/_mirror-meta.json <<EOF
-          {
-            "mirroredAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-            "source": "github-actions-mirror",
-            "endpointsRefreshed": ${OK_COUNT},
-            "endpointsFailed": "${FAIL_LIST}"
-          }
-          EOF
-
-          echo ""
-          echo "refreshed ${OK_COUNT} endpoint(s) this run"
-          echo "MIRROR_OK=${OK_COUNT}" >> $GITHUB_ENV
-          if [ -n "$(echo "$FAIL_LIST" | tr -d ' ' | grep -o 'latest-signals' || true)" ]; then
-            echo "SIGNALS_STALE=1" >> $GITHUB_ENV
-          fi
-          ls -la data/
-
-      # v447 — STANDBY GENERATOR.
-      #
-      # The steps above mirror Cloudflare's output, so when Functions are
-      # quota-exhausted they have nothing to copy and the mirror silently
-      # freezes at its last good snapshot. On the day this was added it was
-      # serving signals seven hours old.
-      #
-      # This step runs the real engine here instead — same strictAnalyze()
-      # imported from check-signals.js, fed by Yahoo bars — so the app has
-      # current signals regardless of Cloudflare's state. It only runs when
-      # the live mirror failed, so a healthy deployment always wins.
-      - name: Generate signals locally (no healthy, valid source)
-        if: env.SIGNALS_STALE == '1'
-        run: |
-          echo "no deployment returned valid signals — running the engine here instead"
-          node tools/generate-signals.mjs
-          python3 -c "
-          import json
-          d = json.load(open('data/latest-signals.json'))
-          print(f\"  generated {d['count']} signals at {d['isoTime']}\")
-          for s in d['signals'][:5]:
-              print(f\"    {s['pair']} {s['direction']} entry={s['entry']} sl={s['sl']} tp1={s['tp1']}\")
-          "
-
       # v454 — PUBLISH REAL CANDLES AS STATIC ASSETS.
       #
       # The trade monitor needs a trade's full high/low history to know
@@ -180,34 +69,13 @@ jobs:
       - name: Publish OHLC bars for the client
         run: node tools/publish-ohlc.mjs
 
-      # v496 — an answer of "zero signals" from Cloudflare was being treated as
-      # a successful mirror and published as the feed, while the same engine
-      # locally produced five or six from the same candles. Regenerate when the
-      # payload comes back empty.
-      - name: Ensure the feed is not empty
-        run: node tools/ensure-signals.mjs
+      # The only thing that looks for signals. validate-signals rejects a setup
+      # nobody could trade (stop on the entry, targets on the wrong side).
+      - name: Generate signals
+        run: |
+          node tools/generate-signals.mjs
+          node tools/validate-signals.mjs data/latest-signals.json
 
-      # v491 — the proven strategies previously lived only in the standby
-      # generator, which runs solely when Cloudflare fails. With Cloudflare
-      # healthy the mirror took its output and the backtested rules never ran
-      # at all. This merges them in unconditionally, appending to whatever the
-      # mirror obtained rather than replacing it.
-      - name: Merge proven-strategy signals
-        run: node tools/merge-proven.mjs
-
-      # v448 — WATCH THE SETUPS, ALWAYS.
-      #
-      # The outcome watcher (shadow-tracker) is a Cloudflare Function, so
-      # when the Function budget runs out nothing follows the setups that
-      # were already published. The feed then shows open trades that nobody
-      # is tracking, which is worse than showing none — it looks like it is
-      # watching when it is not.
-      #
-      # This runs unconditionally, not just on failover, so there is always
-      # one record that is complete. It re-walks every open setup from the
-      # bar it fired on, so GitHub throttling this cron to ~hourly (measured
-      # 46-72 min against the requested 15) delays publication without ever
-      # changing an outcome.
       # v465 — verify the candles the engine reads before trusting anything
       # computed from them. A stale, spliced or malformed bar produces a
       # confident wrong answer, which is worse than no answer.
@@ -252,17 +120,6 @@ jobs:
       - name: Build signal ledger
         run: node tools/build-ledger.mjs
         continue-on-error: true
-
-      # Actually SEND the notification. Every piece of the push system existed —
-      # VAPID key, subscribe endpoint, fire endpoint, a handler in the service
-      # worker — and nothing ever called it, so subscribers were registered and
-      # then never pushed to. Alerts could not reach a closed app at all.
-      - name: Push new signals
-        run: node tools/push-new-signals.mjs
-        continue-on-error: true
-        env:
-          # Must equal the PUSH_KEY secret on the Cloudflare Pages project.
-          PUSH_KEY: ${{ secrets.PUSH_KEY }}
 
       # Conversion rates for the money figures. P&L lands in each instrument's
       # quote currency; without these a USD/JPY result shown as pounds is out by

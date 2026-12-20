@@ -22,18 +22,10 @@
 
 import { writeFileSync, mkdirSync, readFileSync } from 'fs';
 import { writeJsonAtomic } from './_atomic.mjs';
+import { MARKETS, isCrypto } from '../shared/markets.mjs';
 import { strictAnalyze } from '../functions/api/check-signals.js';
 import { fetchHighImpact, assess as assessNews, WINDOWS as NEWS_WINDOWS } from './news-gate.mjs';
 import { evaluate as evaluateProven, PROVEN } from './proven-strategies.mjs';
-
-const PAIR_SYMBOLS = {
-  'EUR/USD': 'EURUSD=X', 'GBP/USD': 'GBPUSD=X', 'USD/JPY': 'USDJPY=X',
-  'AUD/USD': 'AUDUSD=X', 'USD/CAD': 'USDCAD=X', 'NZD/USD': 'NZDUSD=X',
-  'USD/CHF': 'USDCHF=X', 'XAU/USD': 'GC=F',
-  'BTC/USD': 'BTC-USD', 'ETH/USD': 'ETH-USD',
-
-  'XAG/USD':'SI=F', 'EUR/GBP':'EURGBP=X', 'EUR/JPY':'EURJPY=X', 'GBP/JPY':'GBPJPY=X',
-  'AUD/JPY':'AUDJPY=X', 'US30':'^DJI', 'NAS100':'^NDX', 'SOL/USD':'SOL-USD', 'XRP/USD':'XRP-USD',};
 
 const DRY = process.argv.includes('--dry-run');
 
@@ -112,7 +104,7 @@ function attachBrainScore(sig, brain) {
 const signals = [];
 const errors = [];
 
-await Promise.all(Object.entries(PAIR_SYMBOLS).map(async ([pair, sym]) => {
+await Promise.all(Object.entries(MARKETS).map(async ([pair, sym]) => {
   try {
     const bars = await fetchBars(sym);
     if (bars.length < 120) { errors.push(`${pair}: only ${bars.length} bars`); return; }
@@ -125,8 +117,7 @@ await Promise.all(Object.entries(PAIR_SYMBOLS).map(async ([pair, sym]) => {
     // fault is not.
     if (ageMin > 240) {
       const d = new Date(), dow = d.getUTCDay(), hr = d.getUTCHours();
-      const isCrypto = ['BTC/USD', 'ETH/USD', 'SOL/USD'].includes(pair);
-      const shut = !isCrypto && (dow === 6 || (dow === 0 && hr < 22) || (dow === 5 && hr >= 22));
+      const shut = !isCrypto(pair) && (dow === 6 || (dow === 0 && hr < 22) || (dow === 5 && hr >= 22));
       errors.push(shut
         ? `${pair}: market closed for the weekend (last bar ${Math.round(ageMin / 60)}h old) — not a fault`
         : `${pair}: last bar ${Math.round(ageMin)}min old`);
@@ -220,7 +211,7 @@ function dedupeCorrelated(list) {
   // instrument the user watches most was the one most often deleted.
   const CLASS_OF = (pair) => {
     if (pair === 'XAU/USD' || pair === 'XAG/USD') return 'metals';
-    if (['BTC/USD', 'ETH/USD', 'SOL/USD'].includes(pair)) return 'crypto';
+    if (isCrypto(pair)) return 'crypto';
     if (['US30', 'NAS100', 'SPX500'].includes(pair)) return 'indices';
     return 'fx';
   };
@@ -617,7 +608,7 @@ const payload = {
   // How many instruments were tried, and how many failed for a real reason
   // (a market closed for the weekend is not a fault). tools/feed-gate.mjs
   // uses these to tell "nothing qualifies" from "the scan broke".
-  scanned: Object.keys(PAIR_SYMBOLS).length,
+  scanned: Object.keys(MARKETS).length,
   faults: errors.filter((e) => !/not a fault/.test(e)).length,
   correlationFiltered: beforeDedupe - signals.length,
   // Stated plainly so the app and anyone reading the file knows this came

@@ -257,30 +257,7 @@ t('order layer: every command is self-describing, so help cannot drift', () => {
   return true;
 });
 
-/* ── BUG: the published feed was going BACKWARDS in time. The mirror writes
-   Cloudflare's payload straight over latest-signals.json; when that payload is
-   empty (every weekend) the newer committed feed was already destroyed, and the
-   only fallback considered was a snapshot that could be hours older. Measured
-   on 2026-10-03 the feed oscillated between 21:05 (fixed ADX) and 14:44 (ADX 0)
-   every few minutes, reverting engine fixes on screen minutes after release. ─ */
-t('ensure-signals considers the committed feed, not just the old snapshot', () => {
-  const src = readFileSync('tools/ensure-signals.mjs', 'utf8');
-  if (!/HEAD:\$\{FILE\}|HEAD:.*latest-signals/.test(src)) {
-    return 'the committed-at-HEAD candidate is gone — an empty mirror payload can clobber a newer feed again';
-  }
-  if (!/b\.ts - a\.ts/.test(src)) return 'candidates are no longer ranked newest-first';
-  return true;
-});
 
-t('ensure-signals never republishes a feed older than the one it replaces, when both have signals', () => {
-  const src = readFileSync('tools/ensure-signals.mjs', 'utf8');
-  // The usable filter must require signals AND recency; dropping either is how
-  // a stale copy wins.
-  if (!/c\.count > 0 && ageH\(c\) < KEEP_HOURS/.test(src)) {
-    return 'the usability filter no longer requires both signals and recency';
-  }
-  return true;
-});
 
 t('alerts respect the same filters the page shows', () => {
   const cfg = { ...FS.DEFAULTS };
@@ -776,10 +753,7 @@ t('the chart reads the published OHLC the engine uses', () => {
 t('published OHLC covers every instrument that can produce a signal', () => {
   if (!existsSync('data/ohlc')) return 'skipped: no published OHLC';
   const charted = new Set(readdirSync('data/ohlc').filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')));
-  const gen = readFileSync('tools/generate-signals.mjs', 'utf8');
-  const m = gen.match(/const PAIR_SYMBOLS = \{([\s\S]*?)\};/);
-  if (!m) return 'could not read the generator pair list';
-  const pairs = [...m[1].matchAll(/'([A-Z0-9]{2,6}(?:\/[A-Z]{3})?)'\s*:/g)].map(x => x[1].replace('/', '-'));
+  const pairs = marketList().map(x => x.replace('/', '-'));
   const missing = pairs.filter(p => !charted.has(p));
   // A signal with no chart is a signal you cannot check before taking.
   if (missing.length) return `${missing.length} instrument(s) can signal but have no chart: ${missing.join(', ')}`;
@@ -892,10 +866,7 @@ t('every signalling instrument has an explicit TradingView symbol', () => {
   const m = js.match(/const CH_TV = \{([\s\S]*?)\};/);
   if (!m) return 'no TradingView symbol map';
   const mapped = new Set([...m[1].matchAll(/'([^']+)'\s*:/g)].map(x => x[1]));
-  const gen = readFileSync('tools/generate-signals.mjs', 'utf8');
-  const g = gen.match(/const PAIR_SYMBOLS = \{([\s\S]*?)\};/);
-  if (!g) return 'could not read the generator pair list';
-  const pairs = [...g[1].matchAll(/'([A-Z0-9]{2,6}(?:\/[A-Z]{3})?)'\s*:/g)].map(x => x[1]);
+  const pairs = marketList();
   const missing = pairs.filter(p2 => !mapped.has(p2));
   if (missing.length) return `${missing.length} instrument(s) would fall back to a guessed ticker: ${missing.join(', ')}`;
   // Every mapping must carry an exchange prefix, or TradingView picks for us.
@@ -1100,11 +1071,12 @@ t('the live tracker redraws when prefetched bars arrive', () => {
 
 /* ── Push. Every piece existed and nothing called it. ─────────────────── */
 t('something actually SENDS push notifications', () => {
-  if (!existsSync('tools/push-new-signals.mjs')) return 'no sender exists — subscribers would never be pushed to';
-  const wf = readFileSync('.github/workflows/mirror-signals.yml', 'utf8');
-  if (!/push-new-signals/.test(wf)) return 'the sender is never run by CI, so it would never fire';
-  const src = readFileSync('tools/push-new-signals.mjs', 'utf8');
-  if (!/push-sent\.json/.test(src)) return 'no memory of what was sent — a republished setup would buzz every cycle';
+  // The sender exists, the clock calls it, and it is the only one that does.
+  if (!existsSync('functions/api/alerts.js')) return 'no sender exists — subscribers would never be told anything';
+  if (!/const CALLS = \['\/api\/alerts'\]/.test(readFileSync('engine-clock/index.js', 'utf8'))) return 'the clock does not call /api/alerts, so it would never fire';
+  const senders = readdirSync('functions/api').filter((f) => f.endsWith('.js') && /\b(sendPush|broadcast)\(/.test(readFileSync(`functions/api/${f}`, 'utf8')));
+  const want = ['_push-lib.js', 'alerts.js', 'push-fire.js'];      // push-fire is the locked manual test
+  if (senders.sort().join() !== want.join()) return `these send notifications: ${senders.join(', ')} — only ${want.join(', ')} may`;
   return true;
 });
 
@@ -1626,10 +1598,11 @@ t('history shows when each signal started, ended and how long it ran', () => {
    fifth status ('unscaled', possible since August) reach production unhandled:
    the sample simply had not produced one yet. */
 function watcherStatuses() {
-  const w = readFileSync('tools/watch-setups.mjs', 'utf8');
+  const w = readFileSync('tools/watch-setups.mjs', 'utf8') + readFileSync('shared/walk.mjs', 'utf8');
   const found = new Set();
   for (const m of w.matchAll(/status\s*[:=]\s*'([a-z]+)'/g)) found.add(m[1]);
-  for (const m of w.matchAll(/status:\s*[^,]*\?\s*'([a-z]+)'\s*:\s*'([a-z]+)'/g)) { found.add(m[1]); found.add(m[2]); }
+  for (const m of w.matchAll(/(?:status:\s*|done\()[^,]*\?\s*'([a-z]+)'\s*:\s*'([a-z]+)'/g)) { found.add(m[1]); found.add(m[2]); }
+  for (const m of w.matchAll(/done\('([a-z]+)'/g)) found.add(m[1]);
   return found;
 }
 
@@ -1734,8 +1707,8 @@ t('the engine computes ATR the way the charts and the backtests do', () => {
 
 
 t('the live watch window matches the test whose number the site publishes', () => {
-  const live = readFileSync('tools/watch-setups.mjs', 'utf8').match(/EXPIRY_HOURS\s*=\s*(\d+)/);
-  if (!live) return 'the watcher no longer declares EXPIRY_HOURS';
+  const live = readFileSync('shared/walk.mjs', 'utf8').match(/EXPIRY_HOURS\s*=\s*(\d+)/);
+  if (!live) return 'shared/walk.mjs no longer declares EXPIRY_HOURS';
   if (!existsSync('tools/engine-sealed-test.mjs')) return 'skipped: sealed test missing';
   const sealed = readFileSync('tools/engine-sealed-test.mjs', 'utf8').match(/(?:MAX_)?HOLD\s*=\s*(\d+)/);
   if (!sealed) return 'the sealed test no longer declares a hold window';
@@ -1754,7 +1727,7 @@ t('the measured cost of the watch window is published, not just chosen', () => {
   if (!d.falsifierStatedBeforeRunning) return 'no falsifier stated';
   if (typeof d.signStable !== 'boolean') return 'sign stability across windows is not recorded';
   // The chosen window must be one that was actually measured, not invented.
-  const live = Number(readFileSync('tools/watch-setups.mjs', 'utf8').match(/EXPIRY_HOURS\s*=\s*(\d+)/)[1]);
+  const live = Number(readFileSync('shared/walk.mjs', 'utf8').match(/EXPIRY_HOURS\s*=\s*(\d+)/)[1]);
   if (!d.grid.some(g => g.holdHours === live))
     return `the live window of ${live}h was never one of the windows measured`;
   // And a longer window must not be described as proven when the sign flipped.
@@ -1867,15 +1840,8 @@ t('a running signal says whether it is still worth entering', () => {
   return true;
 });
 
-t('the watcher remembers where it got to, and will not close against stale bars', () => {
+t('the watcher remembers where it got to', () => {
   const src = readFileSync('tools/watch-setups.mjs', 'utf8');
-  // A feed outage must never manufacture results: a setup can only be closed at
-  // market against bars that are actually current.
-  if (!/STALE_BARS_MS/.test(src)) return 'nothing stops a setup being expired against a stale price';
-  if (!/freshEnough/.test(src)) return 'the expiry decision does not check bar freshness';
-  const exp = src.match(/if \(ageH >= EXPIRY_HOURS[^)]*\)/);
-  if (!exp || !/freshEnough/.test(exp[0])) return 'the freshness check is not part of the expiry condition';
-  // And each run must record what it managed to see, so the next one can resume.
   if (!/watchState/.test(src)) return 'the watcher keeps no record of its runs';
   if (!/writeFileSync\(STATE/.test(src)) return 'the run state is never written';
   if (!/lastBarAt/.test(src)) return 'per-pair progress is not recorded';
@@ -2115,17 +2081,73 @@ t('adverse movement is described as adverse, measured by rendering it', () => {
   return true;
 });
 
-t('the watcher refuses to close against bars that are not current', () => {
-  const src = readFileSync('tools/watch-setups.mjs', 'utf8');
-  const m = src.match(/const STALE_BARS_MS = ([^;]+);/);
-  if (!m) return 'the staleness limit is gone';
-  // Evaluate the value, not the name. Infinity or a week would declare every
-  // bar fresh and let an outage manufacture results again.
-  let ms; try { ms = Function(`return (${m[1]});`)(); } catch { return `the staleness limit "${m[1]}" is not a plain number`; }
-  if (!Number.isFinite(ms)) return `the staleness limit is ${m[1]} — nothing would ever count as stale`;
-  if (ms <= 3600000 || ms > 24 * 3600000) return `the staleness limit is ${(ms / 3600000).toFixed(1)}h — outside the 1h–24h range that means anything`;
+t('the grade of a signal does not depend on when it is asked, and stale prices grade nothing', () => {
+  const o = probe(`
+    import { walk, EXPIRY_HOURS } from ${JSON.stringify(process.cwd() + '/shared/walk.mjs')};
+    const H = 3600000, T0 = Date.parse('2026-11-02T00:30:00Z');
+    const s = { direction: 'BUY', entry: 100, sl: 99, tp1: 101.2, tp2: 102, tp3: 103.5, firedAt: new Date(T0).toISOString() };
+    const bar = (i, h, l, c) => ({ t: T0 - H / 2 + i * H, o: 100, h, l, c });
+    const flat = (n, from = -5) => Array.from({ length: n }, (_, k) => bar(k + from, 100.4, 99.6, 100.3));
+    const dead = T0 + EXPIRY_HOURS * H;
+    // Quiet for ten days, then every target is hit on day 12.
+    const late = [...flat(290), bar(290, 104, 100, 104), ...flat(400, 291)];
+    const r = (x) => x && { st: x.status, tp: x.tpReached, R: x.resultR == null ? null : +x.resultR.toFixed(3), end: x.endedAt == null ? null : (x.endedAt - T0) / H };
+    const upTo = (bars, now) => bars.filter((b) => b.t <= now);
+    out({
+      soon: r(walk(s, upTo(late, dead + H), dead + H)),
+      months: r(walk(s, late, T0 + 690 * H)),
+      stale: r(walk(s, flat(200), dead + 20 * H)),                     // feed died on day 8
+      notBack: walk(s, flat(50, 3), T0 + 60 * H),                      // first bar is AFTER it fired
+      both: r(walk(s, [...flat(8), bar(8, 104, 98, 100)], T0 + 10 * H)), // one bar spans stop and TP3
+      tp1ThenEntry: r(walk(s, [...flat(8), bar(8, 101.3, 100.1, 101), bar(9, 101, 99.9, 100)], T0 + 11 * H)),
+      full: r(walk(s, [...flat(8), bar(8, 104, 100.5, 104)], T0 + 10 * H)),
+      running: r(walk(s, flat(20), T0 + 15 * H)),
+    });`);
+  if (o.error) return o.error;
+  if (o.soon.st !== 'expired' || o.months.st !== 'expired') return `a target reached on day 12 was credited to a signal closed on day 10: ${JSON.stringify(o.months)}`;
+  if (JSON.stringify(o.soon) !== JSON.stringify(o.months)) return `asked on day 10: ${JSON.stringify(o.soon)}; asked weeks later: ${JSON.stringify(o.months)}`;
+  if (o.soon.end !== 240) return `it says the trade ended ${o.soon.end}h after it fired, not at the 240h limit`;
+  if (o.stale.st !== 'open') return `with no price for days it still recorded "${o.stale.st}"`;
+  if (o.notBack !== null) return 'it graded a signal although the prices start after the signal fired';
+  if (o.both.st !== 'lost' || o.both.R !== -1) return `a bar touching both the stop and TP3 was graded ${o.both.st}`;
+  if (o.tp1ThenEntry.st !== 'won' || o.tp1ThenEntry.R !== 0.4 || o.tp1ThenEntry.end !== 9.5) return `TP1 then back to entry graded ${JSON.stringify(o.tp1ThenEntry)}`;
+  // CONTROLS: a clean run does win, and a live trade is still open.
+  if (o.full.st !== 'won' || o.full.R !== 2.233) return `control failed: a full run graded ${JSON.stringify(o.full)}`;
+  if (o.running.st !== 'open') return 'control failed: a running trade was closed';
   return true;
 });
+
+t('every market the engine publishes is graded by the record keeper', () => {
+  // Nine of nineteen were not, from 28 Sep to 20 Dec 2026: 1,005 signals sat
+  // "open" for ever. Runs the real tool on one signal per market, with prices
+  // that stop every one of them out.
+  const tmp = require_os(), dir = tmp.mkdtemp();
+  const pairs = marketList(), fired = Date.now() - 30 * 3600000;
+  const row = (pair) => ({ key: pair + '_BUY_x', pair, direction: 'BUY', entry: 100, sl: 99, tp1: 101.2, tp2: 102, tp3: 103.5, firedAt: new Date(fired).toISOString(), status: 'open' });
+  tmp.write(`${dir}/data/open-setups.json`, JSON.stringify([...pairs, 'DOGE/USD'].map(row)));
+  tmp.write(`${dir}/data/latest-signals.json`, JSON.stringify({ ts: fired, signals: [] }));
+  tmp.write(`${dir}/fake.mjs`, `globalThis.fetch = async (u) => { const n = 24 * 12, now = Math.floor(Date.now() / 3600000) * 3600; const ts = Array.from({ length: n }, (_, i) => now - (n - 1 - i) * 3600);
+    const c = ts.map((t) => (t > ${Math.floor(fired / 1000)} + 7200 ? 98.5 : 100)); return { ok: true, status: 200, json: async () => ({ chart: { result: [{ timestamp: ts, indicators: { quote: [{ open: c, high: c, low: c, close: c }] } }] } }) }; };`);
+  let log;
+  try { log = execSync(`node --import ${dir}/fake.mjs ${process.cwd()}/tools/watch-setups.mjs 2>&1`, { cwd: dir, encoding: 'utf8' }); } catch (e) { return `could not run: ${e.message.split('\n')[0]}`; }
+  const book = JSON.parse(tmp.read(`${dir}/data/open-setups.json`));
+  const stuck = book.filter((x) => x.status === 'open' && x.pair !== 'DOGE/USD').map((x) => x.pair);
+  if (stuck.length) return `${stuck.length} published market(s) are never graded: ${stuck.join(', ')}`;
+  if (book.some((x) => x.status === 'lost' && x.resultR !== -1)) return 'a signal stopped out was not graded -1R';
+  // It ended when the MARKET ended it, not when this job ran a day later.
+  const ended = Date.parse(book[0].resolvedAt);
+  if (Date.now() - ended < 20 * 3600000) return `the ending is stamped ${book[0].resolvedAt}, which is when the job ran, not when the stop was hit`;
+  // CONTROL: a market nobody can price is named in the log, not passed over.
+  if (!/NOT GRADED: DOGE\/USD/.test(log)) return 'control failed: a market missing from the list was skipped in silence';
+  // And nothing already in the real record has been orphaned by a market being dropped.
+  if (existsSync('data/open-setups.json')) {
+    const orphan = [...new Set(JSON.parse(readFileSync('data/open-setups.json', 'utf8')).filter((x) => x.status === 'open' && !pairs.includes(x.pair)).map((x) => x.pair))];
+    if (orphan.length) return `the record holds open signals on ${orphan.join(', ')}, which is no longer in shared/markets.mjs, so they can never finish`;
+  }
+  const own = ['generate-signals', 'watch-setups', 'publish-ohlc'].filter((f) => /EURUSD=X/.test(readFileSync(`tools/${f}.mjs`, 'utf8')));
+  return own.length ? `${own.join(', ')} went back to a private market list` : true;
+});
+
 
 t('every deploy stamps a different build id, measured by running the stamp twice', () => {
   const sh = readFileSync('tools/deploy.sh', 'utf8');
@@ -2292,7 +2314,7 @@ t('History opens on everything, whatever was tapped last time', () => {
   if (!existsSync('data/ledger.json')) return 'skipped: no ledger';
   const src = V2();
   const L = JSON.parse(readFileSync('data/ledger.json', 'utf8'));
-  const need = ['histTime', 'histDur', 'rowOutcome', 'rowR', 'endedSentence', 'histKey', 'historyRow', 'moveIndex', 'onceR', 'renderHistory'];
+  const need = ['histTime', 'histDur', 'rowOutcome', 'rowR', 'endedSentence', 'histKey', 'historyRow', 'moveIndex', 'totalNote', 'onceR', 'renderHistory'];
   const bodies = need.map((n) => liftFrom(src, n));
   if (bodies.some((b) => !b)) return `could not lift ${need[bodies.findIndex((b) => !b)]}`;
   const box = { innerHTML: '', querySelector: () => null, querySelectorAll: () => [], addEventListener() {} };
@@ -2356,32 +2378,66 @@ t('push-fire refuses everyone until a key is configured, and only takes it from 
   return true;
 });
 
-t('the push sender sends nothing without a key, and marks a signal sent only when it was', () => {
-  const os = require_os();
-  const dir = os.mkdtemp();
-  const sig = { pair: 'EUR/USD', direction: 'BUY', entry: 1.1, sl: 1.09, tp1: 1.112, tp2: 1.12, tp3: 1.135, detectedAt: new Date().toISOString() };
-  const old = { ...sig, pair: 'GBP/USD', detectedAt: new Date(Date.now() - 5 * 3600e3).toISOString() };
-  os.write(`${dir}/data/latest-signals.json`, JSON.stringify({ signals: [sig, old] }));
-  os.write(`${dir}/data/push-sent.json`, '[]');
-  const tool = `${process.cwd()}/tools/push-new-signals.mjs`;
-  const run = (env) => execSync(`node ${tool}`, { cwd: dir, encoding: 'utf8', env: { PATH: process.env.PATH, ...env } });
-  const sent = () => JSON.parse(os.read(`${dir}/data/push-sent.json`));
-  // 1. No key: nothing sent, nothing marked.
-  const a = run({ PUSH_ENDPOINT: 'http://127.0.0.1:9/never' });
-  if (!/PUSH_KEY is not set/.test(a)) return 'with no key the sender did not say so';
-  if (sent().length) return 'with no key a signal was marked as sent';
-  // 2. Key, but the endpoint refuses the connection: still not marked.
-  run({ PUSH_KEY: 'k', PUSH_ENDPOINT: 'http://127.0.0.1:9/never' });
-  if (sent().length) return 'a send that failed was marked as sent, so it would never be announced';
-  // 3. CONTROL: a server that accepts. The fresh signal is marked; the 5-hour-old one is never sent.
-  const srv = os.spawnServer(`require('http').createServer((q,r)=>{let b='';q.on('data',c=>b+=c);q.on('end',()=>{r.end(q.headers['x-push-key']==='k'?'{"ok":true}':'');});}).listen(${os.port})`);
-  try {
-    execSync('sleep 0.6');
-    run({ PUSH_KEY: 'k', PUSH_ENDPOINT: `http://127.0.0.1:${os.port}/api/push-fire` });
-  } finally { srv.kill(); }
-  const s2 = sent();
-  if (!s2.some((k) => k.startsWith('EUR/USD|'))) return 'control failed: a successful send was not recorded';
-  if (s2.some((k) => k.startsWith('GBP/USD|'))) return 'a signal published five hours ago was announced as new';
+t('a phone is told once about each setup, target and ending, and only by the clock', () => {
+  const o = probe(`
+    const H = 3600000, now = Date.now(), hour = Math.floor(now / H) * H;
+    const b64 = (b) => Buffer.from(b).toString('base64url');
+    const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+    const sub = { endpoint: 'https://push.test/abc', keys: { p256dh: b64(await crypto.subtle.exportKey('raw', kp.publicKey)), auth: b64(crypto.getRandomValues(new Uint8Array(16))) } };
+    const store = new Map([['pushsub:1', JSON.stringify({ subscription: sub })]]);
+    const kv = { get: async (k, t) => store.has(k) ? (t === 'json' ? JSON.parse(store.get(k)) : store.get(k)) : null, put: async (k, v) => { store.set(k, v); }, delete: async (k) => { store.delete(k); }, list: async ({ prefix }) => ({ keys: [...store.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }) };
+    let moves = [], price = () => 100, pushes = 0, pushStatus = 201, yahoo = true;
+    globalThis.fetch = async (u) => { u = String(u.url || u);
+      if (u.startsWith('https://push.test')) { pushes++; return new Response('', { status: pushStatus }); }
+      if (u.includes('open-now')) return Response.json({ ts: now, moves });
+      if (!yahoo) return new Response('', { status: 500 });
+      const ts = Array.from({ length: 24 * 14 }, (_, i) => (hour - (24 * 14 - 1 - i) * H) / 1000), c = ts.map((t) => price(t * 1000));
+      return Response.json({ chart: { result: [{ timestamp: ts, indicators: { quote: [{ open: c, high: c, low: c, close: c }] } }] } }); };
+    const { onRequest } = await import(${JSON.stringify(process.cwd() + '/functions/api/alerts.js')});
+    const tick = async (key = 'ck', env = { CLOCK_KEY: 'ck' }) => { pushes = 0; const r = await onRequest({ request: new Request('https://x.test/api/alerts', { headers: key ? { 'x-clock-key': key } : {} }), env: { TRADES_KV: kv, ...env } }); const j = await r.json(); return { st: r.status, pushes, say: (j.events || []).map((e) => e.title) }; };
+    const mv = (hoursAgo, x = {}) => ({ key: 'k' + hoursAgo, pair: 'EUR/USD', direction: 'BUY', entry: 100, sl: 99, tp1: 101.2, tp2: 102, tp3: 103.5, firedAt: new Date(now - hoursAgo * H).toISOString(), status: 'open', ...x });
+    const R = {};
+    moves = [mv(0.2)];
+    R.noKey = await tick(null); R.wrong = await tick('x'); R.unset = await tick('ck', {});
+    pushStatus = 500; R.failed = await tick(); pushStatus = 201;
+    R.fresh = await tick(); R.again = await tick();
+    // Same trade, now published 10 hours ago as far as the bars are concerned.
+    store.set('alerts-v1', JSON.stringify({ k10: { tp: 0, end: null } })); moves = [mv(10)];
+    price = (t) => (t >= hour ? 101.3 : 100.2); R.tp1 = await tick(); R.tp1Again = await tick();
+    yahoo = false; R.noPrices = await tick(); yahoo = true;
+    price = (t) => (t >= hour ? 99.9 : t >= hour - H ? 101.3 : 100.2); R.back = await tick(); R.backAgain = await tick();
+    store.set('alerts-v1', JSON.stringify({ k10: { tp: 0, end: null } }));
+    price = (t) => (t >= hour ? 98 : 100.2); R.stop = await tick();
+    // Stopped out six hours ago, nobody told: too old to buzz a phone about.
+    store.set('alerts-v1', JSON.stringify({ k10: { tp: 0, end: null } }));
+    price = (t) => (t >= hour - 6 * H ? 98 : 100.2); R.old = await tick();
+    out(R);`);
+  if (o.error) return o.error;
+  if (o.noKey.st !== 401 || o.wrong.st !== 401 || o.unset.st !== 503) return `without the clock's key it answered ${o.noKey.st}/${o.wrong.st}/${o.unset.st}`;
+  if (o.noKey.pushes + o.wrong.pushes + o.unset.pushes) return 'a stranger made a phone buzz';
+  if (o.failed.pushes !== 1 || o.fresh.pushes !== 1) return 'an alert that failed to send was not tried again';
+  if (o.fresh.say[0] !== 'EUR/USD BUY · unproven') return `a new setup is announced as "${o.fresh.say[0]}", without saying it is unproven`;
+  if (o.again.pushes || o.tp1Again.pushes || o.backAgain.pushes) return 'the same thing was announced twice';
+  if (o.tp1.say.join() !== 'EUR/USD BUY · TP1 reached') return `TP1 was announced as "${o.tp1.say}"`;
+  if (o.noPrices.pushes) return 'with no prices it still announced something';
+  if (o.back.say.join() !== 'EUR/USD BUY · finished after TP1') return `back to entry after TP1 was announced as "${o.back.say}"`;
+  if (o.stop.say.join() !== 'EUR/USD BUY · stopped out') return `a stop was announced as "${o.stop.say}"`;
+  if (o.old.pushes) return 'a stop from six hours ago was announced as news';
+  return true;
+});
+
+t('an open page does not repeat an alert the phone already gets', () => {
+  const body = 'async ' + liftFrom(V2(), 'maybeAlert');
+  const o = probe(`
+    const mk = (subscribed) => { const shown = []; const N = function (title) { shown.push(title); }; N.permission = 'granted';
+      const S = { cfg: { alerts: true }, alertsPrimed: true, latestSignals: { signals: [{ pair: 'EUR/USD', direction: 'BUY', entry: 1.1, sl: 1.09, tp1: 1.112 }] } };
+      const f = new Function('S', 'Notification', 'window', 'READ', 'loadSeen', 'saveSeen', 'signalKey', 'pick', 'num', 'price', 'proofOf', 'pushStatus', ${JSON.stringify(body)} + '; return maybeAlert;')(S, N, {}, { r1: () => 1.2, conf: () => 99 }, () => new Set(), () => {}, () => 'k', (o, k) => o[k], (v) => v, (v) => String(v), () => ({ proven: false }), async () => ({ subscribed }));
+      return f().then(() => shown); };
+    out({ push: await mk(true), noPush: await mk(false) });`);
+  if (o.error) return o.error;
+  if (o.push.length) return 'a phone with alerts on is told twice while the page is open';
+  if (o.noPush.length !== 1) return 'control failed: without push the page itself never alerts';
+  if (!/unproven/.test(o.noPush[0])) return `the page announces an unproven setup as "${o.noPush[0]}"`;
   return true;
 });
 
@@ -2427,22 +2483,28 @@ t('a heartbeat posted in one data centre can be read from any other', () => {
   return true;
 });
 
-t('the page says when the engine last ran, and never shows a silent engine as running', () => {
+t('the page says when markets were last scanned, and never shows a late scan as live', () => {
   const src = V2();
   const b = liftFrom(src, 'engineLine');
   if (!b) return 'engineLine is missing from v2/base.js';
-  const engineLine = new Function('ago', `const ENGINE_EVERY_MIN = 15;\n${b}; return engineLine;`)((ts) => `${Math.round((Date.now() - ts) / 60000)}m ago`);
+  const consts = (src.match(/^const SCAN_LATE_MIN[^\n]+/m) || [''])[0];
+  const engineLine = new Function('ago', 'num', `${consts}\n${b}; return engineLine;`)((ts) => `${Math.round((Date.now() - ts) / 60000)}m ago`, H.num);
   const now = Date.now();
   const at = (m) => ({ lastFired: new Date(now - m * 60000).toISOString() });
-  const s = (hb) => engineLine(hb, now);
-  if (s(at(3)).state !== 'live' || !/Engine ran 3m ago/.test(s(at(3)).text)) return `a beat 3 minutes old reads "${s(at(3)).text}"`;
-  if (s(at(45)).state !== 'stale') return 'an engine 45 minutes late (three missed runs) is not shown as late';
-  if (s(at(400)).state !== 'dead') return 'an engine silent for hours is not shown as stopped';
-  for (const bad of [null, undefined, {}, { lastFired: 'garbage' }, { ok: false, error: 'x' }])
-    if (s(bad).state !== 'dead' || /ran/i.test(s(bad).text) && !/no heartbeat/.test(s(bad).text)) return `an unreadable heartbeat (${JSON.stringify(bad)}) is not shown as "no heartbeat"`;
-  // CONTROL: the line must actually be drawn on the page, under Live signals.
+  const s = (scan, hb) => engineLine(scan == null ? null : now - scan * 60000, hb, now);
+  // CONTROL: both on time reads live, and gives both times.
+  const good = s(12, at(3));
+  if (good.state !== 'live' || !/scanned 12m ago/.test(good.text) || !/checked 3m ago/.test(good.text)) return `on time it reads "${good.text}"`;
+  // The one that matters: the clock is punctual while the signal list is hours old.
+  if (s(190, at(3)).state !== 'stale' || !/190m ago, which is late/.test(s(190, at(3)).text)) return `a scan three hours old reads "${s(190, at(3)).text}"`;
+  if (s(900, at(3)).state !== 'dead') return 'a scan fifteen hours old is not shown as stopped';
+  if (s(12, at(90)).state === 'live' || !/late/.test(s(12, at(90)).text)) return 'a late clock is shown as live';
+  if (s(null, at(3)).state !== 'dead') return 'an unreadable list is not shown as a fault';
+  for (const bad of [null, undefined, {}, { lastFired: 'garbage' }])
+    if (s(12, bad).state === 'live' || !/no heartbeat/.test(s(12, bad).text)) return `an unreadable heartbeat (${JSON.stringify(bad)}) is not shown as "no heartbeat"`;
+  // And the line must actually be drawn.
   if (!/id="engine-line"/.test(readFileSync('v2/index.html', 'utf8'))) return 'the engine line has no place on the page';
-  if (!/engineLine\(S\.engine, Date\.now\(\)\)/.test(src)) return 'nothing draws the engine line';
+  if (!/engineLine\(ts, S\.engine, Date\.now\(\)\)/.test(src)) return 'nothing draws the engine line';
   return true;
 });
 
@@ -2519,7 +2581,7 @@ t('a save that fails leaves the old file whole, and a save keeps a .bak', () => 
   if (o.bak.v !== 1) return 'the .bak is not the previous good copy';
   if (o.left) return 'a failed save left a temporary file behind';
   // CONTROL: the feed writers must actually use it.
-  for (const t of ['tools/generate-signals.mjs', 'tools/merge-proven.mjs'])
+  for (const t of ['tools/generate-signals.mjs'])
     if (!/writeJsonAtomic\(/.test(readFileSync(t, 'utf8')) || /writeFileSync\([^)]*latest-signals|writeFileSync\(FILE/.test(readFileSync(t, 'utf8'))) return `${t} still writes the feed directly`;
   if (!/scanned:/.test(readFileSync('tools/generate-signals.mjs', 'utf8'))) return 'the generator does not say how many instruments it scanned, so an empty feed cannot be judged';
   return true;
@@ -2574,15 +2636,66 @@ t('the clock restarts a late engine job, never a running one, and does nothing w
 });
 
 
-t('health calls the feed fresh between two 15-minute engine runs', () => {
-  const h = readFileSync('functions/api/health.js', 'utf8');
-  const m = h.match(/const isFresh = ageSec <= ([^;]+);/);
-  if (!m) return 'health.js no longer has a freshness window';
-  const win = Function(`return (${m[1]})`)();
-  // 13 minutes after a run is normal (seen YELLOW on 17 Dec with a 10-minute window).
-  if (win < 13 * 60) return `the window is ${win}s, so health turns YELLOW between normal runs`;
-  // CONTROL: two missed runs must still show stale.
-  if (win > 35 * 60) return `the window is ${win}s, so two missed runs would still look fresh`;
+t('there is one signal list: nothing else produces, replaces or competes with it', () => {
+  // 1. Both site addresses serve the published list, whatever the old KV holds.
+  const o = probe(`
+    const pub = { ts: Date.now() - 3e6, count: 1, signals: [{ pair: 'SOL/USD', direction: 'BUY' }] }, old = { ts: Date.now() - 3e8, count: 2, signals: [{ pair: 'OLD' }, { pair: 'OLD' }] };
+    let gh = pub; const asked = [];
+    globalThis.fetch = async (u) => { u = String(u.url || u); asked.push(u); if (u.includes('raw.github')) return gh ? Response.json(gh) : new Response('', { status: 429 }); return Response.json(old); };
+    const run = async (f) => (await (await import(${JSON.stringify(process.cwd())} + '/functions/api/' + f)).onRequest({ request: new Request('https://x.test/api/y'), env: { TRADES_KV: { get: async () => JSON.stringify({ ts: Date.now(), signals: [{ pair: 'SECOND-ENGINE' }] }), put: async () => { throw new Error('wrote to KV'); } } }, waitUntil() { throw new Error('started background work'); } })).json();
+    const a = await run('latest-signals.js'), b = await run('check-signals.js');
+    gh = { ts: Date.now(), count: 0, signals: [] }; const empty = await run('latest-signals.js');
+    gh = null; const down = await run('latest-signals.js');
+    out({ a: a.signals.map((x) => x.pair), b: b.signals.map((x) => x.pair), empty: empty.signals.length, down: down.signals.length, other: asked.filter((u) => !/data\\/latest-signals\\.json/.test(u)) });`);
+  if (o.error) return o.error;
+  if (o.a.join() !== 'SOL/USD' || o.b.join() !== 'SOL/USD') return `the two addresses disagree with the published list: ${o.a} / ${o.b}`;
+  if (o.other.length) return `serving the list also fetched ${o.other[0]}`;
+  if (o.empty !== 0) return 'a newer, truthfully empty list lost to an older one with signals';
+  if (o.down !== 2) return 'control failed: with GitHub unreachable the deployed copy was not used';
+  // 2. The page picks the newest, and never asks an engine itself.
+  const src = V2(), pickNewest = new Function(`${liftFrom(src, 'newestOf')}; return newestOf;`)();
+  const L = (ts, n, from) => ({ src: from, j: { ts, signals: Array(n).fill({}) } });
+  if (pickNewest([L(100, 10, 'deploy'), L(900, 0, 'mirror')]).src !== 'mirror') return 'the page shows days-old signals when the engine has truthfully found none';
+  if (pickNewest([L(900, 3, 'deploy'), L(100, 10, 'mirror')]).src !== 'deploy') return 'control failed: the page did not take the newest copy';
+  if (/check-signals\?|\/api\/latest-signals/.test(codeOnly(src))) return 'the page fetches signals from a second place';
+  // 3. Both jobs run the one engine and copy from nowhere; the phone worker only relays pushes.
+  for (const f of ['mirror-signals.yml', 'watch-offset.yml']) {
+    const y = readFileSync(`.github/workflows/${f}`, 'utf8');
+    if (!/node tools\/generate-signals\.mjs/.test(y)) return `${f} does not run the engine`;
+    if (/pages\.dev|curl /.test(y)) return `${f} copies something from a website again`;
+  }
+  if (/fetch\('\/api\//.test(readFileSync('service-worker.js', 'utf8'))) return 'the phone worker looks for signals on its own';
+  return true;
+});
+
+t('the History total is not shown as a win while it could be luck', () => {
+  const src = V2(), f = new Function(`${liftFrom(src, 'totalNote')}; return totalNote;`)();
+  const unsure = f('all', { ci95: [-0.043, 0.095] }), none = f('all', null);
+  if (!/could be luck/.test(unsure.text) || unsure.colour !== 'var(--text)') return 'a total whose range includes zero is drawn as a win';
+  if (none.colour !== 'var(--text)') return 'with no range to check, the total is still drawn as a win';
+  // CONTROLS: a record that clears zero keeps its colour; costs are always mentioned.
+  const real = f('all', { ci95: [0.02, 0.1] });
+  if (real.colour || /luck/.test(real.text)) return 'control failed: a proven total is called luck';
+  if (![unsure, none, real, f('won', null)].every((x) => /Before spread and fees/.test(x.text))) return 'the total does not say it is before costs';
+  if (!/luck\.colour \|\|/.test(src) || !/esc\(luck\.text\)/.test(src)) return 'nothing draws the note';
+  return true;
+});
+
+t('health is green when scan and clock are on time, and says which one is late', () => {
+  const o = probe(`
+    const M = 60000; let scan = 20, beat = 5, st = 200;
+    globalThis.fetch = async (u) => String(u.url || u).includes('raw.github') ? Response.json({ ts: Date.now() - scan * M, signals: [{}] }) : new Response('', { status: 404 });
+    const env = { TRADES_KV: { list: async () => ({ keys: [{ name: 'pushsub:1' }] }), get: async () => beat == null ? null : ({ latest: { ts: Date.now() - beat * M, results: [{ path: '/api/alerts', status: st }] } }) } };
+    const { onRequest } = await import(${JSON.stringify(process.cwd() + '/functions/api/health.js')});
+    const run = async (a, b, c = 200) => { scan = a; beat = b; st = c; const j = await (await onRequest({ request: new Request('https://x.test/api/health'), env })).json(); return { s: j.status, scan: j.checks.signals.ok, clock: j.checks.clock.ok, subs: j.checks.pushSubscriptions.count }; };
+    out({ good: await run(20, 5), between: await run(50, 14), lateScan: await run(200, 5), lateClock: await run(20, 45), noBeat: await run(20, null), failed: await run(20, 5, 502) });`);
+  if (o.error) return o.error;
+  // CONTROL first: on time is GREEN, including just before the next run is due.
+  if (o.good.s !== 'GREEN' || o.between.s !== 'GREEN') return `on time it says ${o.good.s}/${o.between.s}`;
+  if (o.good.subs !== 1) return 'the number of phones with alerts on is wrong';
+  if (o.lateScan.s === 'GREEN' || o.lateScan.scan) return 'a scan over three hours old is called healthy';
+  if (o.lateClock.clock || o.noBeat.clock) return 'a clock that missed two runs is called healthy';
+  if (o.failed.clock) return 'a clock whose last alert check failed is called healthy';
   return true;
 });
 
@@ -2590,6 +2703,22 @@ t('health calls the feed fresh between two 15-minute engine runs', () => {
 import { mkdtempSync, mkdirSync, writeFileSync as _wfs } from 'fs';
 import { tmpdir } from 'os';
 import { spawn } from 'child_process';
+// The one market list, read from its file.
+function marketList() {
+  const m = readFileSync('shared/markets.mjs', 'utf8').match(/export const MARKETS = \{([\s\S]*?)\};/);
+  const pairs = m ? [...m[1].matchAll(/'([A-Z0-9]{2,6}(?:\/[A-Z]{3})?)'\s*:/g)].map((x) => x[1]) : [];
+  if (pairs.length < 10) throw new Error(`only ${pairs.length} markets could be read from shared/markets.mjs`);
+  return pairs;
+}
+// Runs a script in its own process; it reports by calling out(value) once.
+function probe(code) {
+  const tmp = require_os(), f = `${tmp.mkdtemp()}/probe.mjs`;
+  tmp.write(f, `const out = (v) => console.log('@@' + JSON.stringify(v));\n${code}`);
+  try {
+    const line = execSync(`node ${f}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).split('\n').find((l) => l.startsWith('@@'));
+    return line ? JSON.parse(line.slice(2)) : { error: 'the probe reported nothing' };
+  } catch (e) { return { error: `could not run: ${String(e.stderr || e.message).split('\n').filter((l) => /Error|error/.test(l))[0] || e.message.split('\n')[0]}` }; }
+}
 function require_os() {
   const port = 40000 + Math.floor(Math.random() * 20000);
   return {

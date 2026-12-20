@@ -18,6 +18,7 @@
 //   node tools/publish-ohlc.mjs --dry-run
 
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'fs';
+import { MARKETS } from '../shared/markets.mjs';
 
 
 /**
@@ -31,13 +32,6 @@ function rangeFor(pair) {
   return /^(US30|NAS100|SPX500|UK100|GER40|JP225)$/.test(pair) ? '90d' : RANGE;
 }
 
-const PAIRS = {
-  'EUR/USD': 'EURUSD=X', 'GBP/USD': 'GBPUSD=X', 'USD/JPY': 'USDJPY=X',
-  'AUD/USD': 'AUDUSD=X', 'USD/CAD': 'USDCAD=X', 'NZD/USD': 'NZDUSD=X',
-  'USD/CHF': 'USDCHF=X', 'XAU/USD': 'GC=F',
-  'BTC/USD': 'BTC-USD', 'ETH/USD': 'ETH-USD',
-  'XAG/USD':'SI=F', 'EUR/GBP':'EURGBP=X', 'EUR/JPY':'EURJPY=X', 'GBP/JPY':'GBPJPY=X',
-  'AUD/JPY':'AUDJPY=X', 'US30':'^DJI', 'NAS100':'^NDX', 'SOL/USD':'SOL-USD', 'XRP/USD':'XRP-USD',};
 
 // 14 days of hourly bars. Long enough to cover any trade the app would still
 // consider open (the longest time-stop is 4h, and expiry is 48h) with a wide
@@ -80,7 +74,9 @@ async function fetchBars(symbol, pair, interval = '1h') {
     const vol = q.volume?.[i];
     if ([o, h, l, c].some(v => v == null || !Number.isFinite(v))) continue;
     // Round to the instrument's meaningful precision to keep files compact.
-    const dp = symbol.includes('JPY') ? 3 : (symbol === 'GC=F' || symbol.includes('-USD')) ? 2 : 5;
+    // By price for crypto: two decimals suits BTC, but rounded XRP at 1.50 to
+    // steps of 0.7%, wider than some of its stops.
+    const dp = symbol.includes('JPY') ? 3 : symbol === 'GC=F' ? 2 : symbol.includes('-USD') ? (c < 10 ? 5 : 2) : 5;
     bars.push({ t: ts[i] * 1000, o: +o.toFixed(dp), h: +h.toFixed(dp), l: +l.toFixed(dp), c: +c.toFixed(dp), v: Number.isFinite(vol) && vol > 0 ? vol : null });
   }
   return bars;
@@ -91,7 +87,7 @@ let wrote = 0;
 
 if (!DRY) mkdirSync('data/ohlc', { recursive: true });
 
-await Promise.all(Object.entries(PAIRS).map(async ([pair, sym]) => {
+await Promise.all(Object.entries(MARKETS).map(async ([pair, sym]) => {
   try {
     const bars = await fetchBars(sym, pair, '1h');
     // A second, finer series. The chart aggregates UP from these (1h -> 4h -> 1D)

@@ -72,9 +72,7 @@ function price(v, pair) {
 
 /* ─────────────────────────── loading ─────────────────────────── */
 /**
- * Race every source for one file, keep them all, then choose.
- * Choice order: a feed with signals beats an empty one; then newest ts wins.
- * Both rules are here because both failures happened on the old base.
+ * Race every source for one file, keep them all, then take the newest.
  */
 async function loadOne(name) {
   const bust = Date.now();
@@ -92,18 +90,24 @@ async function loadOne(name) {
     } catch (_) { /* a dead source is not an error worth showing; an empty page is */ }
   }));
   if (!got.length) { S.errors.push(name); return null; }
-  got.sort((a, b) => {
-    const an = (a.j.signals || []).length > 0, bn = (b.j.signals || []).length > 0;
-    if (an !== bn) return an ? -1 : 1;
-    return (b.j.ts || 0) - (a.j.ts || 0);
-  });
-  got[0].j._src = got[0].src;
-  return got[0].j;
+  const best = newestOf(got);
+  best.j._src = best.src;
+  return best.j;
 }
 
-/* When the always-on engine (engine-clock/, every 15 minutes) last ran. Read
-   from /api/cron-heartbeat, which the clock signs. Anything unreadable is shown
-   as "no heartbeat", never as running: a frozen engine must not look alive. */
+/* Newest wins, always. This used to prefer any list with signals over an empty
+   one, so when the engine truthfully found nothing the page went back to the
+   copy from the last deploy and showed its signals, days old, as if current.
+   A list that is empty because the scan BROKE never gets this far:
+   tools/feed-gate.mjs refuses to publish it. */
+function newestOf(got) {
+  return got.slice().sort((a, b) => ((Number(b.j.ts) || 0) - (Number(a.j.ts) || 0))
+    || ((a.src === 'mirror' ? 0 : 1) - (b.src === 'mirror' ? 0 : 1)))[0];
+}
+
+/* When the always-on clock (engine-clock/, every 15 minutes) last checked open
+   trades. Read from /api/cron-heartbeat, which the clock signs. Anything
+   unreadable is shown as "no heartbeat", never as running. */
 async function loadEngine() {
   try {
     const ctl = new AbortController();
@@ -114,15 +118,21 @@ async function loadEngine() {
   } catch (_) { S.engine = null; }
 }
 
-const ENGINE_EVERY_MIN = 15;
-function engineLine(hb, now) {
-  const ts = hb && hb.lastFired ? Date.parse(hb.lastFired) : NaN;
-  if (!isFinite(ts)) return { state: 'dead', text: 'Engine: no heartbeat — it may not be running' };
-  const mins = (now - ts) / 60000;
-  const when = ago(ts);
-  if (mins <= 2 * ENGINE_EVERY_MIN) return { state: 'live', text: `Engine ran ${when} · runs every ${ENGINE_EVERY_MIN} minutes` };
-  if (mins <= 8 * ENGINE_EVERY_MIN) return { state: 'stale', text: `Engine late · last ran ${when}, due every ${ENGINE_EVERY_MIN} minutes` };
-  return { state: 'dead', text: `Engine stopped · last ran ${when}` };
+/* Two different facts, so two parts. The markets are scanned by a GitHub job
+   that is asked to run every 15 to 30 minutes and is often hours late; the clock
+   that watches open trades is separate and punctual. Showing only the clock would
+   make a three-hour-old signal list look live. */
+const SCAN_LATE_MIN = 60, SCAN_DEAD_MIN = 12 * 60, CLOCK_LATE_MIN = 30;
+function engineLine(feedTs, hb, now) {
+  const hbTs = hb && hb.lastFired ? Date.parse(hb.lastFired) : NaN;
+  const clockOk = isFinite(hbTs) && (now - hbTs) / 60000 <= CLOCK_LATE_MIN;
+  const clock = !isFinite(hbTs) ? 'open trades: no heartbeat, they may not be watched'
+    : clockOk ? `open trades checked ${ago(hbTs)}` : `open trades last checked ${ago(hbTs)}, which is late`;
+  if (!num(feedTs)) return { state: 'dead', text: `Markets: no scan could be read · ${clock}` };
+  const mins = (now - feedTs) / 60000;
+  if (mins > SCAN_DEAD_MIN) return { state: 'dead', text: `Markets last scanned ${ago(feedTs)}, the scan has stopped · ${clock}` };
+  if (mins > SCAN_LATE_MIN) return { state: 'stale', text: `Markets last scanned ${ago(feedTs)}, which is late · ${clock}` };
+  return { state: clockOk ? 'live' : 'stale', text: `Markets scanned ${ago(feedTs)} · ${clock}` };
 }
 
 async function load() {
@@ -636,75 +646,11 @@ function histRow(x) {
 
 
 
-/* ──────────── staying fresh when the mirror falls behind ────────────
-   The feed is published by GitHub Actions. Measured over 56 hours, the
-   COMBINED gap between publishes across both workflows has a median of 188
-   minutes and a worst case of 400 — GitHub throttles scheduled workflows hard
-   on a free account, whatever the cron says. A quarter-hourly cron does not
-   mean every quarter hour.
-
-   So when the published feed goes stale the page asks the live endpoint
-   directly, which computes from current bars on demand. That endpoint is the
-   expensive path — it is what the static-first work moved away from — so it is
-   used only when it is actually needed:
-
-     · only when the mirror is older than STALE_MIN
-     · at most once every LIVE_COOLDOWN
-     · only while the tab is visible
-     · never on a weekend, when the market is shut and nothing has changed
-
-   At worst that is a handful of requests per session against a 100,000/day
-   limit, instead of the 51,504 a single always-polling tab once used.
-   ------------------------------------------------------------------- */
-const STALE_MIN = 45;
-const LIVE_COOLDOWN = 10 * 60 * 1000;
-let _lastLive = 0;
-
-function marketLikelyOpen() {
-  const d = new Date();
-  const day = d.getUTCDay(), h = d.getUTCHours();
-  if (day === 6) return false;                       // Saturday
-  if (day === 0 && h < 21) return false;             // Sunday before the open
-  if (day === 5 && h >= 21) return false;            // after Friday's close
-  return true;
-}
-
-async function refreshIfStale() {
-  const feed = S.latestSignals;
-  if (!feed || !feed.ts) return;
-  const ageMin = (Date.now() - feed.ts) / 60000;
-  if (ageMin < STALE_MIN) return;
-  if (document.hidden) return;
-  if (Date.now() - _lastLive < LIVE_COOLDOWN) return;
-  // Crypto trades at weekends; everything else does not. If the only thing
-  // that could have changed is shut, a live call buys nothing.
-  const cryptoOnly = !marketLikelyOpen();
-  _lastLive = Date.now();
-  try {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 20000);
-    const r = await fetch('/api/check-signals?_b=' + Date.now(), { signal: ctl.signal, cache: 'no-store' });
-    clearTimeout(timer);
-    if (!r.ok) return;
-    const j = await r.json();
-    if (!j || typeof j !== 'object') return;
-    // The same rule as everywhere else: a feed with signals beats an empty one,
-    // then newest wins. A live call returning nothing must not wipe the board.
-    const haveNow = (feed.signals || []).length;
-    const haveNew = (j.signals || []).length;
-    if (haveNew === 0 && haveNow > 0) {
-      S.liveNote = `Checked live ${cryptoOnly ? '(weekend — crypto only)' : ''}: nothing new qualifies, so the published setups are kept.`;
-      render();
-      return;
-    }
-    if ((j.ts || 0) > (feed.ts || 0)) {
-      j._src = 'live';
-      S.latestSignals = j;
-      S.liveNote = 'Refreshed from the live engine because the published feed had gone stale.';
-      render();
-    }
-  } catch (_) { /* offline or blocked — the published feed is still shown */ }
-}
+/* A list older than this is labelled stale beside its age. Nothing is fetched to
+   replace it: until 20 Dec 2026 the page asked a second engine on Cloudflare,
+   with different markets and filters, and showed ITS signals. Those never
+   reached the record, so people saw signals whose results were never counted. */
+const STALE_MIN = 60;
 
 /* ──────────────── staying up to date ────────────────
    An installed app must not sit on an old build. The worker claims control as
@@ -1513,6 +1459,18 @@ function moveIndex(rows) {
   return out;
 }
 
+/* What a total is worth saying about. A green number reads as "this makes
+   money", so while the per-move range still includes zero the whole-record total
+   is drawn neutral and says so. */
+function totalNote(filter, ep) {
+  const costs = 'Before spread and fees.';
+  const ci = ep && Array.isArray(ep.ci95) ? ep.ci95.map(Number) : null;
+  if (filter !== 'all') return { text: costs };
+  if (!ci || ci.length !== 2 || !ci.every(isFinite)) return { text: `${costs} Whether this is more than luck could not be checked.`, colour: 'var(--text)' };
+  if (ci[0] <= 0 && ci[1] >= 0) return { text: `${costs} This could be luck: no edge is shown yet.`, colour: 'var(--text)' };
+  return { text: costs };
+}
+
 /* Sum of results with each move counted once: a move's rows are averaged, then
    the moves are added. With every row in view this equals the Ledger's "each
    move once" total, because both use the same rule on the same book. */
@@ -1630,6 +1588,7 @@ function renderHistory() {
   const chip = (k, label, n, cls) =>
     `<button class="hf${filter === k ? ' on' : ''}${cls ? ' ' + cls : ''}" data-hfilter="${k}">${esc(label)} <span>${esc(n)}</span></button>`;
 
+  const luck = totalNote(filter, S.ledger && S.ledger.episodes);
   box.innerHTML = `
     <div class="record" style="margin-top:0">
       <div class="rec-row" style="gap:26px">
@@ -1641,9 +1600,9 @@ function renderHistory() {
             / <span style="color:var(--warn)">${esc(shown.filter(isExpired).length)}</span></div>
           <div style="font-size:11.5px;color:var(--text-faint);margin-top:6px">won / lost / ran out of time · every row, repeats included</div></div>
         <div class="rec-i"><div class="k">Total</div>
-          <div class="v" style="color:${sumR > 0 ? 'var(--up)' : 'var(--down)'}">${esc(sign(sumR) + sumR.toFixed(1))}R</div>
+          <div class="v" style="color:${luck.colour || (sumR > 0 ? 'var(--up)' : 'var(--down)')}">${esc(sign(sumR) + sumR.toFixed(1))}R</div>
           <div style="font-size:11.5px;color:var(--text-faint);margin-top:6px">${filter === 'all' ? 'every result' : 'results in this view'}, each move counted once
-            (${esc(once.moves)} moves) · ${esc(sign(once.repeatsCounted) + once.repeatsCounted.toFixed(1))}R if every repeat is counted</div></div>
+            (${esc(once.moves)} moves) · ${esc(sign(once.repeatsCounted) + once.repeatsCounted.toFixed(1))}R if every repeat is counted. ${esc(luck.text)}</div></div>
       </div>
     </div>
 
@@ -2522,8 +2481,8 @@ function renderCommand() {
 
    Web Push works through the service worker and arrives with the app shut.
    The infrastructure already existed (VAPID key, /api/push-subscribe,
-   /api/push-fire, and a push handler in service-worker.js); base II simply
-   never connected to any of it.
+   a sender, and a push handler in service-worker.js); base II simply never
+   connected to any of it. What is sent, and when: functions/api/alerts.js.
    ------------------------------------------------------------------- */
 const PUSH_KEY_URL = '/api/push-subscribe';
 
@@ -2589,7 +2548,7 @@ async function enablePush() {
     if (!r.ok) return { ok: false, msg: 'The server refused the subscription (' + r.status + ').' };
   } catch (_) { return { ok: false, msg: 'Could not register with the notification server.' }; }
 
-  return { ok: true, msg: 'Push notifications on. You will be told about a new setup even with the app closed.' };
+  return { ok: true, msg: 'Alerts are on. This phone will be told about new setups, targets reached and endings, even with the app closed.' };
 }
 
 async function disablePush() {
@@ -2628,6 +2587,9 @@ async function maybeAlert() {
   const cfg = S.cfg || {};
   if (!cfg.alerts) return;
   if (typeof Notification === 'undefined') return;
+  // Real push is on for this device: /api/alerts will tell it. Doing it here too
+  // would show every setup twice.
+  try { if ((await pushStatus()).subscribed) return; } catch (_) {}
 
   const all = (S.latestSignals && S.latestSignals.signals) || [];
   let passing = window.FS ? window.FS.apply(all, cfg, READ) : all;
@@ -2654,15 +2616,14 @@ async function maybeAlert() {
 
   for (const s of fresh.slice(0, 3)) {
     const pair = pick(s, 'pair'), dir = String(pick(s, 'direction') || '').toUpperCase();
-    const r1 = READ.r1(s), conf = READ.conf(s);
+    const r1 = READ.r1(s);
     const body = [
       `Entry ${price(num(pick(s, 'entry')), pair)}`,
       `Stop ${price(num(pick(s, 'sl')), pair)}`,
       r1 != null ? `TP1 ${price(num(pick(s, 'tp1')), pair)} (${r1.toFixed(2)}R)` : null,
-      conf != null ? `confidence ${conf}` : null,
     ].filter(Boolean).join(' · ');
     try {
-      const n = new Notification(`${pair} ${dir}`, {
+      const n = new Notification(`${pair} ${dir}${proofOf(s).proven ? '' : ' · unproven'}`, {
         body, tag: signalKey(s), icon: '/icon-192.png', badge: '/icon-192.png',
       });
       n.onclick = () => { window.focus(); n.close(); };
@@ -2751,7 +2712,7 @@ function renderChrome() {
   el('meta').innerHTML = ts
     ? `feed ${esc(ago(ts))}${stale ? ' <b class="meta-stale">stale</b>' : ''} · ${esc((feed.signals || []).length)} published${feed._src ? ` · ${esc(feed._src)}` : ''}`
     : 'feed unreadable';
-  const eng = engineLine(S.engine, Date.now());
+  const eng = engineLine(ts, S.engine, Date.now());
   const engBox = document.getElementById('engine-line');
   if (engBox) engBox.innerHTML = `<span class="dot ${eng.state}"></span><span class="${eng.state === 'live' ? '' : eng.state === 'stale' ? 'meta-stale' : 'meta-dead'}">${esc(eng.text)}</span>`;
 
@@ -2803,7 +2764,6 @@ async function cycle() {
   try { await load(); } catch (e) { console.error('[base II] load failed', e); }
   render();
   try { await maybeAlert(); } catch (e) { console.error('[base II] alert check failed', e); }
-  try { await refreshIfStale(); } catch (e) { console.error('[base II] live refresh failed', e); }
 }
 
 cycle();
