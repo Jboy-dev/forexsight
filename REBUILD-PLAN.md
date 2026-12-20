@@ -46,7 +46,11 @@ checker). The study estimated the full rebuild in **months**, not days. The foun
 
 ## Stage 2 — One engine, one writer
 
-- [ ] Today up to three things write the signal feed: check-signals when the page opens, the old cron worker, and the offline generator. Three things also send pushes. Make it one job with a GitHub concurrency lock.
+- [x] One engine writes the list (20 Dec, b66d05303). tools/generate-signals.mjs on GitHub is the only thing that looks for signals; both jobs share one concurrency lock. Removed: the second engine in check-signals, the page's own live scan, the phone worker's signal check, ensure-signals, merge-proven, ping-scanner. Check: the engine's output was identical before and after the cut on 1,746 comparisons.
+- [x] One market list (shared/markets.mjs) and one grader (shared/walk.mjs), used by the generator, the chart publisher, the record keeper and the alerts. 1,005 signals in nine markets had never been graded since 28 Sep; 956 had finished, and a separate Python grader agreed on all 956 (same Yahoo prices, so it checks the rules, not the prices).
+- [x] One alert sender, /api/alerts, called by the clock and locked with its key.
+- [x] The page takes the newest list even when it is truthfully empty, and shows the age of the last market scan separately from the clock.
+- [ ] GitHub starts scans hours late. Needs the owner: a token for the clock (GH_TOKEN), or a yes to a job that restarts itself.
 - [x] Atomic saves with a `.bak` (tools/_atomic.mjs) for both feed writers. Other tools still write directly; convert them as they are touched.
 - [x] tools/feed-gate.mjs runs before every save: it refuses a torn, invalid, OLDER, or empty-because-broken feed and keeps a true empty one. Proven on GitHub, run 49895818075: "feed-gate: KEEP — 10 signal(s), valid" (scanned 19, faults 0).
 - [x] The save step in both jobs runs even when a research step crashed (`if: !cancelled()`); the job still shows as failed.
@@ -60,6 +64,9 @@ checker). The study estimated the full rebuild in **months**, not days. The foun
 ## Stage 4 — Honest grading, Quorum's way
 
 - [ ] Stop checked before targets within a bar; spread and swap charged; hand closes stamped. One record.
+- [ ] Four places describe the stop rule differently. The card: stop to entry at TP2, stop to TP1 at TP3. The knowledge page: to entry at TP2. The engine text: to entry after TP1, to TP1 after TP2. The record: to entry after TP1, nothing more. Choose one, test it, use it everywhere.
+- [ ] The part-hour in which a signal fires is not looked at by the grader, so a stop hit inside it is missed.
+- [ ] Rows graded before 20 Dec have `resolvedAt` = when the job noticed. Later rows have the time the market ended them (`gradedAt` is when it was noticed).
 - [ ] The grading must use the same ladder the card and calculator describe (FS: stop to entry after TP1, stop to TP1 after TP2. Quorum moves the stop to entry after TP1 for shorts only, so do not copy Quorum's rule blindly).
 - [ ] The labels follow Quorum's rule: WIN only when all three targets are hit, PART WIN for 1 or 2, then loss, break-even, and closed by hand, ran out of time, replaced or closed early, each with its R.
 - [ ] **Owner decision:** freeze the 2,213-row ledger as a dated archive and start the new record from the rebuild, or carry the old rows on.
