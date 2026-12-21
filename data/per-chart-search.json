@@ -1,13 +1,13 @@
 {
-  "ts": 1797818193978,
-  "isoTime": "2026-12-21T01:56:33.978Z",
+  "ts": 1797842375940,
+  "isoTime": "2026-12-21T08:39:35.940Z",
   "builtBy": "tools/per-chart-search.mjs",
   "chartsTested": 57,
   "combinations": 42,
   "hypotheses": 2394,
   "correctedBarT": 4.26,
   "backtestsRun": 2394,
-  "survivedTrainAndValidate": 56,
+  "survivedTrainAndValidate": 55,
   "passedSealed": 0,
   "passed": [],
   "top": [
@@ -58,19 +58,19 @@
       "tf": "1h",
       "combo": "rsi-trend × vol-low",
       "train": {
-        "n": 222,
-        "avgR": 0.1932,
-        "t": 2.17
+        "n": 221,
+        "avgR": 0.1842,
+        "t": 2.07
       },
       "validate": {
-        "n": 116,
-        "avgR": 0.1173,
-        "t": 1.02
+        "n": 117,
+        "avgR": 0.1349,
+        "t": 1.17
       },
       "sealed": {
-        "n": 114,
-        "avgR": 0.2133,
-        "t": 1.76
+        "n": 113,
+        "avgR": 0.2245,
+        "t": 1.85
       },
       "passes": false
     },
@@ -369,48 +369,6 @@
       "passes": false
     },
     {
-      "pair": "GBP/USD",
-      "tf": "1h",
-      "combo": "donchian-20 × vol-low",
-      "train": {
-        "n": 149,
-        "avgR": 0.1726,
-        "t": 1.58
-      },
-      "validate": {
-        "n": 78,
-        "avgR": 0.0779,
-        "t": 0.53
-      },
-      "sealed": {
-        "n": 72,
-        "avgR": 0.178,
-        "t": 1.15
-      },
-      "passes": false
-    },
-    {
-      "pair": "ETH/USD",
-      "tf": "1h",
-      "combo": "rsi-trend × vol-high",
-      "train": {
-        "n": 239,
-        "avgR": 0.1428,
-        "t": 1.76
-      },
-      "validate": {
-        "n": 116,
-        "avgR": 0.155,
-        "t": 1.29
-      },
-      "sealed": {
-        "n": 106,
-        "avgR": 0.1235,
-        "t": 0.95
-      },
-      "passes": false
-    },
-    {
       "pair": "SOL/USD",
       "tf": "daily",
       "combo": "donchian-20 × with-200",
@@ -449,27 +407,6 @@
         "n": 72,
         "avgR": 0.1252,
         "t": 0.81
-      },
-      "passes": false
-    },
-    {
-      "pair": "NAS100",
-      "tf": "1h",
-      "combo": "ma-cross-20-50 × none",
-      "train": {
-        "n": 43,
-        "avgR": 0.3407,
-        "t": 1.83
-      },
-      "validate": {
-        "n": 29,
-        "avgR": 0.4214,
-        "t": 1.71
-      },
-      "sealed": {
-        "n": 27,
-        "avgR": 0.2003,
-        "t": 0.76
       },
       "passes": false
     },
@@ -535,8 +472,71 @@
         "t": 0.7
       },
       "passes": false
+    },
+    {
+      "pair": "EUR/USD",
+      "tf": "daily",
+      "combo": "momentum-120 × none",
+      "train": {
+        "n": 181,
+        "avgR": 0.1709,
+        "t": 1.81
+      },
+      "validate": {
+        "n": 76,
+        "avgR": 0.0858,
+        "t": 0.64
+      },
+      "sealed": {
+        "n": 89,
+        "avgR": 0.0876,
+        "t": 0.68
+      },
+      "passes": false
+    },
+    {
+      "pair": "NZD/USD",
+      "tf": "daily",
+      "combo": "rsi-trend × vol-low",
+      "train": {
+        "n": 56,
+        "avgR": 0.3069,
+        "t": 1.88
+      },
+      "validate": {
+        "n": 45,
+        "avgR": 0.2579,
+        "t": 1.39
+      },
+      "sealed": {
+        "n": 32,
+        "avgR": 0.1381,
+        "t": 0.62
+      },
+      "passes": false
+    },
+    {
+      "pair": "ETH/USD",
+      "tf": "1h",
+      "combo": "rsi-trend × vol-high",
+      "train": {
+        "n": 239,
+        "avgR": 0.1428,
+        "t": 1.76
+      },
+      "validate": {
+        "n": 116,
+        "avgR": 0.155,
+        "t": 1.29
+      },
+      "sealed": {
+        "n": 108,
+        "avgR": 0.069,
+        "t": 0.54
+      },
+      "passes": false
     }
   ],
   "method": "Each instrument and timeframe tested on its own. Entry at next open, v442 managed ladder, costs charged, stop checked before targets within a bar, non-overlapping trades, three-way split with the newest 25% opened once. The significance bar is corrected for EVERY hypothesis in the sweep, not per chart — correcting per chart would be the same mistake as not correcting, only better disguised.",
-  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 56 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
+  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 55 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
 }
