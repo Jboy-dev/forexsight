@@ -1,33 +1,33 @@
 {
-  "ts": 1797842334098,
-  "isoTime": "2026-12-21T08:38:54.098Z",
+  "ts": 1797858781706,
+  "isoTime": "2026-12-21T13:13:01.706Z",
   "count": 8,
   "signals": [
     {
-      "pair": "EUR/GBP",
+      "pair": "NZD/USD",
       "direction": "BUY",
-      "confidence": 85,
+      "confidence": 99,
       "tier": "best",
       "chartStudy": {
-        "score": 73,
+        "score": 52,
         "reasons": [
-          "Trend clean: 9/20 bars in direction (+13)",
+          "Trend clean: 11/20 bars in direction (+15)",
           "Pullback to EMA20 (+8)",
-          "Candle conviction: 57% body (+12)",
-          "Compression 16% (+10)",
-          "HTF alignment (EMA50 vs EMA200) (+20)",
+          "Candle conviction: 63% body (+14)",
+          "Compression 29% (+10)",
+          "HTF alignment (EMA50 vs EMA200) (+-5)",
           "Rejection wicks (+0)",
           "Momentum (RSI) (+10)"
         ]
       },
       "htfStudy": {
         "direction": "NEUTRAL",
-        "strength": 26,
+        "strength": 34,
         "alignment": "neutral",
         "score": 50,
-        "adx4h": 24,
+        "adx4h": 16,
         "reasons": [
-          "4H ranging (ADX 24)"
+          "4H ranging (ADX 16)"
         ]
       },
       "dailyHtf": {
@@ -38,46 +38,58 @@
       },
       "regime": {
         "label": "MIXED",
-        "adx": 24,
-        "atrRatio": 0.61,
-        "compression": 0.63
+        "adx": 12,
+        "atrRatio": 1.13,
+        "compression": 1.17
       },
-      "entry": 0.83633,
-      "sl": 0.83449,
-      "tp1": 0.83854,
-      "tp2": 0.84002,
-      "tp3": 0.84278,
-      "adx": 24,
-      "agreement": 80,
-      "indicators": 5,
-      "strategies": 3,
+      "entry": 0.53691,
+      "sl": 0.53506,
+      "tp1": 0.53914,
+      "tp2": 0.54063,
+      "tp3": 0.54341,
+      "adx": 12,
+      "agreement": 100,
+      "indicators": 8,
+      "strategies": 6,
       "namedStrategies": [
+        "MOMENTUM",
+        "ORB",
+        "ICT",
         "MACD",
-        "VWAP"
+        "VWAP",
+        "ICHIMOKU"
       ],
-      "comboKey": "BUY_MACD+VWAP",
-      "independentFamilies": 1,
+      "comboKey": "BUY_ICHIMOKU+ICT+MACD+MOMENTUM+ORB+VWAP",
+      "independentFamilies": 3,
       "familyBreakdown": {
         "moving-average": [
+          "MOMENTUM",
           "MACD",
-          "VWAP"
+          "VWAP",
+          "ICHIMOKU"
+        ],
+        "candle-pattern": [
+          "ORB"
+        ],
+        "structure": [
+          "ICT"
         ]
       },
       "dominantFamily": "moving-average",
-      "redundantCount": 1,
+      "redundantCount": 3,
       "isEliteBrainPattern": false,
       "eliteBrainWR": null,
       "inKillzone": true,
       "weakSignal": false,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 0.76,
+      "atrExpansion": 0.93,
       "pipPotential": 65,
       "pipsToTp1": 22,
       "pipsToTp2": 37,
       "pipsToTp3": 65,
-      "pipsToSl": 18,
-      "atrV": 0.0006146057423498734,
+      "pipsToSl": 19,
+      "atrV": 0.0006187290127974307,
       "slDistAtr": 3,
       "tp1DistAtr": 3.6,
       "tp2DistAtr": 6,
@@ -85,24 +97,24 @@
       "slMethod": "atr-floor",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 0.83633,
-        "afterTp2": 0.83854,
+        "afterTp1": 0.53691,
+        "afterTp2": 0.53914,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-21T08:38:53.778Z",
+      "detectedAt": "2026-12-21T13:13:01.490Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": 0.13,
-        "hitTp1Pct": 46,
-        "hitTp2Pct": 28,
+        "expectedR": 0,
+        "hitTp1Pct": 41,
+        "hitTp2Pct": 22,
         "hitTp3Pct": 5,
-        "hitSlPct": 49,
+        "hitSlPct": 52,
         "undecidedPct": 24,
-        "winProbability": 46,
+        "winProbability": 41,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
       "generatedOffline": true,
-      "barAgeMinutes": 0,
+      "barAgeMinutes": 1,
       "brainNote": "only 1 episode(s) for this combination — below the 20 needed to quote a win chance",
       "newsCheck": {
         "verdict": "clear",
@@ -116,46 +128,46 @@
       },
       "costProfile": {
         "spreadPips": 1.5,
-        "riskPips": 18.4,
-        "spreadAsPctOfRisk": 8.2,
+        "riskPips": 18.5,
+        "spreadAsPctOfRisk": 8.1,
         "tp1NetR": 1.04,
         "grade": "high",
-        "note": "The spread costs 8.2% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "note": "The spread costs 8.1% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
       },
       "repeatOf": {
         "count": 1,
-        "runningForHours": 2.2,
+        "runningForHours": 11.3,
         "stillOpen": 1,
         "alreadyResolved": 0,
         "alreadyLost": 0,
-        "note": "Same EUR/GBP BUY has been signalled 1 time(s) over the last 2.2h and 1 is still open. This is that setup continuing, not a new one."
+        "note": "Same NZD/USD BUY has been signalled 1 time(s) over the last 11.3h and 1 is still open. This is that setup continuing, not a new one."
       }
     },
     {
       "pair": "GBP/USD",
       "direction": "SELL",
-      "confidence": 99,
+      "confidence": 91,
       "tier": "best",
       "chartStudy": {
-        "score": 76,
+        "score": 68,
         "reasons": [
-          "Trend clean: 10/20 bars in direction (+14)",
-          "Pullback to EMA20 (+8)",
-          "Candle conviction: 64% body (+14)",
-          "Compression 21% (+10)",
+          "Trend clean: 9/20 bars in direction (+13)",
+          "Pullback to EMA20 (+15)",
+          "Candle conviction: 43% body (+10)",
+          "Compression 33% (+7)",
           "HTF alignment (EMA50 vs EMA200) (+20)",
-          "Rejection wicks (+0)",
-          "Momentum (RSI) (+10)"
+          "Rejection wicks (+3)",
+          "Momentum (RSI) (+0)"
         ]
       },
       "htfStudy": {
         "direction": "SELL",
-        "strength": 90,
+        "strength": 88,
         "alignment": "aligned",
         "score": 100,
-        "adx4h": 40,
+        "adx4h": 38,
         "reasons": [
-          "4H trend DOWN (price < EMA20 < EMA50, ADX 40)",
+          "4H trend DOWN (price < EMA20 < EMA50, ADX 38)",
           "✓ Signal direction matches 4H trend (+50)"
         ]
       },
@@ -166,76 +178,74 @@
         "daysAnalysed": 20
       },
       "regime": {
-        "label": "RANGING",
-        "adx": 14,
-        "atrRatio": 0.82,
-        "compression": 0.84
+        "label": "MIXED",
+        "adx": 13,
+        "atrRatio": 1.24,
+        "compression": 1.33
       },
-      "entry": 1.27626,
-      "sl": 1.28116,
-      "tp1": 1.27037,
-      "tp2": 1.26645,
-      "tp3": 1.25909,
-      "adx": 14,
-      "agreement": 100,
-      "indicators": 8.7,
-      "strategies": 6,
+      "entry": 1.27871,
+      "sl": 1.28281,
+      "tp1": 1.27378,
+      "tp2": 1.2705,
+      "tp3": 1.26434,
+      "adx": 13,
+      "agreement": 86,
+      "indicators": 7,
+      "strategies": 5,
       "namedStrategies": [
-        "ICT",
+        "MOMENTUM",
+        "SMC",
         "TREND",
-        "BOLLINGER",
-        "MACD",
-        "VWAP"
+        "SR"
       ],
-      "comboKey": "SELL_BOLLINGER+ICT+MACD+TREND+VWAP",
+      "comboKey": "SELL_MOMENTUM+SMC+SR+TREND",
       "independentFamilies": 2,
       "familyBreakdown": {
-        "structure": [
-          "ICT"
-        ],
         "moving-average": [
-          "TREND",
-          "BOLLINGER",
-          "MACD",
-          "VWAP"
+          "MOMENTUM",
+          "TREND"
+        ],
+        "structure": [
+          "SMC",
+          "SR"
         ]
       },
       "dominantFamily": "moving-average",
-      "redundantCount": 3,
+      "redundantCount": 2,
       "isEliteBrainPattern": false,
       "eliteBrainWR": null,
       "inKillzone": true,
       "weakSignal": false,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 0.86,
-      "pipPotential": 172,
-      "pipsToTp1": 59,
-      "pipsToTp2": 98,
-      "pipsToTp3": 172,
-      "pipsToSl": 49,
-      "atrV": 0.0013086217046940068,
-      "slDistAtr": 3.748,
-      "tp1DistAtr": 4.497,
-      "tp2DistAtr": 7.495,
-      "tp3DistAtr": 13.117,
-      "slMethod": "structure (beyond ATR floor)",
+      "atrExpansion": 0.94,
+      "pipPotential": 144,
+      "pipsToTp1": 49,
+      "pipsToTp2": 82,
+      "pipsToTp3": 144,
+      "pipsToSl": 41,
+      "atrV": 0.001367883251197928,
+      "slDistAtr": 3,
+      "tp1DistAtr": 3.6,
+      "tp2DistAtr": 6,
+      "tp3DistAtr": 10.5,
+      "slMethod": "atr-floor",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 1.27626,
-        "afterTp2": 1.27037,
+        "afterTp1": 1.27871,
+        "afterTp2": 1.27378,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-21T08:38:53.764Z",
+      "detectedAt": "2026-12-21T13:13:01.576Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": 0.07,
-        "hitTp1Pct": 38,
-        "hitTp2Pct": 19,
-        "hitTp3Pct": 3,
-        "hitSlPct": 45,
-        "undecidedPct": 41,
-        "winProbability": 38,
+        "expectedR": 0.04,
+        "hitTp1Pct": 41,
+        "hitTp2Pct": 23,
+        "hitTp3Pct": 6,
+        "hitSlPct": 52,
+        "undecidedPct": 24,
+        "winProbability": 41,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
       "generatedOffline": true,
@@ -253,67 +263,67 @@
       },
       "costProfile": {
         "spreadPips": 1.2,
-        "riskPips": 49,
-        "spreadAsPctOfRisk": 2.4,
-        "tp1NetR": 1.15,
+        "riskPips": 41,
+        "spreadAsPctOfRisk": 2.9,
+        "tp1NetR": 1.14,
         "grade": "low",
-        "note": "The spread costs 2.4% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "note": "The spread costs 2.9% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
       },
       "repeatOf": {
-        "count": 1,
-        "runningForHours": 3.4,
-        "stillOpen": 1,
+        "count": 2,
+        "runningForHours": 7.9,
+        "stillOpen": 2,
         "alreadyResolved": 0,
         "alreadyLost": 0,
-        "note": "Same GBP/USD SELL has been signalled 1 time(s) over the last 3.4h and 1 is still open. This is that setup continuing, not a new one."
+        "note": "Same GBP/USD SELL has been signalled 2 time(s) over the last 7.9h and 2 is still open. This is that setup continuing, not a new one."
       }
     },
     {
-      "pair": "USD/CHF",
+      "pair": "EUR/GBP",
       "direction": "SELL",
       "confidence": 55,
       "tier": "best",
       "chartStudy": {
-        "score": 50,
+        "score": 34,
         "reasons": [
-          "Trend clean: 9/20 bars in direction (+13)",
-          "Pullback to EMA20 (+15)",
-          "Candle conviction: 64% body (+14)",
-          "Compression 22% (+10)",
+          "Trend clean: 8/20 bars in direction (+11)",
+          "Pullback to EMA20 (+8)",
+          "Candle conviction: 30% body (+7)",
+          "Compression 36% (+7)",
           "HTF alignment (EMA50 vs EMA200) (+-5)",
-          "Rejection wicks (+3)",
+          "Rejection wicks (+6)",
           "Momentum (RSI) (+0)"
         ]
       },
       "htfStudy": {
         "direction": "BUY",
-        "strength": 67,
+        "strength": 73,
         "alignment": "opposed",
-        "score": 23,
-        "adx4h": 17,
+        "score": 17,
+        "adx4h": 23,
         "reasons": [
-          "4H trend UP (price > EMA20 > EMA50, ADX 17)",
-          "✗ Signal opposes 4H trend (-27.06110989787285)"
+          "4H trend UP (price > EMA20 > EMA50, ADX 23)",
+          "✗ Signal opposes 4H trend (-32.76436003754596)"
         ]
       },
       "dailyHtf": {
-        "aligned": "opposed",
-        "trend": "up",
-        "bias": -8,
+        "aligned": "neutral",
+        "trend": "neutral",
+        "bias": 0,
         "daysAnalysed": 20
       },
       "regime": {
-        "label": "RANGING",
-        "adx": 14,
-        "atrRatio": 0.84,
-        "compression": 0.87
+        "label": "BREAKOUT",
+        "adx": 22,
+        "atrRatio": 1.4,
+        "compression": 1.45
       },
-      "entry": 0.86874,
-      "sl": 0.8721,
-      "tp1": 0.8647,
-      "tp2": 0.86201,
-      "tp3": 0.85697,
-      "adx": 14,
+      "entry": 0.83741,
+      "sl": 0.83938,
+      "tp1": 0.83504,
+      "tp2": 0.83346,
+      "tp3": 0.83051,
+      "adx": 22,
       "agreement": 50,
       "indicators": 2,
       "strategies": 0,
@@ -329,13 +339,13 @@
       "weakSignal": true,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 0.93,
-      "pipPotential": 118,
-      "pipsToTp1": 40,
-      "pipsToTp2": 67,
-      "pipsToTp3": 118,
-      "pipsToSl": 34,
-      "atrV": 0.0011210946292758163,
+      "atrExpansion": 0.88,
+      "pipPotential": 69,
+      "pipsToTp1": 24,
+      "pipsToTp2": 39,
+      "pipsToTp3": 69,
+      "pipsToSl": 20,
+      "atrV": 0.0006576070176154858,
       "slDistAtr": 3,
       "tp1DistAtr": 3.6,
       "tp2DistAtr": 6,
@@ -343,31 +353,31 @@
       "slMethod": "atr-floor",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 0.86874,
-        "afterTp2": 0.8647,
+        "afterTp1": 0.83741,
+        "afterTp2": 0.83504,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-21T08:38:53.800Z",
+      "detectedAt": "2026-12-21T13:13:01.565Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": 0.05,
-        "hitTp1Pct": 42,
+        "expectedR": 0.06,
+        "hitTp1Pct": 43,
         "hitTp2Pct": 25,
         "hitTp3Pct": 6,
-        "hitSlPct": 51,
-        "undecidedPct": 24,
-        "winProbability": 42,
+        "hitSlPct": 52,
+        "undecidedPct": 23,
+        "winProbability": 43,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
       "generatedOffline": true,
       "barAgeMinutes": 0,
       "probabilityAnalysis": {
-        "pWin": 44,
-        "samples": 25,
-        "avgR": 0.289,
+        "pWin": 42,
+        "samples": 24,
+        "avgR": 0.237,
         "ci": [
-          -0.221,
-          0.815
+          -0.284,
+          0.769
         ],
         "proven": false,
         "basis": "combo SELL_",
@@ -385,47 +395,47 @@
         }
       },
       "costProfile": {
-        "spreadPips": 1.4,
-        "riskPips": 33.6,
-        "spreadAsPctOfRisk": 4.2,
-        "tp1NetR": 1.11,
-        "grade": "moderate",
-        "note": "The spread costs 4.2% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "spreadPips": 1.5,
+        "riskPips": 19.7,
+        "spreadAsPctOfRisk": 7.6,
+        "tp1NetR": 1.05,
+        "grade": "high",
+        "note": "The spread costs 7.6% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
       },
       "repeatOf": {
-        "count": 3,
-        "runningForHours": 8,
-        "stillOpen": 3,
+        "count": 1,
+        "runningForHours": 11.3,
+        "stillOpen": 1,
         "alreadyResolved": 0,
         "alreadyLost": 0,
-        "note": "Same USD/CHF SELL has been signalled 3 time(s) over the last 8h and 3 is still open. This is that setup continuing, not a new one."
+        "note": "Same EUR/GBP SELL has been signalled 1 time(s) over the last 11.3h and 1 is still open. This is that setup continuing, not a new one."
       }
     },
     {
-      "pair": "AUD/JPY",
+      "pair": "USD/CHF",
       "direction": "SELL",
-      "confidence": 88,
+      "confidence": 99,
       "tier": "best",
       "chartStudy": {
-        "score": 76,
+        "score": 62,
         "reasons": [
-          "Trend clean: 9/20 bars in direction (+13)",
+          "Trend clean: 13/20 bars in direction (+18)",
           "Pullback to EMA20 (+15)",
-          "Candle conviction: 36% body (+8)",
-          "Compression 22% (+10)",
-          "HTF alignment (EMA50 vs EMA200) (+20)",
-          "Rejection wicks (+0)",
+          "Candle conviction: 51% body (+11)",
+          "Compression 28% (+10)",
+          "HTF alignment (EMA50 vs EMA200) (+-5)",
+          "Rejection wicks (+3)",
           "Momentum (RSI) (+10)"
         ]
       },
       "htfStudy": {
         "direction": "NEUTRAL",
-        "strength": 24,
+        "strength": 35,
         "alignment": "neutral",
         "score": 50,
-        "adx4h": 26,
+        "adx4h": 15,
         "reasons": [
-          "4H ranging (ADX 26)"
+          "4H ranging (ADX 15)"
         ]
       },
       "dailyHtf": {
@@ -436,71 +446,81 @@
       },
       "regime": {
         "label": "MIXED",
-        "adx": 32,
-        "atrRatio": 0.88,
-        "compression": 0.89
+        "adx": 13,
+        "atrRatio": 1.07,
+        "compression": 1.11
       },
-      "entry": 104.74,
-      "sl": 105.149,
-      "tp1": 104.249,
-      "tp2": 103.922,
-      "tp3": 103.308,
-      "adx": 32,
-      "agreement": 83,
-      "indicators": 6,
-      "strategies": 4,
+      "entry": 0.86623,
+      "sl": 0.87055,
+      "tp1": 0.86104,
+      "tp2": 0.85758,
+      "tp3": 0.8511,
+      "adx": 13,
+      "agreement": 100,
+      "indicators": 10,
+      "strategies": 8,
       "namedStrategies": [
-        "SMC",
-        "TREND",
-        "MACD"
+        "MOMENTUM",
+        "ORB",
+        "ICT",
+        "BOLLINGER",
+        "MACD",
+        "VWAP",
+        "ICHIMOKU"
       ],
-      "comboKey": "SELL_MACD+SMC+TREND",
-      "independentFamilies": 2,
+      "comboKey": "SELL_BOLLINGER+ICHIMOKU+ICT+MACD+MOMENTUM+ORB+VWAP",
+      "independentFamilies": 3,
       "familyBreakdown": {
-        "structure": [
-          "SMC"
-        ],
         "moving-average": [
-          "TREND",
-          "MACD"
+          "MOMENTUM",
+          "BOLLINGER",
+          "MACD",
+          "VWAP",
+          "ICHIMOKU"
+        ],
+        "candle-pattern": [
+          "ORB"
+        ],
+        "structure": [
+          "ICT"
         ]
       },
       "dominantFamily": "moving-average",
-      "redundantCount": 1,
+      "redundantCount": 4,
       "isEliteBrainPattern": false,
       "eliteBrainWR": null,
       "inKillzone": true,
       "weakSignal": false,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 0.85,
-      "pipPotential": 143,
-      "pipsToTp1": 49,
-      "pipsToTp2": 82,
-      "pipsToTp3": 143,
-      "pipsToSl": 41,
-      "atrV": 0.13635457015372351,
-      "slDistAtr": 3,
-      "tp1DistAtr": 3.6,
-      "tp2DistAtr": 6,
-      "tp3DistAtr": 10.5,
-      "slMethod": "atr-floor",
+      "atrExpansion": 0.96,
+      "pipPotential": 151,
+      "pipsToTp1": 52,
+      "pipsToTp2": 86,
+      "pipsToTp3": 151,
+      "pipsToSl": 43,
+      "atrV": 0.0011359903412482201,
+      "slDistAtr": 3.806,
+      "tp1DistAtr": 4.568,
+      "tp2DistAtr": 7.613,
+      "tp3DistAtr": 13.322,
+      "slMethod": "structure (beyond ATR floor)",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 104.74,
-        "afterTp2": 104.249,
+        "afterTp1": 0.86623,
+        "afterTp2": 0.86104,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-21T08:38:53.804Z",
+      "detectedAt": "2026-12-21T13:13:01.553Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": 0.11,
-        "hitTp1Pct": 44,
-        "hitTp2Pct": 26,
-        "hitTp3Pct": 5,
+        "expectedR": 0.01,
+        "hitTp1Pct": 36,
+        "hitTp2Pct": 16,
+        "hitTp3Pct": 2,
         "hitSlPct": 47,
-        "undecidedPct": 27,
-        "winProbability": 44,
+        "undecidedPct": 41,
+        "winProbability": 36,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
       "generatedOffline": true,
@@ -517,118 +537,132 @@
         }
       },
       "costProfile": {
-        "spreadPips": 1.5,
-        "riskPips": 40.9,
-        "spreadAsPctOfRisk": 3.7,
-        "tp1NetR": 1.12,
+        "spreadPips": 1.4,
+        "riskPips": 43.2,
+        "spreadAsPctOfRisk": 3.2,
+        "tp1NetR": 1.13,
         "grade": "moderate",
-        "note": "The spread costs 3.7% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "note": "The spread costs 3.2% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+      },
+      "repeatOf": {
+        "count": 4,
+        "runningForHours": 12.6,
+        "stillOpen": 4,
+        "alreadyResolved": 0,
+        "alreadyLost": 0,
+        "note": "Same USD/CHF SELL has been signalled 4 time(s) over the last 12.6h and 4 is still open. This is that setup continuing, not a new one."
       }
     },
     {
-      "pair": "USD/JPY",
-      "direction": "BUY",
+      "pair": "XAG/USD",
+      "direction": "SELL",
       "confidence": 99,
       "tier": "best",
       "chartStudy": {
-        "score": 74,
+        "score": 83,
         "reasons": [
-          "Trend clean: 10/20 bars in direction (+14)",
+          "Trend clean: 11/20 bars in direction (+15)",
           "Pullback to EMA20 (+15)",
-          "Candle conviction: 56% body (+12)",
-          "Compression 23% (+10)",
+          "Candle conviction: 47% body (+10)",
+          "Compression 15% (+10)",
           "HTF alignment (EMA50 vs EMA200) (+20)",
           "Rejection wicks (+3)",
-          "Momentum (RSI) (+0)"
+          "Momentum (RSI) (+10)"
         ]
       },
       "htfStudy": {
-        "direction": "BUY",
-        "strength": 77,
+        "direction": "SELL",
+        "strength": 59,
         "alignment": "aligned",
-        "score": 92,
-        "adx4h": 27,
+        "score": 74,
+        "adx4h": 9,
         "reasons": [
-          "4H trend UP (price > EMA20 > EMA50, ADX 27)",
-          "✓ Signal direction matches 4H trend (+41.743152332662845)"
+          "4H trend DOWN (price < EMA20 < EMA50, ADX 9)",
+          "✓ Signal direction matches 4H trend (+24.094199887332366)"
         ]
       },
       "dailyHtf": {
-        "aligned": "neutral",
-        "trend": "neutral",
-        "bias": 0,
+        "aligned": "aligned",
+        "trend": "down",
+        "bias": 10,
         "daysAnalysed": 20
       },
       "regime": {
-        "label": "MIXED",
-        "adx": 17,
-        "atrRatio": 0.91,
-        "compression": 0.92
+        "label": "RANGING",
+        "adx": 13,
+        "atrRatio": 0.56,
+        "compression": 0.59
       },
-      "entry": 161.737,
-      "sl": 161.248,
-      "tp1": 162.324,
-      "tp2": 162.715,
-      "tp3": 163.449,
-      "adx": 17,
+      "entry": 42.85,
+      "sl": 43.91112,
+      "tp1": 41.57665,
+      "tp2": 40.72775,
+      "tp3": 39.13607,
+      "adx": 13,
       "agreement": 100,
-      "indicators": 6,
-      "strategies": 3,
+      "indicators": 7.1,
+      "strategies": 5,
       "namedStrategies": [
+        "MOMENTUM",
+        "ICT",
         "TREND",
-        "VWAP",
-        "ICHIMOKU"
+        "MACD",
+        "VWAP"
       ],
-      "comboKey": "BUY_ICHIMOKU+TREND+VWAP",
-      "independentFamilies": 1,
+      "comboKey": "SELL_ICT+MACD+MOMENTUM+TREND+VWAP",
+      "independentFamilies": 2,
       "familyBreakdown": {
         "moving-average": [
+          "MOMENTUM",
           "TREND",
-          "VWAP",
-          "ICHIMOKU"
+          "MACD",
+          "VWAP"
+        ],
+        "structure": [
+          "ICT"
         ]
       },
       "dominantFamily": "moving-average",
-      "redundantCount": 2,
+      "redundantCount": 3,
       "isEliteBrainPattern": false,
       "eliteBrainWR": null,
       "inKillzone": true,
       "weakSignal": false,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 0.85,
-      "pipPotential": 171,
-      "pipsToTp1": 59,
-      "pipsToTp2": 98,
-      "pipsToTp3": 171,
-      "pipsToSl": 49,
-      "atrV": 0.16303851869936417,
-      "slDistAtr": 3,
-      "tp1DistAtr": 3.6,
-      "tp2DistAtr": 6,
-      "tp3DistAtr": 10.5,
-      "slMethod": "atr-floor",
+      "atrExpansion": 0.91,
+      "pipPotential": 37139,
+      "pipsToTp1": 12733,
+      "pipsToTp2": 21222,
+      "pipsToTp3": 37139,
+      "pipsToSl": 10611,
+      "atrV": 0.2844831106345372,
+      "slDistAtr": 3.73,
+      "tp1DistAtr": 4.476,
+      "tp2DistAtr": 7.46,
+      "tp3DistAtr": 13.055,
+      "slMethod": "structure (beyond ATR floor)",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 161.737,
-        "afterTp2": 162.324,
+        "afterTp1": 42.85,
+        "afterTp2": 41.57665,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-21T08:38:53.814Z",
+      "detectedAt": "2026-12-21T13:13:01.557Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": 0.12,
-        "hitTp1Pct": 45,
-        "hitTp2Pct": 25,
-        "hitTp3Pct": 6,
-        "hitSlPct": 49,
-        "undecidedPct": 25,
-        "winProbability": 45,
+        "expectedR": 0.03,
+        "hitTp1Pct": 39,
+        "hitTp2Pct": 17,
+        "hitTp3Pct": 1,
+        "hitSlPct": 46,
+        "undecidedPct": 41,
+        "winProbability": 39,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
       "generatedOffline": true,
-      "barAgeMinutes": 0,
-      "brainNote": "only 1 episode(s) for this combination — below the 20 needed to quote a win chance",
+      "barAgeMinutes": 10,
+      "brainNote": "no resolved history for this setup yet",
       "newsCheck": {
         "verdict": "clear",
         "note": null,
@@ -640,20 +674,20 @@
         }
       },
       "costProfile": {
-        "spreadPips": 0.9,
-        "riskPips": 48.9,
-        "spreadAsPctOfRisk": 1.8,
-        "tp1NetR": 1.16,
+        "spreadPips": 1.5,
+        "riskPips": 10611.2,
+        "spreadAsPctOfRisk": 0,
+        "tp1NetR": 1.2,
         "grade": "low",
-        "note": "The spread costs 1.8% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "note": "The spread costs 0.0% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
       },
       "repeatOf": {
         "count": 2,
-        "runningForHours": 3.4,
+        "runningForHours": 13.3,
         "stillOpen": 2,
         "alreadyResolved": 0,
         "alreadyLost": 0,
-        "note": "Same USD/JPY BUY has been signalled 2 time(s) over the last 3.4h and 2 is still open. This is that setup continuing, not a new one."
+        "note": "Same XAG/USD SELL has been signalled 2 time(s) over the last 13.3h and 2 is still open. This is that setup continuing, not a new one."
       }
     },
     {
@@ -664,24 +698,23 @@
       "chartStudy": {
         "score": 43,
         "reasons": [
-          "Trend clean: 7/20 bars in direction (+10)",
-          "Pullback to EMA20 (+15)",
-          "Candle conviction: 48% body (+10)",
-          "Compression 17% (+10)",
+          "Trend clean: 9/20 bars in direction (+13)",
+          "Pullback to EMA20 (+0)",
+          "Candle conviction: 78% body (+15)",
+          "Compression 25% (+10)",
           "HTF alignment (EMA50 vs EMA200) (+-5)",
-          "Rejection wicks (+3)",
-          "Momentum (RSI) (+0)"
+          "Rejection wicks (+0)",
+          "Momentum (RSI) (+10)"
         ]
       },
       "htfStudy": {
-        "direction": "BUY",
-        "strength": 73,
-        "alignment": "opposed",
-        "score": 17,
-        "adx4h": 23,
+        "direction": "NEUTRAL",
+        "strength": 28,
+        "alignment": "neutral",
+        "score": 50,
+        "adx4h": 22,
         "reasons": [
-          "4H trend UP (price > EMA20 > EMA50, ADX 23)",
-          "✗ Signal opposes 4H trend (-33.328045580310835)"
+          "4H ranging (ADX 22)"
         ]
       },
       "dailyHtf": {
@@ -692,67 +725,73 @@
       },
       "regime": {
         "label": "MIXED",
-        "adx": 22,
-        "atrRatio": 0.68,
-        "compression": 0.68
+        "adx": 29,
+        "atrRatio": 1.01,
+        "compression": 0.99
       },
-      "entry": 1522.70996,
-      "sl": 1582.55926,
-      "tp1": 1450.8908,
-      "tp2": 1403.01136,
-      "tp3": 1313.2374,
-      "adx": 22,
+      "entry": 1485.83997,
+      "sl": 1551.26587,
+      "tp1": 1407.32888,
+      "tp2": 1354.98816,
+      "tp3": 1256.8493,
+      "adx": 29,
       "agreement": 100,
-      "indicators": 4,
-      "strategies": 2,
+      "indicators": 6,
+      "strategies": 4,
       "namedStrategies": [
-        "VWAP",
+        "MOMENTUM",
+        "ICT",
+        "MACD",
         "ICHIMOKU"
       ],
-      "comboKey": "SELL_ICHIMOKU+VWAP",
-      "independentFamilies": 1,
+      "comboKey": "SELL_ICHIMOKU+ICT+MACD+MOMENTUM",
+      "independentFamilies": 2,
       "familyBreakdown": {
         "moving-average": [
-          "VWAP",
+          "MOMENTUM",
+          "MACD",
           "ICHIMOKU"
+        ],
+        "structure": [
+          "ICT"
         ]
       },
       "dominantFamily": "moving-average",
-      "redundantCount": 1,
+      "redundantCount": 2,
       "isEliteBrainPattern": false,
       "eliteBrainWR": null,
       "inKillzone": true,
       "weakSignal": false,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 1.02,
-      "pipPotential": 2095,
-      "pipsToTp1": 718,
-      "pipsToTp2": 1197,
-      "pipsToTp3": 2095,
-      "pipsToSl": 598,
-      "atrV": 14.397209255908985,
-      "slDistAtr": 4.157,
-      "tp1DistAtr": 4.988,
-      "tp2DistAtr": 8.314,
-      "tp3DistAtr": 14.55,
-      "slMethod": "structure (beyond ATR floor)",
+      "atrExpansion": 0.98,
+      "pipPotential": 2290,
+      "pipsToTp1": 785,
+      "pipsToTp2": 1309,
+      "pipsToTp3": 2290,
+      "pipsToSl": 654,
+      "atrV": 14.539089774830419,
+      "slDistAtr": 4.5,
+      "tp1DistAtr": 5.4,
+      "tp2DistAtr": 9,
+      "tp3DistAtr": 15.75,
+      "slMethod": "capped",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 1522.70996,
-        "afterTp2": 1450.8908,
+        "afterTp1": 1485.83997,
+        "afterTp2": 1407.32888,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-21T08:38:53.757Z",
+      "detectedAt": "2026-12-21T13:13:01.499Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": 0.09,
-        "hitTp1Pct": 35,
-        "hitTp2Pct": 14,
-        "hitTp3Pct": 1,
-        "hitSlPct": 41,
-        "undecidedPct": 52,
-        "winProbability": 35,
+        "expectedR": 0.06,
+        "hitTp1Pct": 32,
+        "hitTp2Pct": 11,
+        "hitTp3Pct": 0,
+        "hitSlPct": 37,
+        "undecidedPct": 57,
+        "winProbability": 32,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
       "generatedOffline": true,
@@ -770,28 +809,36 @@
       },
       "costProfile": {
         "spreadPips": 15,
-        "riskPips": 598.5,
-        "spreadAsPctOfRisk": 2.5,
+        "riskPips": 654.3,
+        "spreadAsPctOfRisk": 2.3,
         "tp1NetR": 1.15,
         "grade": "low",
-        "note": "The spread costs 2.5% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "note": "The spread costs 2.3% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+      },
+      "repeatOf": {
+        "count": 1,
+        "runningForHours": 4.6,
+        "stillOpen": 1,
+        "alreadyResolved": 0,
+        "alreadyLost": 0,
+        "note": "Same ETH/USD SELL has been signalled 1 time(s) over the last 4.6h and 1 is still open. This is that setup continuing, not a new one."
       }
     },
     {
       "pair": "XAU/USD",
       "direction": "SELL",
-      "confidence": 89,
+      "confidence": 99,
       "tier": "best",
       "chartStudy": {
-        "score": 77,
+        "score": 76,
         "reasons": [
-          "Trend clean: 10/20 bars in direction (+14)",
-          "Pullback to EMA20 (+15)",
-          "Candle conviction: 52% body (+11)",
-          "Compression 22% (+10)",
+          "Trend clean: 11/20 bars in direction (+15)",
+          "Pullback to EMA20 (+8)",
+          "Candle conviction: 46% body (+10)",
+          "Compression 17% (+10)",
           "HTF alignment (EMA50 vs EMA200) (+20)",
           "Rejection wicks (+3)",
-          "Momentum (RSI) (+4)"
+          "Momentum (RSI) (+10)"
         ]
       },
       "htfStudy": {
@@ -802,7 +849,7 @@
         "adx4h": 15,
         "reasons": [
           "4H trend DOWN (price < EMA20 < EMA50, ADX 15)",
-          "✓ Signal direction matches 4H trend (+29.826778638888655)"
+          "✓ Signal direction matches 4H trend (+29.951112055088245)"
         ]
       },
       "dailyHtf": {
@@ -813,73 +860,81 @@
       },
       "regime": {
         "label": "RANGING",
-        "adx": 14,
-        "atrRatio": 0.88,
-        "compression": 0.9
+        "adx": 13,
+        "atrRatio": 0.69,
+        "compression": 0.7
       },
-      "entry": 3668.4,
-      "sl": 3712.86,
-      "tp1": 3615.05,
-      "tp2": 3579.48,
-      "tp3": 3512.79,
-      "adx": 14,
-      "agreement": 84,
-      "indicators": 6.4,
-      "strategies": 4,
+      "entry": 3655,
+      "sl": 3711.28,
+      "tp1": 3587.47,
+      "tp2": 3542.45,
+      "tp3": 3458.03,
+      "adx": 13,
+      "agreement": 100,
+      "indicators": 8.5,
+      "strategies": 7,
       "namedStrategies": [
         "MOMENTUM",
-        "SMC",
+        "ORB",
+        "ICT",
         "TREND",
-        "VWAP"
+        "MACD",
+        "VWAP",
+        "ICHIMOKU"
       ],
-      "comboKey": "SELL_MOMENTUM+SMC+TREND+VWAP",
-      "independentFamilies": 2,
+      "comboKey": "SELL_ICHIMOKU+ICT+MACD+MOMENTUM+ORB+TREND+VWAP",
+      "independentFamilies": 3,
       "familyBreakdown": {
         "moving-average": [
           "MOMENTUM",
           "TREND",
-          "VWAP"
+          "MACD",
+          "VWAP",
+          "ICHIMOKU"
+        ],
+        "candle-pattern": [
+          "ORB"
         ],
         "structure": [
-          "SMC"
+          "ICT"
         ]
       },
       "dominantFamily": "moving-average",
-      "redundantCount": 2,
+      "redundantCount": 4,
       "isEliteBrainPattern": false,
       "eliteBrainWR": null,
       "inKillzone": true,
       "weakSignal": false,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 1.03,
-      "pipPotential": 1556,
-      "pipsToTp1": 534,
-      "pipsToTp2": 889,
-      "pipsToTp3": 1556,
-      "pipsToSl": 445,
-      "atrV": 14.819879048708092,
-      "slDistAtr": 3,
-      "tp1DistAtr": 3.6,
-      "tp2DistAtr": 6,
-      "tp3DistAtr": 10.5,
-      "slMethod": "atr-floor",
+      "atrExpansion": 0.91,
+      "pipPotential": 1970,
+      "pipsToTp1": 675,
+      "pipsToTp2": 1126,
+      "pipsToTp3": 1970,
+      "pipsToSl": 563,
+      "atrV": 13.105185195495666,
+      "slDistAtr": 4.294,
+      "tp1DistAtr": 5.153,
+      "tp2DistAtr": 8.588,
+      "tp3DistAtr": 15.03,
+      "slMethod": "structure (beyond ATR floor)",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 3668.4,
-        "afterTp2": 3615.05,
+        "afterTp1": 3655,
+        "afterTp2": 3587.47,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-21T08:38:53.716Z",
+      "detectedAt": "2026-12-21T13:13:01.547Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": 0.16,
-        "hitTp1Pct": 46,
-        "hitTp2Pct": 27,
-        "hitTp3Pct": 6,
-        "hitSlPct": 48,
-        "undecidedPct": 27,
-        "winProbability": 46,
+        "expectedR": 0.07,
+        "hitTp1Pct": 35,
+        "hitTp2Pct": 13,
+        "hitTp3Pct": 1,
+        "hitSlPct": 41,
+        "undecidedPct": 52,
+        "winProbability": 35,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
       "generatedOffline": true,
@@ -899,127 +954,128 @@
       "spotNote": "Spot reference unavailable this run. These are COMEX futures prices; a spot XAU/USD chart typically sits about 1.4% lower.",
       "costProfile": {
         "spreadPips": 25,
-        "riskPips": 444.6,
-        "spreadAsPctOfRisk": 5.6,
-        "tp1NetR": 1.08,
+        "riskPips": 562.8,
+        "spreadAsPctOfRisk": 4.4,
+        "tp1NetR": 1.11,
         "grade": "moderate",
-        "note": "The spread costs 5.6% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "note": "The spread costs 4.4% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
       },
       "repeatOf": {
-        "count": 3,
-        "runningForHours": 8,
-        "stillOpen": 3,
+        "count": 4,
+        "runningForHours": 12.6,
+        "stillOpen": 4,
         "alreadyResolved": 0,
         "alreadyLost": 0,
-        "note": "Same XAU/USD SELL has been signalled 3 time(s) over the last 8h and 3 is still open. This is that setup continuing, not a new one."
+        "note": "Same XAU/USD SELL has been signalled 4 time(s) over the last 12.6h and 4 is still open. This is that setup continuing, not a new one."
       }
     },
     {
-      "pair": "XAG/USD",
-      "direction": "SELL",
-      "confidence": 55,
+      "pair": "AUD/JPY",
+      "direction": "BUY",
+      "confidence": 93,
       "tier": "best",
       "chartStudy": {
-        "score": 82,
+        "score": 48,
         "reasons": [
-          "Trend clean: 10/20 bars in direction (+14)",
+          "Trend clean: 11/20 bars in direction (+15)",
           "Pullback to EMA20 (+15)",
-          "Candle conviction: 61% body (+13)",
-          "Compression 27% (+10)",
-          "HTF alignment (EMA50 vs EMA200) (+20)",
+          "Candle conviction: 40% body (+9)",
+          "Compression 25% (+10)",
+          "HTF alignment (EMA50 vs EMA200) (+-5)",
           "Rejection wicks (+0)",
-          "Momentum (RSI) (+10)"
+          "Momentum (RSI) (+4)"
         ]
       },
       "htfStudy": {
-        "direction": "SELL",
-        "strength": 60,
-        "alignment": "aligned",
-        "score": 75,
-        "adx4h": 10,
+        "direction": "NEUTRAL",
+        "strength": 24,
+        "alignment": "neutral",
+        "score": 50,
+        "adx4h": 26,
         "reasons": [
-          "4H trend DOWN (price < EMA20 < EMA50, ADX 10)",
-          "✓ Signal direction matches 4H trend (+25.131910226276375)"
+          "4H ranging (ADX 26)"
         ]
       },
       "dailyHtf": {
-        "aligned": "aligned",
-        "trend": "down",
-        "bias": 10,
+        "aligned": "neutral",
+        "trend": "neutral",
+        "bias": 0,
         "daysAnalysed": 20
       },
       "regime": {
-        "label": "MIXED",
-        "adx": 18,
-        "atrRatio": 1.02,
-        "compression": 1.07
+        "label": "TRENDING",
+        "adx": 30,
+        "atrRatio": 1,
+        "compression": 1.01
       },
-      "entry": 42.935,
-      "sl": 43.9402,
-      "tp1": 41.72877,
-      "tp2": 40.92461,
-      "tp3": 39.41681,
-      "adx": 18,
-      "agreement": 50,
-      "indicators": 2,
-      "strategies": 0,
-      "namedStrategies": [],
-      "comboKey": "SELL_",
-      "independentFamilies": 0,
-      "familyBreakdown": {},
-      "dominantFamily": null,
-      "redundantCount": 0,
+      "entry": 104.781,
+      "sl": 104.376,
+      "tp1": 105.267,
+      "tp2": 105.59,
+      "tp3": 106.198,
+      "adx": 30,
+      "agreement": 88,
+      "indicators": 8.1,
+      "strategies": 5,
+      "namedStrategies": [
+        "MOMENTUM",
+        "ORB",
+        "VWAP",
+        "ICHIMOKU"
+      ],
+      "comboKey": "BUY_ICHIMOKU+MOMENTUM+ORB+VWAP",
+      "independentFamilies": 2,
+      "familyBreakdown": {
+        "moving-average": [
+          "MOMENTUM",
+          "VWAP",
+          "ICHIMOKU"
+        ],
+        "candle-pattern": [
+          "ORB"
+        ]
+      },
+      "dominantFamily": "moving-average",
+      "redundantCount": 2,
       "isEliteBrainPattern": false,
       "eliteBrainWR": null,
       "inKillzone": true,
-      "weakSignal": true,
+      "weakSignal": false,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 1.11,
-      "pipPotential": 35182,
-      "pipsToTp1": 12062,
-      "pipsToTp2": 20104,
-      "pipsToTp3": 35182,
-      "pipsToSl": 10052,
-      "atrV": 0.33506546382079394,
-      "slDistAtr": 3,
-      "tp1DistAtr": 3.6,
-      "tp2DistAtr": 6,
-      "tp3DistAtr": 10.5,
-      "slMethod": "atr-floor",
+      "atrExpansion": 0.88,
+      "pipPotential": 142,
+      "pipsToTp1": 49,
+      "pipsToTp2": 81,
+      "pipsToTp3": 142,
+      "pipsToSl": 40,
+      "atrV": 0.13098407663143,
+      "slDistAtr": 3.09,
+      "tp1DistAtr": 3.708,
+      "tp2DistAtr": 6.18,
+      "tp3DistAtr": 10.815,
+      "slMethod": "structure (beyond ATR floor)",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 42.935,
-        "afterTp2": 41.72877,
+        "afterTp1": 104.781,
+        "afterTp2": 105.267,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2026-12-21T08:38:53.742Z",
+      "detectedAt": "2026-12-21T13:13:01.460Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": 0.05,
-        "hitTp1Pct": 43,
-        "hitTp2Pct": 24,
-        "hitTp3Pct": 5,
-        "hitSlPct": 51,
-        "undecidedPct": 24,
-        "winProbability": 43,
+        "expectedR": 0.03,
+        "hitTp1Pct": 41,
+        "hitTp2Pct": 23,
+        "hitTp3Pct": 4,
+        "hitSlPct": 52,
+        "undecidedPct": 26,
+        "winProbability": 41,
         "models": "v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2"
       },
       "generatedOffline": true,
-      "barAgeMinutes": 10,
-      "probabilityAnalysis": {
-        "pWin": 44,
-        "samples": 25,
-        "avgR": 0.289,
-        "ci": [
-          -0.221,
-          0.815
-        ],
-        "proven": false,
-        "basis": "combo SELL_",
-        "source": "offline-brain",
-        "caveat": "Measured rate only. The interval includes zero, so this is not evidence of an edge."
-      },
+      "barAgeMinutes": 0,
+      "brainNote": "no resolved history for this setup yet",
       "newsCheck": {
         "verdict": "clear",
         "note": null,
@@ -1032,19 +1088,19 @@
       },
       "costProfile": {
         "spreadPips": 1.5,
-        "riskPips": 10052,
-        "spreadAsPctOfRisk": 0,
-        "tp1NetR": 1.2,
-        "grade": "low",
-        "note": "The spread costs 0.0% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "riskPips": 40.5,
+        "spreadAsPctOfRisk": 3.7,
+        "tp1NetR": 1.12,
+        "grade": "moderate",
+        "note": "The spread costs 3.7% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
       },
       "repeatOf": {
-        "count": 1,
-        "runningForHours": 8.7,
-        "stillOpen": 1,
+        "count": 2,
+        "runningForHours": 7.9,
+        "stillOpen": 2,
         "alreadyResolved": 0,
         "alreadyLost": 0,
-        "note": "Same XAG/USD SELL has been signalled 1 time(s) over the last 8.7h and 1 is still open. This is that setup continuing, not a new one."
+        "note": "Same AUD/JPY BUY has been signalled 2 time(s) over the last 7.9h and 2 is still open. This is that setup continuing, not a new one."
       }
     }
   ],
@@ -1054,7 +1110,7 @@
   "correlationFiltered": 8,
   "note": "Generated by tools/generate-signals.mjs (GitHub Actions) using the same strictAnalyze() the live endpoint uses. Produced independently of Cloudflare so signals stay current when Functions are unavailable.",
   "errors": [
-    "US30: last bar 3579min old",
-    "NAS100: last bar 3579min old"
+    "NAS100: last bar 3853min old",
+    "US30: last bar 3853min old"
   ]
 }
