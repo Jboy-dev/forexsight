@@ -2687,6 +2687,103 @@ t('the clock notices when the alert address is missing, not only when it errors'
   return true;
 });
 
+t('a market that is simply closed is not counted as a fault', () => {
+  const o = probe(`
+    const { marketShut } = await import(${JSON.stringify(process.cwd() + '/shared/markets.mjs')});
+    const at = (p, t) => marketShut(p, Date.parse(t));
+    out({ ndxMorning: at('NAS100', '2026-12-22T10:51:00Z'), ndxOpen: at('NAS100', '2026-12-22T15:00:00Z'), ndxSummerOpen: at('NAS100', '2026-07-14T13:45:00Z'),
+      ndxXmas: at('NAS100', '2026-12-25T15:00:00Z'), fxSat: at('EUR/USD', '2026-12-19T12:00:00Z'), fxSunEve: at('EUR/USD', '2026-12-20T23:00:00Z'),
+      fxSunDay: at('EUR/USD', '2026-12-20T21:30:00Z'), fxTue: at('EUR/USD', '2026-12-22T10:51:00Z'), btcSat: at('BTC/USD', '2026-12-19T12:00:00Z') });`);
+  if (o.error) return o.error;
+  if (!o.ndxMorning) return 'the Nasdaq before the New York open is not seen as closed, so it is reported as a fault every morning';
+  if (!o.ndxXmas) return 'a US market holiday is not seen as closed';
+  if (!o.fxSat || !o.fxSunDay) return 'currencies at the weekend are not seen as closed';
+  // CONTROLS: open markets are open, in winter and in summer time.
+  for (const k of ['ndxOpen', 'ndxSummerOpen', 'fxSunEve', 'fxTue', 'btcSat']) if (o[k]) return `control failed: ${k} is called "${o[k]}" while it trades`;
+  const g = readFileSync('tools/generate-signals.mjs', 'utf8');
+  if (!/const shut = marketShut\(pair\)/.test(g)) return 'the scan does not ask the opening hours before calling a market broken';
+  return true;
+});
+
+t('the daily history is judged fresh by the prices in it, not by the file date', () => {
+  const tmp = require_os(), dir = tmp.mkdtemp(), D = 86400000, now = Date.parse('2026-12-22T10:51:00Z');
+  const bars = (lastDay) => JSON.stringify(Array.from({ length: 5 }, (_, i) => ({ t: Date.parse(lastDay + 'T00:00:00Z') - (4 - i) * D, o: 1, h: 1, l: 1, c: 1 })));
+  tmp.write(`${dir}/old.json`, bars('2026-12-20'));      // stops on Sunday
+  tmp.write(`${dir}/new.json`, bars('2026-12-21'));
+  tmp.write(`${dir}/fri.json`, bars('2026-12-18'));
+  const o = probe(`
+    const { needsFetch, lastFinishedDay, barDay } = await import(${JSON.stringify(process.cwd() + '/tools/fetch-deep-history.mjs')});
+    const { utimesSync } = await import('fs');
+    const d = ${JSON.stringify(dir)}, now = ${now};
+    const ago = (f, h) => { const t = (now - h * 3600000) / 1000; utimesSync(d + f, t, t); };
+    ago('/old.json', 7); ago('/new.json', 7); ago('/fri.json', 7);   // saved this morning, as a cache restore leaves them
+    const r = { stale: needsFetch(d + '/old.json', 'EUR/USD', now), fresh: needsFetch(d + '/new.json', 'EUR/USD', now),
+      monday: needsFetch(d + '/fri.json', 'EUR/USD', Date.parse('2026-12-21T10:00:00Z')), sunCrypto: lastFinishedDay('BTC/USD', Date.parse('2026-12-21T10:00:00Z')),
+      gold: barDay(Date.parse('2026-12-21T05:00:00Z')), fxSummer: barDay(Date.parse('2026-07-13T23:00:00Z')), ndx: barDay(Date.parse('2026-12-21T14:30:00Z')) };
+    ago('/old.json', 1); r.retrySoon = needsFetch(d + '/old.json', 'EUR/USD', now);
+    out(r);`);
+  if (o.error) return o.error;
+  if (!o.stale) return 'a copy whose prices stop two days ago was called fresh because the file is new';
+  if (o.retrySoon) return 'a copy fetched an hour ago that is still behind (a holiday) is fetched again at once, on every run';
+  if (o.monday) return 'on Monday, prices through Friday were called stale (currencies do not trade at the weekend)';
+  if (o.sunCrypto !== '2026-12-20') return 'crypto, which trades on Sunday, is not expected to have Sunday prices';
+  if (o.gold !== '2026-12-21' || o.fxSummer !== '2026-07-14' || o.ndx !== '2026-12-21') return `daily bars are put on the wrong day: ${o.gold} ${o.fxSummer} ${o.ndx}`;
+  if (o.fresh) return 'control failed: a copy holding the last finished day was fetched again';
+  if (/'EURUSD=X'/.test(readFileSync('tools/fetch-deep-history.mjs', 'utf8'))) return 'the daily history keeps its own market list again';
+  return true;
+});
+
+t('every study of the record reads the whole record, and counts a move the same way', () => {
+  for (const f of ['build-brain', 'self-evaluate', 'learn-from-losses', 'build-ledger']) {
+    const src = readFileSync(`tools/${f}.mjs`, 'utf8');
+    if (!/readRecord\(\)/.test(src)) return `tools/${f}.mjs does not read the whole record`;
+    if (/readFileSync\('data\/open-setups\.json'/.test(src)) return `tools/${f}.mjs reads only the newest 400 signals`;
+  }
+  // Run the real builders on a small record split across the book and the archive.
+  const tmp = require_os(), dir = tmp.mkdtemp(), H = 3600000, T0 = Date.parse('2026-11-02T00:00:00Z');
+  const row = (i, h, R, where) => ({ key: `k${i}`, pair: i % 2 ? 'EUR/USD' : 'GBP/USD', direction: 'BUY', firedAt: new Date(T0 + h * H).toISOString(), status: R > 0 ? 'won' : 'lost', resultR: R, comboKey: 'a', strategies: 3, namedStrategies: ['x'] });
+  const rows = []; for (let i = 0; i < 60; i++) rows.push(row(i, i * 8, i % 3 ? 1.2 : -1));   // a signal every 8 h, alternating markets
+  tmp.write(`${dir}/data/signal-archive.json`, JSON.stringify(rows.slice(0, 40)));
+  tmp.write(`${dir}/data/open-setups.json`, JSON.stringify(rows.slice(40)));
+  try { for (const f of ['build-ledger', 'build-brain']) execSync(`node ${process.cwd()}/tools/${f}.mjs`, { cwd: dir, stdio: 'ignore' }); } catch (e) { return `a builder failed: ${e.message.split('\n')[0]}`; }
+  const L = JSON.parse(tmp.read(`${dir}/data/ledger.json`)), B = JSON.parse(tmp.read(`${dir}/data/learning-brain.json`));
+  if (B.rawPublications !== 60) return `the brain read ${B.rawPublications} of 60 signals (the archive was left out)`;
+  if (B.totalSamples !== L.episodes.count) return `the brain counts ${B.totalSamples} moves, the Ledger ${L.episodes.count}, on the same signals`;
+  // Same market every 16 h is a new move each time (>12 h), so 60 signals are 60 moves.
+  if (L.episodes.count !== 60) return `control failed: ${L.episodes.count} moves where every signal is its own move`;
+  if (B.measures.firstOfEpisode.samples !== 60) return `"first of each move" measured ${B.measures.firstOfEpisode.samples} rows instead of one per move`;
+  return true;
+});
+
+t('a slice that clears zero by luck is never called proven', () => {
+  const o = probe(`
+    process.chdir(${JSON.stringify(require_os().mkdtemp())});
+    const fs = await import('fs'); fs.mkdirSync('data'); fs.writeFileSync('data/open-setups.json', '[]');
+    const { sliceVerdict } = await import(${JSON.stringify(process.cwd() + '/tools/build-brain.mjs')});
+    out({ luck: sliceVerdict(2, 37), many: sliceVerdict(12, 37), none: sliceVerdict(0, 37) });`);
+  if (o.error) return o.error;
+  if (!/none of them is evidence/.test(o.luck)) return `2 of 37 clearing zero (about what luck gives) reads: "${o.luck}"`;
+  if (/proven\.|shows? a positive edge/.test(o.luck.replace('None is proven.', ''))) return 'a lucky slice is described as an edge';
+  // CONTROL: far more than luck is reported as worth testing, and still not proven.
+  if (!/worth testing/.test(o.many) || !/None is proven/.test(o.many)) return `control failed: 12 of 37 reads "${o.many}"`;
+  if (existsSync('data/learning-brain.json')) {
+    const b = JSON.parse(readFileSync('data/learning-brain.json', 'utf8'));
+    const all = { ...(b.byCombo || {}), ...(b.byPair || {}), ...(b.byStrategy || {}) };
+    if (Object.values(all).some((v) => v && v.proven === true)) return 'the published brain marks a slice proven';
+  }
+  return true;
+});
+
+t('the Research answer says which numbers could be luck, from the numbers', () => {
+  const f = new Function(`${liftFrom(readFileSync('v2/knowledge.js', 'utf8'), 'kbZeroLine')}; return kbZeroLine;`)();
+  const all0 = f([['every published signal', { ci: [-0.04, 0.1] }], ['collapsed to episodes', { ci: [-0.05, 0.09] }]]);
+  const mixed = f([['every published signal', { ci: [0.043, 0.138] }], ['collapsed to episodes', { ci: [-0.045, 0.092] }]]);
+  if (!/^Every interval above includes zero/.test(all0)) return 'control failed: when all include zero it does not say so';
+  if (/^Every interval/.test(mixed)) return 'it says every interval includes zero when one does not';
+  if (!/collapsed to episodes includes zero/.test(mixed) || !/too narrow/.test(mixed)) return `a mixed result reads "${mixed}"`;
+  return true;
+});
+
 t('the History total is not shown as a win while it could be luck', () => {
   const src = V2(), f = new Function(`${liftFrom(src, 'totalNote')}; return totalNote;`)();
   const unsure = f('all', { ci95: [-0.043, 0.095] }), none = f('all', null);

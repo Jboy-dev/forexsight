@@ -19,12 +19,13 @@
 // coincidence. When nothing qualifies, this says so, and the system changes
 // nothing. That is a result, not a failure.
 import { readFileSync, writeFileSync } from 'fs';
+import { readRecord } from './lib/record.mjs';
 import { toEpisodes } from './lib/episodes.mjs';
 
 const MIN_N = 25;
 const BOOT = 6000;
 
-const book = JSON.parse(readFileSync('data/open-setups.json', 'utf8'));
+const book = readRecord();
 const rawResolved = book
   .filter(x => typeof x.resultR === 'number' && x.firedAt)
   .sort((a, b) => String(a.firedAt).localeCompare(String(b.firedAt)));

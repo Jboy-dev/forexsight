@@ -14,30 +14,24 @@
 //
 // Shared by the brain and the self-evaluator so the two can never disagree
 // about what counts as a sample.
+//
+// The rule is the one the Ledger and the page use: the same market and direction
+// within 12 hours of the previous signal is the same move (MOVE_GAP_MS). Until
+// 22 Dec 2026 this file kept a move open for as long as its first trade could
+// run, up to 240 hours, so the brain counted 72 "episodes" where the Ledger
+// counted far more on the same rows, and the two could not be compared.
+import { MOVE_GAP_MS } from '../../shared/walk.mjs';
+
 export function toEpisodes(rows) {
   const sorted = rows.slice().sort((a, b) => String(a.firedAt).localeCompare(String(b.firedAt)));
-  const eps = [];
+  const eps = [], running = new Map();
   for (const x of sorted) {
     const t = Date.parse(x.firedAt);
     if (!Number.isFinite(t)) continue;
-    let placed = false;
-    for (const e of eps) {
-      if (e.pair !== x.pair || e.direction !== x.direction) continue;
-      // A new row belongs to the running episode if it fired while the
-      // earlier trade was still live.
-      const lifeH = Math.max(e.bars || 12, 6);
-      if ((t - e.lastAt) / 3600000 <= lifeH) {
-        e.members.push(x);
-        e.lastAt = t;
-        e.bars = Math.max(e.bars || 0, x.barsWatched || 12);
-        placed = true;
-        break;
-      }
-    }
-    if (!placed) eps.push({
-      pair: x.pair, direction: x.direction, firedAt: x.firedAt,
-      lastAt: t, bars: x.barsWatched || 12, members: [x],
-    });
+    const k = `${x.pair}|${x.direction}`, e = running.get(k);
+    if (e && t - e.lastAt < MOVE_GAP_MS) { e.members.push(x); e.lastAt = t; continue; }
+    const fresh = { pair: x.pair, direction: x.direction, firedAt: x.firedAt, lastAt: t, members: [x] };
+    running.set(k, fresh); eps.push(fresh);
   }
   return eps.map(e => {
     const rs = e.members.map(m => m.resultR).filter(v => typeof v === 'number');

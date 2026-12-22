@@ -20,15 +20,12 @@
  */
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 
+import { readRecord } from './lib/record.mjs';
 const read = (p) => { try { const d = JSON.parse(readFileSync(p, 'utf8')); return Array.isArray(d) ? d : []; } catch { return []; } };
 
-// Working book + archive, deduplicated. The archive holds what the 400-row cap
-// used to delete outright.
-const byKey = new Map();
-for (const s of [...read('data/signal-archive.json'), ...read('data/open-setups.json')]) {
-  if (s && s.key) byKey.set(s.key, s);           // later copy wins: it is more resolved
-}
-const all = [...byKey.values()].sort((a, b) => Date.parse(a.firedAt || 0) - Date.parse(b.firedAt || 0));
+// Working book + archive, deduplicated (tools/lib/record.mjs, shared with every
+// tool that studies the record).
+const all = readRecord();
 if (!all.length) { console.error('build-ledger: no setups found'); process.exit(1); }
 
 const resolved = all.filter(s => typeof s.resultR === 'number' && isFinite(s.resultR));

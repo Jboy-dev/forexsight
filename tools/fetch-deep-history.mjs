@@ -5,19 +5,38 @@
 // returns the real series — 5,900 daily bars instead of 275. Worth knowing,
 // because a backtest run on monthly bars mislabelled as daily would look fine
 // and mean nothing.
-import { writeFileSync, mkdirSync, existsSync, statSync, readdirSync } from 'fs';
-const PAIRS = { 'EUR/USD':'EURUSD=X','GBP/USD':'GBPUSD=X','AUD/USD':'AUDUSD=X','NZD/USD':'NZDUSD=X',
-  'USD/CAD':'USDCAD=X','USD/CHF':'USDCHF=X','USD/JPY':'USDJPY=X','XAU/USD':'GC=F',
-  'BTC/USD':'BTC-USD','ETH/USD':'ETH-USD',
-  'XAG/USD':'SI=F', 'EUR/GBP':'EURGBP=X', 'EUR/JPY':'EURJPY=X', 'GBP/JPY':'GBPJPY=X',
-  'AUD/JPY':'AUDJPY=X', 'US30':'^DJI', 'NAS100':'^NDX', 'SOL/USD':'SOL-USD', 'XRP/USD':'XRP-USD',};
-const MAX_AGE_H = Number(process.env.DEEP_MAX_AGE_H || 72);
+import { writeFileSync, mkdirSync, existsSync, statSync, readdirSync, readFileSync } from 'fs';
+import { MARKETS as PAIRS, isCrypto } from '../shared/markets.mjs';
+
+// A copy is fresh when it already holds the last FINISHED day, judged from the
+// prices inside it. This used to be "the file is under 72 hours old", but file
+// times say when a copy was made, not what is in it, so the Market tab sat on
+// prices through 20 Dec until the 23rd. A re-fetch that brings nothing new
+// (a holiday) is not repeated for 6 hours.
+const RETRY_H = 6;
+export function lastFinishedDay(pair, nowMs) {
+  const d = new Date(nowMs); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - 1);
+  if (!isCrypto(pair)) while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+// The trading day a daily bar belongs to. Yahoo stamps them anywhere from 23:00
+// the evening before (currencies, London midnight in summer) to 14:30 (US
+// indices, the open), so six hours on puts every one on its own date.
+export const barDay = (t) => new Date(t + 6 * 3600000).toISOString().slice(0, 10);
+export function needsFetch(path, pair, nowMs) {
+  if (!existsSync(path)) return true;
+  let last = null;
+  try { const b = JSON.parse(readFileSync(path, 'utf8')); last = b.length ? barDay(b[b.length - 1].t) : null; } catch {}
+  if (last && last >= lastFinishedDay(pair, nowMs)) return false;
+  return (nowMs - statSync(path).mtimeMs) / 3600000 >= RETRY_H;
+}
+if (process.argv[1] && !import.meta.url.endsWith(process.argv[1].split('/').pop())) { /* imported */ } else {
 mkdirSync('data/deep', { recursive: true });
 const p1 = Math.floor(new Date('1970-01-01').getTime()/1000), p2 = Math.floor(Date.now()/1000);
 let fetched=0, reused=0;
 for (const [pair, sym] of Object.entries(PAIRS)) {
   const path = `data/deep/${pair.replace('/','-')}.json`;
-  if (existsSync(path) && (Date.now()-statSync(path).mtimeMs)/3600000 < MAX_AGE_H) { reused++; continue; }
+  if (!needsFetch(path, pair, Date.now())) { reused++; continue; }
   try {
     const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1d&period1=${p1}&period2=${p2}`,
       { headers:{'User-Agent':'Mozilla/5.0'}, signal: AbortSignal.timeout(45000) });
@@ -36,3 +55,4 @@ for (const [pair, sym] of Object.entries(PAIRS)) {
 }
 const have = readdirSync('data/deep').filter(f=>f.endsWith('.json')).length;
 console.log(`deep history: ${fetched} fetched, ${reused} still fresh — ${have} instruments`);
+}

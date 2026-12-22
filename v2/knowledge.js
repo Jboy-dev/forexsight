@@ -23,6 +23,19 @@ const kbNum = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
 const kbSign = (n) => (n == null ? '' : n > 0 ? '+' : '');
 
 /* ── helpers that read the live state ──────────────────────────────────── */
+/* Says which of the measures cannot be told apart from chance, from the numbers
+   themselves. This was one fixed sentence, "Every interval above includes zero",
+   which stopped being true when the record grew. */
+function kbZeroLine(rows) {
+  const has = rows.filter(([, d]) => d && Array.isArray(d.ci) && d.ci.length === 2);
+  const zero = has.filter(([, d]) => d.ci[0] <= 0 && d.ci[1] >= 0).map(([n]) => n);
+  const clear = has.filter(([, d]) => !(d.ci[0] <= 0 && d.ci[1] >= 0)).map(([n]) => n);
+  if (!has.length) return 'No interval could be read, so nothing here can be told apart from chance.';
+  if (!clear.length) return 'Every interval above includes zero. That means the result is not distinguishable from chance in either direction — not that it is good, and not that it is bad.';
+  return `${zero.length ? `The interval for ${zero.join(' and ')} includes zero, so that cannot be told apart from chance. ` : ''}`
+    + `The interval for ${clear.join(' and ')} does not, but ${clear.includes('every published signal') ? 'it counts one move several times, which makes its interval too narrow; the episode figure is the one to trust' : 'one result is not proof'}.`;
+}
+
 function kbBrain(S) { return S && S.learningBrain; }
 function kbMissing(what, file) {
   return { body: `<p>I cannot answer that right now: <code>${KB_ESC(file)}</code> has not loaded, so I have no ${KB_ESC(what)} to report. I would rather say that than show you a number I made up.</p>`, source: 'nothing — the file is missing' };
@@ -148,6 +161,7 @@ const TOPICS = [
   /* ═══ ABOUT THIS SITE — all MEASURED ═══════════════════════════════════ */
   {
     id: 'record', kind: 'measured',
+    // (kbZeroLine is defined below the topic list.)
     q: 'How has this site actually performed?',
     keys: ['record', 'performance', 'profitable', 'win rate', 'winrate', 'how good', 'results', 'track record', 'making money', 'does it work', 'actually work', 'any good', 'trustworthy'],
     answer(S) {
@@ -164,7 +178,7 @@ const TOPICS = [
         </table>
         ${raw && col ? `<p>${raw} publications collapse to ${col} independent moves — republications of one move are not separate evidence. Counting the raw number would overstate the sample by ${(raw / col).toFixed(2)}x.</p>` : ''}
         ${disagree ? `<p><strong>The first two disagree in sign.</strong> Per signal it reads positive; collapsed to independent moves it reads negative. The second respects independence, so <strong>this book is not established as profitable.</strong></p>` : ''}
-        <p>Every interval above includes zero. That means the result is not distinguishable from chance in either direction — not that it is good, and not that it is bad.</p>`,
+        <p>${kbZeroLine([['every published signal', ev], ['collapsed to episodes', ep], ['first of each episode', m.firstOfEpisode]])}</p>`,
         source: 'data/learning-brain.json, rebuilt every cycle from resolved signals' };
     },
   },

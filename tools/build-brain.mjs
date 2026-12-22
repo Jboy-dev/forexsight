@@ -18,11 +18,13 @@
 // overall; a brain that reported otherwise would be lying.
 import { readFileSync, writeFileSync } from 'fs';
 import { toEpisodes } from './lib/episodes.mjs';
+import { readRecord } from './lib/record.mjs';
+import { firstOfEachMove } from '../shared/walk.mjs';
 
 const MIN_SAMPLES = 20;     // below this, a rate is not reported as usable
 const BOOT = 4000;
 
-const book = JSON.parse(readFileSync('data/open-setups.json', 'utf8'));
+const book = readRecord();
 const resolved = book
   .filter(x => typeof x.resultR === 'number' && x.firedAt)
   .sort((a, b) => String(a.firedAt).localeCompare(String(b.firedAt)));
@@ -58,9 +60,11 @@ function slice(rows) {
     avgR: +mean(rs).toFixed(3),
     ci: interval,
     usable: n >= MIN_SAMPLES,
-    // Positive only when the interval clears zero — the same bar the
-    // self-evaluator uses, so the two can never disagree.
-    proven: !!(interval && n >= MIN_SAMPLES && interval[0] > 0),
+    // Its interval clears zero. That is NOT proof: hundreds of slices are
+    // measured, and about one in forty clears zero by luck alone. Nothing here
+    // is ever marked proven; the verdict below weighs the count against chance.
+    clearsZero: !!(interval && n >= MIN_SAMPLES && interval[0] > 0),
+    proven: false,
   };
 }
 
@@ -115,14 +119,10 @@ const byStrategy = {};
 // actually has — "if I took every signal shown, what would I have got?" — so it
 // leads, with the others beside it.
 const perSignal = slice(resolved);
-const firstOfEpisode = slice(
-  Object.values(resolved.reduce((acc, x) => {
-    const e = episodes.find(ep => ep.pair === x.pair && ep.direction === x.direction);
-    const k = `${x.pair}|${x.direction}|${e ? e.firedAt : x.firedAt}`;
-    if (!acc[k] || String(x.firedAt) < String(acc[k].firedAt)) acc[k] = x;
-    return acc;
-  }, {}))
-);
+// The first signal of each move, with its own result. This used to match every
+// row to the FIRST move ever seen on its market and direction, so it measured
+// 38 rows (one per market and direction) instead of one per move.
+const firstOfEpisode = slice(firstOfEachMove(resolved));
 
 const all = slice(episodes);
 // Recent regime: what the last 30 resolved setups looked like. Descriptive
@@ -198,14 +198,30 @@ const brain = {
   standardDeviation: +sd.toFixed(3),
   episodesPerDay: +perDay.toFixed(1),
   evidenceNeeded,
-  provenSlices: Object.entries({ ...byCombo, ...byPair, ...byStrategy })
-    .filter(([, v]) => v.proven).map(([k]) => k),
+  provenSlices: [],
+  slicesClearingZero: Object.entries({ ...byCombo, ...byPair, ...byStrategy })
+    .filter(([, v]) => v.clearsZero).map(([k]) => k),
   verdict: null,
 };
-brain.verdict = brain.provenSlices.length
-  ? `${brain.provenSlices.length} slice(s) show a positive edge that clears its confidence interval.`
-  : 'No slice shows a positive edge that clears its confidence interval. '
+brain.verdict = sliceVerdict(brain.slicesClearingZero.length,
+  Object.values({ ...byCombo, ...byPair, ...byStrategy }).filter((v) => v.usable).length);
+
+// How many slices clearing zero luck alone would give, and whether we beat it.
+export function sliceVerdict(clear, tested) {
+  const p = 0.025, chance = tested * p;
+  if (!clear) return 'No slice shows a positive edge that clears its confidence interval. '
     + 'Win chances are reported where samples allow, but none is yet evidence of an edge.';
+  // P(at least `clear` of `tested` clear zero by luck).
+  let tail = 0;
+  for (let k = clear; k <= tested; k++) {
+    let c = 1; for (let i = 0; i < k; i++) c *= (tested - i) / (i + 1);
+    tail += c * p ** k * (1 - p) ** (tested - k);
+  }
+  const base = `${clear} of ${tested} slices with enough trades clear zero, where luck alone would give about ${chance.toFixed(1)}.`;
+  return tail < 0.01
+    ? `${base} That is more than luck usually gives, so they are worth testing on trades they have not seen. None is proven.`
+    : `${base} So none of them is evidence of an edge.`;
+}
 
 writeFileSync('data/learning-brain.json', JSON.stringify(brain, null, 2));
 

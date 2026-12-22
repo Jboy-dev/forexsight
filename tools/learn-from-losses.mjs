@@ -22,6 +22,7 @@
 // failure mode; on a system with no established edge it is the expected result,
 // and a learner that cannot return it will eventually fit noise and act on it.
 import { readFileSync, writeFileSync } from 'fs';
+import { readRecord } from './lib/record.mjs';
 
 const MIN_N = 20;
 const BOOT = 2500;
@@ -30,7 +31,7 @@ const SHUFFLES = 30;
 // reported as a candidate. One standard deviation above the shuffle mean.
 const MARGIN_SDS = 1.0;
 
-const book = JSON.parse(readFileSync('data/open-setups.json', 'utf8'));
+const book = readRecord();
 const res = book
   .filter(x => typeof x.resultR === 'number' && x.firedAt)
   .sort((a, b) => String(a.firedAt).localeCompare(String(b.firedAt)));
