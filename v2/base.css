@@ -1243,3 +1243,33 @@ h2.sec:active { cursor: grabbing; }
 /* "Show more" at the foot of History: a full-width target, not a chip. */
 .hist-more { display: flex; width: 100%; justify-content: center; gap: 10px; margin-top: 10px; padding: 13px; }
 .hist-more span { color: var(--text-faint); }
+
+/* ── 22 Dec 2026: plain-language pass ───────────────────────────────────
+   The owner found the page hard to understand. Labels under numbers were 8.5px
+   monospace; they are now readable words in the body font, and the new pieces
+   (the line above the cards, the month-by-month list) use the same calm style. */
+.c-glance i { font: 500 10px/1.3 var(--sans, -apple-system, system-ui, sans-serif); color: var(--text-dim); }
+.sig-sum { font-size: 13.5px; line-height: 1.5; color: var(--text-dim); margin: 0 0 14px; }
+.sig-sum:empty { display: none; }
+.sig-sum b { color: var(--text); font-weight: 620; }
+.mo-say { background: var(--ink-card); border: 1px solid var(--line-soft); border-radius: var(--r); padding: 15px 16px; }
+.mo-say p { font-size: 14px; line-height: 1.55; color: var(--text-dim); }
+.mo-say p + p { margin-top: 9px; }
+.mo-say b { color: var(--text); font-weight: 620; }
+.mo-say .mo-small { font-size: 12px; color: var(--text-faint); }
+.mo-list { margin-top: 12px; display: grid; gap: 2px; }
+.mo-row { display: grid; grid-template-columns: 74px 1fr 64px; grid-template-rows: auto auto; column-gap: 10px;
+  align-items: center; padding: 9px 2px; border-bottom: 1px solid var(--line-soft); }
+.mo-row:last-child { border-bottom: 0; }
+.mo-m { font: 600 12.5px/1 var(--mono); color: var(--text); }
+.mo-bar { position: relative; height: 8px; border-radius: 4px; background: #0a0e1a; overflow: hidden; }
+.mo-bar::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--line); }
+.mo-bar i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.mo-v { font: 620 13px/1 var(--mono); text-align: right; }
+.mo-n { grid-column: 2 / 4; font-size: 11.5px; color: var(--text-faint); margin-top: 5px; }
+/* Four tabs share the width on a phone instead of scrolling off the edge. */
+@media (max-width: 520px) {
+  .tabs-in { padding: 0 6px; gap: 0; }
+  .tab { flex: 1 1 0; justify-content: center; padding: 14px 4px; gap: 5px; min-width: 0; }
+  .tab.on::after { left: 6px; right: 6px; }
+}

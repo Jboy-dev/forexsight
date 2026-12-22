@@ -126,7 +126,7 @@ function calcSignal(sig, cfg, rates) {
           runningR: +running.toFixed(4),
           runningMoney: perR * running,
           stillOpen: 1 - (i + 1) / 3,
-          stopNow: i === 0 ? 'stop moves to entry' : i === 1 ? 'stop moves to TP1' : 'position closed',
+          stopNow: i === 0 ? 'stop moves to entry' : i === 1 ? 'stop stays at entry' : 'position closed',
         });
       }
       return steps;

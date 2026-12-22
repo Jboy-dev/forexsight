@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>ForexSight II</title>
-<meta name="description" content="Signals with their evidence attached, and a measured read of what the market is doing.">
+<title>ForexSight</title>
+<meta name="description" content="Trade ideas with their real results attached: every signal recorded and graded, wins and losses.">
 <meta name="theme-color" content="#070a12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,18 +17,16 @@
 <header class="top">
   <div class="top-in">
     <span class="dot" id="pulse"></span>
-    <span class="brand">ForexSight <span class="ii">base II</span></span>
-    <button id="research-btn" class="rs-btn" title="Ask anything about this site or trading">Research</button>
+    <span class="brand">ForexSight</span>
+    <button id="research-btn" class="rs-btn" title="Ask anything about this site or trading">Ask</button>
     <span class="top-meta" id="meta">loading</span>
   </div>
   <nav class="tabs" id="tabs" role="tablist">
     <div class="tabs-in" id="tabs-in">
-      <button class="tab" data-tab="signals" data-roid="signals" role="tab">Signals <span class="tab-n" id="tab-n-signals"></span></button>
-      <button class="tab" data-tab="market"  data-roid="market"  role="tab">Market</button>
-      <button class="tab" data-tab="calc"    data-roid="calc"    role="tab">Calculator</button>
-      <button class="tab" data-tab="history" data-roid="history" role="tab">History <span class="tab-n" id="tab-n-history"></span></button>
-      <button class="tab" data-tab="ledger"  data-roid="ledger"  role="tab">Ledger <span class="tab-n" id="tab-n-ledger"></span></button>
-      <button class="tab" data-tab="tested"  data-roid="tested"  role="tab">Tested</button>
+      <button class="tab" data-tab="signals"  data-roid="signals"  role="tab">Signals <span class="tab-n" id="tab-n-signals"></span></button>
+      <button class="tab" data-tab="results"  data-roid="results"  role="tab">Results <span class="tab-n" id="tab-n-results"></span></button>
+      <button class="tab" data-tab="calc"     data-roid="calc"     role="tab">Calculator</button>
+      <button class="tab" data-tab="research" data-roid="research" role="tab">Research</button>
     </div>
   </nav>
 </header>
@@ -37,12 +35,13 @@
 
   <section class="cmd" id="command"></section>
 
-  <!-- ── SIGNALS ─────────────────────────────────────────────────────── -->
+  <!-- ── SIGNALS: what is on offer now ─────────────────────────────────── -->
   <section class="pane" data-pane="signals">
     <div class="segs" data-segs="signals">
       <section class="seg" data-roid="cards">
-        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>Live signals</h2>
+        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>Trade ideas right now</h2>
         <div class="engine-line" id="engine-line" aria-live="polite"></div>
+        <div class="sig-sum" id="sig-sum"></div>
         <div class="cards" id="cards">
           <div class="empty"><strong>Loading</strong>Reading the published feed.</div>
         </div>
@@ -50,20 +49,20 @@
     </div>
   </section>
 
-  <!-- ── MARKET ──────────────────────────────────────────────────────── -->
-  <section class="pane" data-pane="market">
-    <div class="segs" data-segs="market">
-      <section class="seg" data-roid="voice">
-        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>What the market is doing</h2>
-        <div class="voice" id="voice">
-          <div class="voice-label">What the market is doing</div>
-          <div class="voice-head skel" style="height:26px;width:72%"></div>
-          <div class="voice-reads"><div class="vr"></div><div class="vr"></div><div class="vr"></div></div>
-        </div>
+  <!-- ── RESULTS: what happened to every signal (was History + Ledger) ─── -->
+  <section class="pane" data-pane="results">
+    <div class="segs" data-segs="results">
+      <section class="seg" data-roid="months">
+        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>How it has done, month by month</h2>
+        <div id="months"></div>
       </section>
-      <section class="seg" data-roid="context">
-        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>Conditions</h2>
-        <div class="strip" id="context"></div>
+      <section class="seg" data-roid="ledger">
+        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>The record in numbers</h2>
+        <div id="ledger"></div>
+      </section>
+      <section class="seg" data-roid="history">
+        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>Every signal, won or lost</h2>
+        <div id="history"></div>
       </section>
     </div>
   </section>
@@ -78,37 +77,21 @@
     </div>
   </section>
 
-  <!-- ── HISTORY ─────────────────────────────────────────────────────── -->
-  <section class="pane" data-pane="history">
-    <div class="segs" data-segs="history">
-      <section class="seg" data-roid="history">
-        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>History — every signal, won or lost</h2>
-        <div id="history"></div>
+  <!-- ── RESEARCH: the market now, and what has been tested (was Market + Tested) -->
+  <section class="pane" data-pane="research">
+    <div class="segs" data-segs="research">
+      <section class="seg" data-roid="voice">
+        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>What the market is doing</h2>
+        <div class="voice" id="voice">
+          <div class="voice-label">What the market is doing</div>
+          <div class="voice-head skel" style="height:26px;width:72%"></div>
+          <div class="voice-reads"><div class="vr"></div><div class="vr"></div><div class="vr"></div></div>
+        </div>
       </section>
-    </div>
-  </section>
-
-  <!-- ── LEDGER ──────────────────────────────────────────────────────── -->
-  <section class="pane" data-pane="ledger">
-    <div class="segs" data-segs="ledger">
-      <section class="seg" data-roid="ledger">
-        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>Signal ledger</h2>
-        <div id="ledger"></div>
+      <section class="seg" data-roid="context">
+        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>Conditions</h2>
+        <div class="strip" id="context"></div>
       </section>
-      <section class="seg" data-roid="record">
-        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>Honest record</h2>
-        <div class="record" id="record"></div>
-      </section>
-      <section class="seg" data-roid="hist">
-        <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>Every signal, judged</h2>
-        <div class="hist" id="hist"></div>
-      </section>
-    </div>
-  </section>
-
-  <!-- ── TESTED ──────────────────────────────────────────────────────── -->
-  <section class="pane" data-pane="tested">
-    <div class="segs" data-segs="tested">
       <section class="seg" data-roid="trials">
         <h2 class="sec"><span class="seg-grip" title="Press and hold for 2 seconds, then drag to rearrange">⠿</span>What has been tested</h2>
         <div id="trials"></div>

@@ -214,9 +214,10 @@ const TOPICS = [
       return { body: `
         <p>Risk is <strong>1R</strong> — the distance from entry to stop. Every target is a multiple of it, so the numbers mean the same thing on gold as on a yen pair.</p>
         <table class="kb-t"><tr><th>level</th><th>distance</th><th>action</th></tr>
-        <tr><td>TP1</td><td>1.2R</td><td>bank a third</td></tr>
-        <tr><td>TP2</td><td>2.0R</td><td>bank a third, move the stop to entry</td></tr>
-        <tr><td>TP3</td><td>3.5R</td><td>close the rest, stop having moved to TP1</td></tr></table>
+        <tr><td>TP1</td><td>1.2R</td><td>take a third off, move the stop to entry</td></tr>
+        <tr><td>TP2</td><td>2.0R</td><td>take another third off</td></tr>
+        <tr><td>TP3</td><td>3.5R</td><td>close the last third</td></tr></table>
+        <p>This is exactly the rule every result on the Results tab is graded by (shared/walk.mjs). A trade that has not finished after 10 days is closed where it stands.</p>
         <p>A full run pays <strong>(1.2 + 2.0 + 3.5) ÷ 3 = +2.233R</strong> against −1.000R if it stops out immediately. The site refuses to publish any setup where that arithmetic does not favour the run, and TP1 must always exceed the stop distance.</p>
         <p>What that is <em>not</em>: evidence the setup wins. It is the shape of the payoff if it does. Geometry and probability are separate questions, and only the first is settled here.</p>`,
         source: 'the rules in functions/api/check-signals.js, enforced by tools/validate-signals.mjs' };

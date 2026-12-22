@@ -2186,9 +2186,11 @@ function _runMonteCarlo(entry, slDist, tp1Dist, tp2Dist, tp3Dist, atrV, directio
   // pessimistic, computed from the engine's own data, is worse than no number:
   // it looks authoritative and describes a different trade.
   //
-  // This now runs the v442 ladder as written — thirds banked at each target,
-  // stop to entry after TP1, stop to TP1 after TP2 — so the expectancy it
-  // reports is the expectancy of the plan on the card.
+  // This runs the ladder the record is graded by (shared/walk.mjs): thirds
+  // banked at each target, stop to entry after TP1, and nothing more. Until
+  // 22 Dec 2026 it also moved the stop to TP1 after TP2, which the grader never
+  // does, so the modelled figure described a slightly better trade than the
+  // one every result on the page is scored on.
   if (!isFinite(entry) || !isFinite(atrV) || atrV <= 0 || !(slDist > 0)) return null;
   const RUNS = 1000;
   const MAX_BARS = 48;                 // ~2 days on 1H bars
@@ -2224,9 +2226,9 @@ function _runMonteCarlo(entry, slDist, tp1Dist, tp2Dist, tp3Dist, atrV, directio
       // Stop first — the conservative ordering when both could trigger.
       if (buy ? px <= stop : px >= stop) {
         // Remaining size exits at the stop: -1R if it never moved, otherwise
-        // at entry (0R) or TP1, per the protocol.
+        // at entry (0R), as the grader does.
         const remaining = 1 - W.slice(0, reached).reduce((a, c) => a + c, 0);
-        const exitR = reached === 0 ? -1 : (reached === 1 ? 0 : rOf[0]);
+        const exitR = reached === 0 ? -1 : 0;
         sumR += banked + remaining * exitR;
         if (reached === 0) hitSl++;
         done = true;
@@ -2238,7 +2240,7 @@ function _runMonteCarlo(entry, slDist, tp1Dist, tp2Dist, tp3Dist, atrV, directio
         banked += W[reached] * rOf[reached];
         reached++;
         if (reached === 1) { hitTp1++; stop = entry; }                       // breakeven
-        else if (reached === 2) { hitTp2++; stop = lv[0]; }                  // to TP1
+        else if (reached === 2) { hitTp2++; }                                // stop stays at entry
         else { hitTp3++; }
       }
       if (reached === 3) { sumR += banked; done = true; }
@@ -2260,7 +2262,7 @@ function _runMonteCarlo(entry, slDist, tp1Dist, tp2Dist, tp3Dist, atrV, directio
     hitTp1Pct: pct(hitTp1), hitTp2Pct: pct(hitTp2), hitTp3Pct: pct(hitTp3),
     hitSlPct: pct(hitSl), undecidedPct: pct(undecided),
     winProbability: pct(hitTp1),
-    models: 'v442 managed ladder — thirds at each target, stop to entry after TP1, to TP1 after TP2',
+    models: 'the graded ladder — thirds at each target, stop to entry after TP1, nothing more',
   };
 }
 // v447 — exported so tools/generate-signals.mjs can run the REAL engine

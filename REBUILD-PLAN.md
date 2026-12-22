@@ -64,10 +64,10 @@ checker). The study estimated the full rebuild in **months**, not days. The foun
 ## Stage 4 — Honest grading, Quorum's way
 
 - [ ] Stop checked before targets within a bar; spread and swap charged; hand closes stamped. One record.
-- [ ] Four places describe the stop rule differently. The card: stop to entry at TP2, stop to TP1 at TP3. The knowledge page: to entry at TP2. The engine text: to entry after TP1, to TP1 after TP2. The record: to entry after TP1, nothing more. Choose one, test it, use it everywhere.
+- [x] Four places described the stop rule differently (card, Research answer, calculator, the engine's simulated outcome). **22 Dec:** all four now describe what the record does: stop to entry after TP1, nothing more. A test fails if any of them says TP1 again or if the grader changes.
 - [ ] The part-hour in which a signal fires is not looked at by the grader, so a stop hit inside it is missed.
 - [ ] Rows graded before 20 Dec have `resolvedAt` = when the job noticed. Later rows have the time the market ended them (`gradedAt` is when it was noticed).
-- [ ] The grading must use the same ladder the card and calculator describe (FS: stop to entry after TP1, stop to TP1 after TP2. Quorum moves the stop to entry after TP1 for shorts only, so do not copy Quorum's rule blindly).
+- [x] The grading and the descriptions use one ladder. **22 Dec:** the descriptions were changed to match the grader, not the other way round, so the 2,486-row record keeps its meaning.
 - [ ] The labels follow Quorum's rule: WIN only when all three targets are hit, PART WIN for 1 or 2, then loss, break-even, and closed by hand, ran out of time, replaced or closed early, each with its R.
 - [ ] **Owner decision:** freeze the 2,213-row ledger as a dated archive and start the new record from the rebuild, or carry the old rows on.
 

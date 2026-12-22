@@ -151,17 +151,22 @@ t('published record does not claim an unproven edge', () => {
    episode count, 59). It also led with the per-signal figure alone, which is
    the inflated one: per signal this book reads +0.074R, collapsed to episodes
    it reads -0.045R. Those disagree in sign. ──────────────────────────────── */
-t('record panel reads the episode count, not the per-signal count', () => {
-  const js = readFileSync('v2/base.js', 'utf8');
-  if (/collapsed\s*=\s*num\(b\.headline/.test(js)) return 'collapsed count is read from headline — that is the raw per-signal number';
-  if (!/collapsed\s*=\s*num\(b\.totalSamples\)/.test(js)) return 'collapsed count is not read from b.totalSamples';
+// The "Honest record" panel was removed on 22 Dec 2026 (it repeated the
+// Ledger's numbers from a smaller book). The same three measures are given by
+// the Research answer, and the Results tab leads with one move counted once.
+t('the record reads the episode count, not the per-signal count', () => {
+  const kb = readFileSync('v2/knowledge.js', 'utf8');
+  if (/col\s*=\s*kbNum\(b\.headline/.test(kb)) return 'the collapsed count is read from headline — that is the raw per-signal number';
+  if (!/col\s*=\s*kbNum\(b\.totalSamples\)/.test(kb)) return 'the collapsed count is not read from b.totalSamples';
   return true;
 });
 
-t('record panel shows the episode measure, not only the per-signal one', () => {
+t('the record shows the per-move measure, not only the per-signal one', () => {
+  const kb = readFileSync('v2/knowledge.js', 'utf8');
+  if (!/episodeAverage/.test(kb) || !/firstOfEpisode/.test(kb)) return 'the Research answer no longer gives the per-move measures';
   const js = readFileSync('v2/base.js', 'utf8');
-  if (!/episodeAverage/.test(js)) return 'the episode-collapsed measure is not rendered at all';
-  if (!/firstOfEpisode/.test(js)) return 'the first-of-episode measure is not rendered';
+  if (!/Average per real move[\s\S]{0,300}ep\.avgR/.test(js)) return 'the Results tab does not show the average per real move';
+  if (!/\['months', renderMonths\]/.test(js)) return 'the month-by-month view is not drawn';
   return true;
 });
 
@@ -415,9 +420,11 @@ t('the app icon set is complete, including a separate maskable', () => {
    "open market" matched expand's 'open' alias, "show me the ledger" matched
    only's 'show', and "signals" was being stripped as filler. ───────────── */
 t('tabs: pane words route to the pane, not to a filter', () => {
-  const want = { 'ledger': 'ledger', 'market': 'market', 'tested': 'tested', 'signals': 'signals',
-                 'open market': 'market', 'go to tested': 'tested', 'show me the ledger': 'ledger',
-                 'record': 'ledger', 'view trials': 'tested' };
+  // Six tabs became four on 22 Dec 2026; the old words still reach the tab that holds them.
+  const want = { 'ledger': 'results', 'market': 'research', 'tested': 'research', 'signals': 'signals',
+                 'open market': 'research', 'go to tested': 'research', 'show me the ledger': 'results',
+                 'record': 'results', 'view trials': 'research', 'open results': 'results', 'go to research': 'research',
+                 'history': 'results' };
   for (const [order, pane] of Object.entries(want)) {
     const cfg = { ...FS.DEFAULTS };
     const r = FS.run(order, cfg);
@@ -1540,8 +1547,8 @@ t('the record Research quotes is the same book the tabs count', () => {
   // the answer must use the same book the tabs do and explain the other number.
   if (!/S\.ledger/.test(block)) return 'the status answer does not read the ledger the tabs count';
   if (!/history/.test(block)) return 'the status answer does not count the ledger history';
-  if (!/tab-n-history[\s\S]{0,120}history\.length/.test(base))
-    return 'the History tab no longer counts ledger.history — the status answer would now disagree with it';
+  if (!/tab-n-results[\s\S]{0,120}history\.length/.test(base))
+    return 'the Results tab no longer counts ledger.history — the status answer would now disagree with it';
   // If both numbers appear, the difference must be explained, not left hanging.
   // The explanation has to sit WITH the smaller number, not merely somewhere in
   // the answer — the fallback branch happens to contain the same words, which
@@ -1920,7 +1927,7 @@ t('every history row renderer actually runs, on every branch', () => {
   // And one the watcher does not know about at all, which must degrade, not throw.
   if (template) rows.push({ ...template, status: 'some-future-status', resultR: null, _synthetic: true });
 
-  for (const name of ['histRow', 'myRow', 'historyRow', 'historyBody']) {
+  for (const name of ['myRow', 'historyRow', 'historyBody']) {
     const body = lift(name);
     if (!body) return `${name} could not be lifted from v2/base.js`;
     let fn;
@@ -2781,6 +2788,93 @@ t('the Research answer says which numbers could be luck, from the numbers', () =
   if (!/^Every interval above includes zero/.test(all0)) return 'control failed: when all include zero it does not say so';
   if (/^Every interval/.test(mixed)) return 'it says every interval includes zero when one does not';
   if (!/collapsed to episodes includes zero/.test(mixed) || !/too narrow/.test(mixed)) return `a mixed result reads "${mixed}"`;
+  return true;
+});
+
+t('the month-by-month view tells won, lost and luck apart, one move counted once', () => {
+  const src = V2();
+  const f = new Function(`${['histKey', 'moveIndex', 'monthStats'].map((n) => liftFrom(src, n)).join('\n')}; return monthStats;`)();
+  const H = 3600000, at = (d, h = 0) => new Date(Date.parse(d) + h * H).toISOString();
+  const rows = [];
+  // October: 40 separate moves (a day apart), all small losers -> lost.
+  for (let i = 0; i < 40; i++) rows.push({ pair: 'EUR/USD', direction: 'BUY', firedAt: at('2026-10-01T00:00:00Z', i * 18), resultR: -0.5 + (i % 2) * 0.1 });
+  // November: 40 moves that win -> won. Each published 3 times within 12 h: must count once.
+  for (let i = 0; i < 40; i++) for (let k = 0; k < 3; k++) rows.push({ pair: 'GBP/USD', direction: 'SELL', firedAt: at('2026-11-01T00:00:00Z', i * 18 + k * 2), resultR: 0.6 + (i % 2) * 0.1 });
+  // December: 40 coin flips -> could be luck. Plus one still open, which counts for nothing.
+  for (let i = 0; i < 40; i++) rows.push({ pair: 'USD/JPY', direction: 'BUY', firedAt: at('2026-12-01T00:00:00Z', i * 13), resultR: i % 2 ? 1.2 : -1 });
+  rows.push({ pair: 'XAU/USD', direction: 'SELL', firedAt: at('2026-12-21T00:00:00Z'), resultR: null, status: 'open' });
+  const st = f(rows, Date.parse('2026-12-22T12:00:00Z'));
+  const m = Object.fromEntries(st.months.map((x) => [x.month, x]));
+  if (!m['2026-10'] || m['2026-10'].call !== 'lost') return `a month of steady losses reads "${m['2026-10'] && m['2026-10'].call}"`;
+  if (!m['2026-11'] || m['2026-11'].n !== 40) return `November counted ${m['2026-11'] && m['2026-11'].n} trades: repeats of one move were counted separately`;
+  if (m['2026-11'].call !== 'won') return 'a month of steady wins is not called won';
+  if (m['2026-12'].call !== 'luck') return `coin flips read "${m['2026-12'].call}" instead of "could be luck"`;
+  if (st.overall.n !== 120) return `overall counts ${st.overall.n} trades, not 120`;
+  // From 22 Nov 12:00: the 40 December moves and the last 11 November ones.
+  if (!st.last30 || st.last30.n !== 51) return `the last 30 days counted ${st.last30 && st.last30.n} trades, not 51`;
+  // And it is drawn, in words, on the page.
+  const r = liftFrom(src, 'renderMonths');
+  if (!/could be luck/.test(r) || !/Last 30 days/.test(r) || !/Before spread and fees/.test(r)) return 'the month view does not say luck, the last 30 days, or that costs are not taken off';
+  return true;
+});
+
+t('the modelled outcome simulates the ladder the record is graded by', () => {
+  const eng = readFileSync('functions/api/check-signals.js', 'utf8');
+  const body = liftFrom(eng, '_runMonteCarlo');
+  if (!body) return '_runMonteCarlo could not be lifted';
+  // The grader: stop to entry after TP1, and nothing more.
+  const walk = readFileSync('shared/walk.mjs', 'utf8');
+  if (!/if \(tp === 1\) stop = s\.entry;/.test(walk) || /tp === 2\)[^\n]*stop =/.test(walk)) return 'the grader no longer moves the stop to entry after TP1 only: re-check every description';
+  // Run it on one fixed path, repeated for every run: up through TP1, up through
+  // TP2, back down through entry. Two thirds are banked (1.2R and 2.0R a third
+  // each = +1.07R) and the last third leaves at entry (0R): +1.07R in all.
+  // Moving the stop to TP1 after TP2 would pay the last third 1.2R: +1.47R.
+  // gauss() is Box-Muller; u = exp(-z²/2) with v ≈ 0 gives +z, v = .5 gives -z.
+  const seq = [];
+  for (const z of [1.3, 1.0, -1.0, -1.5]) seq.push(Math.exp(-(z * z) / 2), z < 0 ? 0.5 : 1e-12);
+  let i = 0; const M = Object.create(Math); M.random = () => seq[i++ % seq.length];
+  const f = new Function('Math', `${body}; return _runMonteCarlo;`)(M);
+  // entry 1.000, stop .990 (1R = .010), TP1 1.012, TP2 1.020, TP3 1.035; sigma = atr × .85 = .010
+  const out = f(1.0, 0.01, 0.012, 0.02, 0.035, 0.01 / 0.85, 'BUY', null);
+  if (!out) return 'the simulation returned nothing';
+  if (Math.abs(out.expectedR - 1.07) > 0.011) return `a path that reached TP2 and fell back to entry modelled ${out.expectedR}R, not +1.07R${Math.abs(out.expectedR - 1.47) < 0.02 ? ' (the stop was moved to TP1)' : ''}`;
+  if (out.hitTp2Pct !== 100 || out.hitTp3Pct !== 0) return `the fixed path was not followed (TP2 ${out.hitTp2Pct}%, TP3 ${out.hitTp3Pct}%)`;
+  if (/TP1 after TP2/.test(out.models)) return 'the simulation still describes itself as moving the stop to TP1';
+  return true;
+});
+
+t('a phone that remembers an old tab opens the tab that now holds it', () => {
+  const src = V2();
+  const decl = (name) => { const m = src.match(new RegExp(`const ${name} = [^;]+;`)); return m ? m[0] : ''; };
+  if (!decl('PANES') || !decl('OLD_TAB')) return 'PANES or OLD_TAB is missing';
+  const mk = (attr, v) => ({ dataset: { [attr]: v }, cls: new Set(), classList: { toggle(c, on) { on ? this.o.cls.add(c) : this.o.cls.delete(c); } }, setAttribute() {} });
+  const html = readFileSync('v2/index.html', 'utf8');
+  const tabs = [...html.matchAll(/data-tab="([a-z]+)"/g)].map((m) => m[1]);
+  const panes = [...html.matchAll(/data-pane="([a-z]+)"/g)].map((m) => m[1]);
+  if (tabs.join() !== panes.join()) return `the tabs (${tabs}) and the panes (${panes}) do not match`;
+  const P = panes.map((v) => { const o = mk('pane', v); o.classList.o = o; return o; });
+  const T = tabs.map((v) => { const o = mk('tab', v); o.classList.o = o; return o; });
+  const document = { querySelectorAll: (q) => (q === '.pane' ? P : T) };
+  const run = new Function('document', 'S', `${decl('PANES')}\n${decl('OLD_TAB')}\n${liftFrom(src, 'applyTab')}; applyTab();`);
+  const opened = (tab) => { run(document, { cfg: { tab } }); const on = P.filter((p) => p.cls.has('on')); return on.length === 1 ? on[0].dataset.pane : `${on.length} panes`; };
+  for (const [old, now] of [['history', 'results'], ['ledger', 'results'], ['market', 'research'], ['tested', 'research'],
+                            ['results', 'results'], ['calc', 'calc'], ['nonsense', 'signals'], [undefined, 'signals']])
+    if (opened(old) !== now) return `a saved tab "${old}" opened ${opened(old)}, not ${now}`;
+  return true;
+});
+
+t('the front of a card is plain: what to do, what it costs, and Details for the rest', () => {
+  const src = V2(), c = liftFrom(src, 'card'), g = liftFrom(src, 'glanceLine');
+  for (const gone of ['offline engine', 'full run ${', 'TP1 ${esc(r1.toFixed(2))}R</span>', 'The full working'])
+    if (c.includes(gone)) return `the front of the card still carries "${gone}"`;
+  if (!/<summary>Details<\/summary>/.test(c)) return 'there is no Details fold';
+  if (!/This score has not predicted results/.test(c)) return 'the chart score is shown without saying it does not predict results';
+  if (/Chart structure scored/.test(c)) return 'the bare chart score is back';
+  if (!/still in time/.test(g) || !/the move has gone/.test(g)) return 'the timing label does not say what it means in words';
+  // The card describes the rule the record grades by: entry after TP1, nothing more.
+  if (/stop to TP1|moved to TP1|stop moves to TP1/.test(c + readFileSync('v2/knowledge.js', 'utf8') + readFileSync('v2/calc.js', 'utf8')))
+    return 'a page still says the stop moves to TP1, which the record does not do';
+  if (!/take a third off, move the stop to entry/.test(c)) return 'the card does not state the rule the record uses';
   return true;
 });
 

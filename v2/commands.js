@@ -282,15 +282,14 @@ const FS_COMMANDS = [
   },
   {
     name: 'tab', aliases: ['open', 'go', 'view', 'switch'],
-    help: 'ledger · market · tested · signals — switch pane',
+    help: 'results · research · calculator · signals — switch tab',
     run(cfg, rest, matched) {
       // "ledger" on its own is both the verb and the target.
       const all = ((rest || '') + ' ' + (matched || '')).toLowerCase();
-      const want = /history|past|won|lost/.test(all) ? 'history'
-                 : /ledger|record|result/.test(all) ? 'ledger'
-                 : /market|voice|context|condition/.test(all) ? 'market'
+      // Six tabs became four on 22 Dec 2026; the old words still work.
+      const want = /history|past|won|lost|ledger|record|result|month/.test(all) ? 'results'
+                 : /market|voice|context|condition|research|test|trial|strateg|search/.test(all) ? 'research'
                  : /calc|maths|math|money/.test(all) ? 'calc'
-                 : /test|trial|strateg|search/.test(all) ? 'tested'
                  : /signal|setup|live|trade/.test(all) ? 'signals' : null;
       if (!want) return null;
       cfg.tab = want;

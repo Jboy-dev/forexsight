@@ -233,6 +233,7 @@ function renderCards() {
 
   document.body.dataset.density = cfg.density || 'normal';
 
+  const sumBox = el('sig-sum'); if (sumBox) sumBox.innerHTML = '';
   if (!all.length) {
     box.innerHTML = `<div class="empty"><strong>No setups published right now</strong>
       ${feed ? `The feed is live and ${esc(ago(feed.ts))}; it simply contains nothing that passed. An empty feed is a result, not a fault.` : 'The feed could not be read from either source.'}</div>`;
@@ -273,6 +274,13 @@ function renderCards() {
   S.openFolds = open;
 
   box.innerHTML = sigs.map(card).join('');
+  const sum = el('sig-sum');
+  if (sum) {
+    const unproven = sigs.filter((x) => !proofOf(x).proven).length;
+    sum.innerHTML = `<b>${esc(sigs.length)} trade idea${sigs.length === 1 ? '' : 's'}.</b> `
+      + (unproven === sigs.length ? 'None is proven, so treat them as practice. Results so far are on the Results tab.'
+        : `${esc(sigs.length - unproven)} come${sigs.length - unproven === 1 ? 's' : ''} from a tested strategy; ${esc(unproven)} ${unproven === 1 ? 'does' : 'do'} not.`);
+  }
   box.querySelectorAll('details[data-fold]').forEach((d) => { if (open.has(d.dataset.fold)) d.open = true; });
   // Remember it the moment it is toggled, not at the next render, because the
   // card may be re-rendered by an event the toggle itself triggered.
@@ -315,10 +323,11 @@ function proofOf(s) {
   const proven = !!(act && act.name && from != null && String(from) === String(act.name));
   const tried = a && a.source ? num(a.source.hypotheses) : null;
   const why = !a ? 'The strategy test result did not load, so this is treated as unproven.'
-    : !act ? `No strategy has passed testing${tried ? ` (0 of ${tried} tried)` : ''}. This is a setup the engine found, not a tested edge.`
+    : !act ? `Practice only. Nothing shows it wins.`
     : proven ? `From ${act.name}, which passed the sealed test.`
     : `Not from the tested strategy (${act.name}), so it carries none of that test's evidence.`;
-  return { proven, active: act || null, known: !!a, tried, why };
+  const more = !a ? why : !act ? `No strategy has passed testing yet${tried ? ` (0 of ${tried} tried)` : ''}. The engine found this setup; nothing shows that setups like it win.` : why;
+  return { proven, active: act || null, known: !!a, tried, why, more };
 }
 
 function card(s) {
@@ -362,19 +371,23 @@ function card(s) {
     const n = es && es.signalsFired;
     chips.push(`<span class="chip" title="${n ? `Measured on ${n.toLocaleString()} signals: this score does not predict the outcome` : 'the engine\'s internal score'}">conf ${esc(conf)} <i style="font-style:normal;opacity:.6">· not predictive</i></span>`);
   }
-  if (regime.label) chips.push(`<span class="chip">${esc(regime.label)}</span>`);
-  if (perfect != null) chips.push(`<span class="chip ${perfect > 1 ? 'ok' : 'bad'}">full run ${esc(sign(perfect) + perfect.toFixed(2))}R</span>`);
-  if (r1 != null) chips.push(`<span class="chip ${r1 > 1 ? 'ok' : 'bad'}">TP1 ${esc(r1.toFixed(2))}R</span>`);
-  if (news.verdict === 'warn') chips.push(`<span class="chip warn">news nearby</span>`);
-  if (news.verdict === 'uncovered') chips.push(`<span class="chip warn">news unverified</span>`);
-  if (news.verdict === 'unknown') chips.push(`<span class="chip warn">news unchecked</span>`);
-  if (weak) chips.push(`<span class="chip bad">weak</span>`);
-  if (pick(s, 'generatedOffline') === true) chips.push(`<span class="chip info">offline engine</span>`);
+  // Only warnings stay on the front of the card: things that change whether
+  // you would take it. Market state and ladder arithmetic are in Details. Until
+  // 22 Dec the front also carried the market state, the full-run and TP1
+  // arithmetic and the engine's name, which the owner found impossible to read.
+  if (news.verdict === 'warn') chips.push(`<span class="chip warn">news due soon</span>`);
+  if (news.verdict === 'uncovered') chips.push(`<span class="chip warn">news not checked far enough ahead</span>`);
+  if (news.verdict === 'unknown') chips.push(`<span class="chip warn">news not checked</span>`);
+  if (weak) chips.push(`<span class="chip bad">weak setup</span>`);
 
   // The honest "why". Only claims the feed actually supports.
   const why = [];
-  if (chart.score != null) why.push(`Chart structure scored ${chart.score}/100.`);
-  if (regime.label) why.push(`Regime reads ${String(regime.label).toLowerCase()}${regime.adx != null ? ` (ADX ${regime.adx})` : ''}.`);
+  if (chart.score != null) {
+    // Shown, because it is what the engine thought, but never bare: measured on
+    // the engine's own replay it does not separate winners from losers.
+    const es = S.engineSealedTest, n = es && es.signalsFired;
+    why.push(`Chart score ${chart.score}/100. This score has not predicted results${n ? ` (checked on ${Number(n).toLocaleString('en-GB')} signals)` : ''}, so do not use it to choose between setups.`);
+  }
   const brainNote = pick(s, 'brainNote');
   if (brainNote) why.push(String(brainNote));
   else if (num(pick(s, 'eliteBrainWR')) != null) why.push(`Measured win rate for this combination: ${Math.round(num(pick(s, 'eliteBrainWR')) * 100)}%.`);
@@ -396,7 +409,7 @@ function card(s) {
     <div class="c-head c-chart" role="button" tabindex="0" title="Open the chart for this setup">
       <div>
         <div class="c-pair">${esc(pair)}</div>
-        <div class="c-sub">${esc(pick(s, 'detectedAt') ? ago(Date.parse(pick(s, 'detectedAt'))) : 'time unknown')}${barAge != null ? ` · bar ${esc(barAge)}m old` : ''}</div>
+        <div class="c-sub">${esc(pick(s, 'detectedAt') ? 'posted ' + ago(Date.parse(pick(s, 'detectedAt'))) : 'time unknown')}${barAge != null && barAge > 90 ? ` · prices ${esc(Math.round(barAge / 60))}h old` : ''}</div>
       </div>
       <span class="c-dir ${buy ? 'buy' : 'sell'}">${esc(dir || '?')}</span>
       <span class="c-chart-i" aria-hidden="true">chart</span>
@@ -411,24 +424,27 @@ function card(s) {
       ${lvl('TP3', tp3, r3, 'tp')}
     </div>
     <div class="c-body">
-      ${proof.proven ? '' : `<div class="c-proof" title="${esc(proof.why)}"><b>UNPROVEN</b><span>${esc(proof.why)}</span></div>`}
-      <div class="chips">${chips.join('')}</div>
-      <div class="c-why">${esc(why[0] || '')}</div>
+      ${proof.proven ? '' : `<div class="c-proof" title="${esc(proof.more)}"><b>UNPROVEN</b><span>${esc(proof.why)}</span></div>`}
+      ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
       ${glanceLine(s)}
 
       <details class="fold" data-fold="${esc(sigKey(s))}|more" ${S.cfg && S.cfg.expand ? "open" : ""}>
-        <summary>The full working</summary>
+        <summary>Details</summary>
         <div class="fold-in">
-          ${why.length > 1 ? `<p class="c-why" style="margin-bottom:12px">${esc(why.slice(1).join(' '))}</p>` : ''}
+          <p class="c-why" style="margin-bottom:12px"><b>R</b> is what you risk: 1R is the loss if the stop is hit. A target at 2R pays twice what you risk.</p>
+          ${why.length ? `<p class="c-why" style="margin-bottom:12px">${esc(why.join(' '))}</p>` : ''}
+          ${!proof.proven ? `<p class="c-why" style="margin-bottom:12px">${esc(proof.more)}</p>` : ''}
+          ${regime.label ? `<p class="c-why" style="margin-bottom:12px">Market state: ${esc(String(regime.label).toLowerCase())}${regime.adx != null ? ` (trend strength ${esc(regime.adx)})` : ''}.</p>` : ''}
 
-          <div class="sub-k">The whole ladder and what it pays</div>
+          <div class="sub-k">How the trade is managed</div>
           <dl class="kv">
-            <dt>TP1</dt><dd>${cp(tp1, 'TP1', pair)} · ${r1 != null ? esc(r1.toFixed(2)) + 'R' : '—'} · bank a third</dd>
-            <dt>TP2</dt><dd>${cp(tp2, 'TP2', pair)} · ${r2v != null ? esc(r2v.toFixed(2)) + 'R' : '—'} · bank a third, stop to entry</dd>
-            <dt>TP3</dt><dd>${cp(tp3, 'TP3', pair)} · ${r3 != null ? esc(r3.toFixed(2)) + 'R' : '—'} · final third, stop to TP1</dd>
+            <dt>TP1</dt><dd>${cp(tp1, 'TP1', pair)} · ${r1 != null ? esc(r1.toFixed(2)) + 'R' : '—'} · take a third off, move the stop to entry</dd>
+            <dt>TP2</dt><dd>${cp(tp2, 'TP2', pair)} · ${r2v != null ? esc(r2v.toFixed(2)) + 'R' : '—'} · take another third off</dd>
+            <dt>TP3</dt><dd>${cp(tp3, 'TP3', pair)} · ${r3 != null ? esc(r3.toFixed(2)) + 'R' : '—'} · close the last third</dd>
             <dt>Full run</dt><dd>${perfect != null ? esc(sign(perfect) + perfect.toFixed(3)) + 'R' : '—'}</dd>
             <dt>Full stop-out</dt><dd>&minus;1.000R</dd>
           </dl>
+          <p style="margin-top:9px">This is the rule every result on the Results tab is graded by. If it runs 10 days without finishing, it is closed where it stands.</p>
           <p style="margin-top:9px">${perfect != null && perfect > 1
             ? `A completed run pays ${esc(perfect.toFixed(2))}R against ${esc((1).toFixed(2))}R risked, so the geometry is the right way round. That is arithmetic about this ladder — not a claim about how often it completes.`
             : 'This ladder does not pay more than it risks on a full run. It should not have been published.'}</p>
@@ -456,75 +472,6 @@ function card(s) {
       </details>
     </div>
   </article>`;
-}
-
-/* ─────────────────────── the honest record ───────────────────────
-   The brain publishes three measures of the same book and they disagree in
-   sign: every published signal reads +0.074R, the same trades collapsed to 59
-   independent episodes read -0.045R. Quoting only the first is quoting the
-   inflated one, because republications of the same move are not independent
-   observations. All three are shown, with the episode figure given equal
-   weight, which is what the brain's own note asks for.
-   ---------------------------------------------------------------------- */
-function renderRecord() {
-  const b = S.learningBrain, box = el('record');
-  if (!b) { box.innerHTML = `<div class="rec-note">The record file could not be read, so no record is shown. A missing file is not a zero.</div>`; return; }
-
-  const m = b.measures || {};
-  const everySignal = m.everySignal || b.headline || b.overall || {};
-  const episode     = m.episodeAverage || null;
-  const firstOf     = m.firstOfEpisode || null;
-
-  const raw       = num(b.rawPublications);
-  const collapsed = num(b.totalSamples);          // episodes — NOT headline.samples
-  const factor    = num(b.inflationFactor);
-
-  const block = (label, d, note) => {
-    if (!d) return '';
-    const avg = num(d.avgR), n = num(d.samples), wr = num(d.winRate), ci = d.ci;
-    const spansZero = Array.isArray(ci) && ci[0] <= 0 && ci[1] >= 0;
-    return `<div class="rec-i" style="min-width:184px">
-      <div class="k">${esc(label)}</div>
-      <div class="v" style="color:${avg == null ? 'var(--text)' : avg > 0 ? 'var(--up)' : 'var(--down)'}">${avg == null ? '—' : esc(sign(avg) + avg.toFixed(3)) + 'R'}</div>
-      <div style="font:500 11px/1.5 var(--mono);color:var(--text-faint);margin-top:6px">
-        ${n == null ? '—' : esc(n)} samples${wr == null ? '' : ` · ${esc(Math.round(wr * 100))}% won`}<br>
-        ${Array.isArray(ci) ? esc(`[${sign(ci[0])}${ci[0]}, ${sign(ci[1])}${ci[1]}]`) : '—'}
-        ${spansZero ? '<br><span style="color:var(--warn)">spans zero</span>' : ''}
-      </div>
-      <div style="font-size:11.5px;color:var(--text-dim);margin-top:7px;line-height:1.45;max-width:210px">${esc(note)}</div>
-    </div>`;
-  };
-
-  const eAvg = num(episode && episode.avgR), sAvg = num(everySignal.avgR);
-  const disagree = (eAvg != null && sAvg != null && (eAvg > 0) !== (sAvg > 0));
-
-  box.innerHTML = `
-    <div class="rec-row" style="gap:30px">
-      ${block('Every published signal', everySignal, 'What taking every setup would have returned. Republications of one move are counted separately here.')}
-      ${block('Collapsed to episodes', episode, 'The same trades, with republications of a single move counted once. This is the independent unit.')}
-      ${block('First of each episode', firstOf, 'Only the first publication of each move. Fewest samples, widest interval.')}
-    </div>
-    <div class="rec-note">
-      ${raw != null && collapsed != null
-        ? `${esc(raw)} publications collapse to ${esc(collapsed)} independent moves — a factor of ${esc(factor ?? r2(raw / collapsed))}. Counting the raw number as the sample size would overstate the evidence by that much. `
-        : ''}
-      ${disagree
-        ? `<strong style="color:var(--warn)">The first two measures disagree in sign.</strong> Per signal the book reads ${esc(sign(sAvg) + sAvg.toFixed(3))}R; collapsed to independent moves it reads ${esc(sign(eAvg) + eAvg.toFixed(3))}R. The second is the one that respects independence, so this book is not established as positive. `
-        : ''}
-      ${esc(b.verdict || '')}
-    </div>`;
-}
-
-/* ───────────── every signal, judged — collapsible rows ───────────── */
-function renderHist() {
-  const t = S.shadowTracker, box = el('hist');
-  const rows = (t && t.feed) || [];
-  if (!rows.length) {
-    box.innerHTML = `<div class="empty"><strong>No judged signals yet</strong>Resolved signals appear here with the result and the reason attached.</div>`;
-    return;
-  }
-  const sorted = [...rows].sort((a, b) => (Date.parse(b.firedAt) || 0) - (Date.parse(a.firedAt) || 0));
-  box.innerHTML = sorted.map(histRow).join('');
 }
 
 /* ─────────────── how did this signal end? — ONE answer ───────────────
@@ -591,52 +538,6 @@ function endedSentence(x, o, ended, dur) {
        : mfe != null ? ` It reached ${rs(mfe)}R before turning.` : '');
 }
 
-function histRow(x) {
-  const o = rowOutcome(x);
-  const R = o.R, st = o.status, open = o.key === 'open', cls = o.cls, label = o.label;
-  const mae = num(x.maeR), mfe = num(x.mfeR);
-
-  /* These two were USED below and never bound, so every resolved row threw
-     ReferenceError and the whole panel rendered "This panel failed to draw".
-     It was reachable the whole time — the seg sits in the Ledger tab — and the
-     test suite never called a renderer, so 119 tests passed over a panel that
-     had not drawn once.
-
-     The shadow-tracker feed carries firedAt and no end stamp at all, so both
-     resolve to null here and the `${ended ? ... : ''}` guards below print
-     nothing. That is the intended reading: absence is printed as absence. dur
-     is deliberately null rather than histDur(firedAt, undefined) — that form
-     measures to NOW, which for a trade that closed days ago would state a
-     duration it never ran for. */
-  const endedAt = x.resolvedAt || x.closedAt || null;
-  const ended = histTime(endedAt);
-  const dur = x.firedAt && endedAt ? histDur(x.firedAt, endedAt) : null;
-
-  return `<details class="hrow" ${S.cfg && S.cfg.expand ? "open" : ""}>
-    <summary>
-      <span class="h-caret">▸</span>
-      <span class="h-res ${cls}">${esc(label)}</span>
-      <span>
-        <span class="h-pair">${esc(x.pair || '—')}</span>
-        <span class="h-when"> ${esc(String(x.direction || '').toUpperCase())} · ${esc(x.firedAt ? ago(Date.parse(x.firedAt)) : '—')}</span>
-      </span>
-      <span class="h-r ${!o.graded ? '' : R > 0 ? 'pos' : 'neg'}">${rowR(o)}</span>
-    </summary>
-    <div class="h-body">
-      <dl class="kv">
-        <dt>Entry</dt><dd>${cp(x.entry, 'entry', x.pair)}</dd>
-        <dt>Stop</dt><dd>${cp(x.sl, 'stop', x.pair)}</dd>
-        <dt>TP1 / TP2 / TP3</dt><dd>${cp(x.tp1, 'TP1', x.pair)} · ${cp(x.tp2, 'TP2', x.pair)} · ${cp(x.tp3, 'TP3', x.pair)}</dd>
-        <dt>Furthest reached</dt><dd>${x.tpReached ? esc('TP' + x.tpReached) : 'no target reached'}</dd>
-        ${mfe != null ? `<dt>Best it went</dt><dd>${esc(sign(mfe) + mfe.toFixed(2))}R</dd>` : ''}
-        ${mae != null ? `<dt>Went against it</dt><dd>${esc(mae.toFixed(2))}R${mae > 0 ? ' at its worst' : ''}</dd>` : ''}
-        ${x.confidence != null ? `<dt>Confidence at entry</dt><dd>${esc(x.confidence)}</dd>` : ''}
-        ${x.strategies != null ? `<dt>Strategies agreeing</dt><dd>${esc(x.strategies)}</dd>` : ''}
-      </dl>
-      <p style="margin-top:10px">${endedSentence(x, o, ended, dur)}</p>
-    </div>
-  </details>`;
-}
 
 
 
@@ -999,9 +900,13 @@ function glanceLine(sig) {
     // given its plain name: the price is still near where it was published.
     const label = win.state === 'open' ? (proofOf(sig).proven ? 'ENTER' : 'NEAR ENTRY')
       : win.state === 'late' ? 'LATE' : 'TOO LATE';
-    bits.push(`<span class="g-ew ${esc(win.state)}">${esc(label)}`
-      + `<i>${win.rNow != null ? esc(win.rNow.toFixed(2)) + 'R to TP1' : 'past TP1'}</i></span>`);
+    // What the label means, not the arithmetic behind it (that is in Details).
+    const means = win.state === 'open' ? 'still in time' : win.state === 'late' ? 'less to gain now'
+      : win.rNow == null ? 'past TP1' : 'the move has gone';
+    bits.push(`<span class="g-ew ${esc(win.state)}">${esc(label)}<i>${esc(means)}</i></span>`);
   }
+  const C = window.FSCALC, cfg0 = S.cfg || {};
+  const perR = C && +cfg0.balance > 0 && +cfg0.riskPct > 0 ? +cfg0.balance * +cfg0.riskPct / 100 : null;
 
   if (entry != null && sl != null && Math.abs(entry - sl) > 0) {
     const live = livePrice(pick(sig, 'pair'));
@@ -1009,7 +914,8 @@ function glanceLine(sig) {
     if (live) {
       const runR = ((live.price - entry) * sgn) / Math.abs(entry - sl);
       const cls = runR > 0.02 ? 'up' : runR < -0.02 ? 'dn' : '';
-      bits.push(`<span class="g-run ${cls}">${esc(sign(runR) + runR.toFixed(2))}R<i>running</i></span>`);
+      const now = perR != null ? (runR < 0 ? '−' : runR > 0 ? '+' : '') + C.money(Math.abs(runR * perR), cfg0.currency).replace(/^[−-]/, '') : sign(runR) + runR.toFixed(2) + 'R';
+      bits.push(`<span class="g-run ${cls}">${esc(now)}<i>if you are in, now</i></span>`);
     } else {
       // Never imply a position that cannot be seen. The chart fetches the bars.
       bits.push('<span class="g-run">—<i>price not loaded</i></span>');
@@ -1027,7 +933,7 @@ function glanceLine(sig) {
     }, S.fxRates);
     if (r && r.rateKnown) {
       const M = (v) => window.FSCALC.money(v, r.currency);
-      bits.push(`<span class="g-win">${esc(M(r.best.money))}<i>to TP3</i></span>`);
+      bits.push(`<span class="g-win">${esc(M(r.best.money))}<i>if all 3 targets</i></span>`);
       bits.push(`<span class="g-lose">${esc(M(r.worst.money))}<i>if stopped</i></span>`);
     }
   }
@@ -1381,10 +1287,14 @@ function applySavedOrder() {
    mean re-rendering on every switch and would throw away the open/closed state
    of every <details> inside — which is the same mistake the old base made.
    ----------------------------------------------------------------------- */
-const PANES = ['signals', 'market', 'calc', 'history', 'ledger', 'tested'];
+const PANES = ['signals', 'results', 'calc', 'research'];
+// Six tabs became four on 22 Dec 2026. A phone that remembers an old tab opens
+// the one that now holds it.
+const OLD_TAB = { history: 'results', ledger: 'results', market: 'research', tested: 'research' };
 
 function applyTab() {
-  const want = PANES.includes(S.cfg && S.cfg.tab) ? S.cfg.tab : 'signals';
+  const asked = S.cfg && (OLD_TAB[S.cfg.tab] || S.cfg.tab);
+  const want = PANES.includes(asked) ? asked : 'signals';
   for (const p of document.querySelectorAll('.pane')) {
     p.classList.toggle('on', p.dataset.pane === want);
   }
@@ -1416,9 +1326,7 @@ function renderTabCounts() {
   const shown = window.FS ? window.FS.apply(n, S.cfg || {}, READ).length : n.length;
   const a = el('tab-n-signals'); if (a) a.textContent = shown ? String(shown) : '';
   const L = S.ledger;
-  const b = el('tab-n-ledger');
-  if (b) b.textContent = L && L.coverage ? String(L.coverage.total) : '';
-  const h = el('tab-n-history');
+  const h = el('tab-n-results');
   if (h) h.textContent = L && Array.isArray(L.history) ? String(L.history.length) : '';
   applyTab();
 }
@@ -1831,6 +1739,66 @@ function historyBody(x) {
    one that printed "Positive and clear of zero" off the per-signal figure —
    cannot put that sentence back on the page. Same wording as
    tools/build-ledger.mjs; a test holds the two to the same answers. */
+/* ─────────────── how it has done, month by month ───────────────
+   The plainest true answer to "does it work". Each move is counted once (the
+   same rule as everywhere else), months are labelled won / lost / could be luck
+   from their own interval, and the last 30 days are said out loud. Until
+   22 Dec 2026 the page showed only all-time averages near zero, which hid that
+   October lost, November won and the last month lost.
+   ----------------------------------------------------------------- */
+function monthStats(rows, now) {
+  const mi = moveIndex(rows.filter((x) => typeof x.resultR === 'number' && isFinite(x.resultR)));
+  const moves = new Map();
+  for (const x of rows) {
+    if (typeof x.resultR !== 'number' || !isFinite(x.resultR)) continue;
+    const m = mi.get(histKey(x)); const id = m ? m.move : 'own:' + histKey(x);
+    const first = m && m.first ? m.first : x;
+    if (!moves.has(id)) moves.set(id, { at: Date.parse(first.firedAt), rs: [] });
+    moves.get(id).rs.push(x.resultR);
+  }
+  const all = [...moves.values()].filter((m) => isFinite(m.at)).map((m) => ({ at: m.at, r: m.rs.reduce((a, b) => a + b, 0) / m.rs.length }));
+  const judge = (v) => {
+    const n = v.length; if (!n) return null;
+    const avg = v.reduce((a, b) => a + b, 0) / n;
+    const sd = n > 1 ? Math.sqrt(v.reduce((a, b) => a + (b - avg) ** 2, 0) / (n - 1)) : 0;
+    const lo = avg - 1.96 * sd / Math.sqrt(n), hi = avg + 1.96 * sd / Math.sqrt(n);
+    return { n, avg, lo, hi, call: n < 20 ? 'too few' : lo > 0 ? 'won' : hi < 0 ? 'lost' : 'luck' };
+  };
+  const byMonth = new Map();
+  for (const m of all) { const k = new Date(m.at).toISOString().slice(0, 7); (byMonth.get(k) || byMonth.set(k, []).get(k)).push(m.r); }
+  const months = [...byMonth.keys()].sort().map((k) => ({ month: k, ...judge(byMonth.get(k)) }));
+  return { months, overall: judge(all.map((m) => m.r)), last30: judge(all.filter((m) => now - m.at <= 30 * 864e5).map((m) => m.r)), from: all.length ? Math.min(...all.map((m) => m.at)) : null };
+}
+
+function renderMonths() {
+  const box = el('months'); if (!box) return;
+  const L = S.ledger;
+  if (!L || !Array.isArray(L.history)) { box.innerHTML = `<div class="empty">The record could not be read, so nothing is shown. A missing file is not a zero.</div>`; return; }
+  const st = monthStats(L.history, Date.now()), o = st.overall, l30 = st.last30;
+  if (!o) { box.innerHTML = `<div class="empty">No signal has finished yet.</div>`; return; }
+  const cfg = S.cfg || {}, perR = +cfg.balance > 0 && +cfg.riskPct > 0 ? +cfg.balance * +cfg.riskPct / 100 : null;
+  const R = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}R`;
+  const word = { won: 'made money', lost: 'lost money', luck: 'could be luck', 'too few': 'too few trades to say' };
+  const colour = { won: 'var(--up)', lost: 'var(--down)', luck: 'var(--text-dim)', 'too few': 'var(--text-faint)' };
+  const top = Math.max(0.3, ...st.months.map((m) => Math.abs(m.avg)));
+  const name = (k) => new Date(k + '-15T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const overallSay = o.call === 'won' ? 'it has made money overall' : o.call === 'lost' ? 'it has lost money overall' : 'that is about break-even, and it could be luck';
+  box.innerHTML = `
+    <div class="mo-say">
+      <p><b>Since ${esc(new Date(st.from).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }))}: ${esc(o.n.toLocaleString('en-GB'))} trades, ${esc(R(o.avg))} each on average.</b> ${esc(overallSay[0].toUpperCase() + overallSay.slice(1))}.${perR != null ? ` At your risk of ${esc(window.FSCALC ? window.FSCALC.money(perR, cfg.currency) : perR.toFixed(2))} a trade, that is about ${esc(window.FSCALC ? window.FSCALC.money(o.avg * perR, cfg.currency) : (o.avg * perR).toFixed(2))} per trade.` : ''}</p>
+      ${l30 ? `<p><b>Last 30 days: ${esc(R(l30.avg))} each over ${esc(l30.n)} trades</b>, so it ${esc(l30.call === 'won' ? 'has been making money' : l30.call === 'lost' ? 'has been losing money' : l30.call === 'luck' ? 'has been about even (could be luck)' : 'has had too few trades to say')}.</p>` : ''}
+      <p class="mo-small">Before spread and fees, which the tests on the Research tab show would take most of any gain. One trade = one move: repeats of the same idea within 12 hours count once.</p>
+    </div>
+    <div class="mo-list">
+      ${st.months.map((m) => `<div class="mo-row">
+        <span class="mo-m">${esc(name(m.month))}</span>
+        <span class="mo-bar"><i class="${m.avg >= 0 ? 'up' : 'dn'}" style="width:${(Math.abs(m.avg) / top * 50).toFixed(1)}%;${m.avg >= 0 ? 'left:50%' : `right:50%`};background:${colour[m.call]}"></i></span>
+        <span class="mo-v" style="color:${colour[m.call]}">${esc(R(m.avg))}</span>
+        <span class="mo-n">${esc(m.n)} trades · ${esc(word[m.call])}</span>
+      </div>`).join('')}
+    </div>`;
+}
+
 function ledgerVerdict(o) {
   const ep = (o && o.episodes) || {}, r = (o && o.returns) || {};
   const eci = Array.isArray(ep.ci95) ? ep.ci95 : null;
@@ -1899,7 +1867,7 @@ function renderLedger() {
         <div class="tile-v" style="color:var(--text-dim)">${esc(sign(r.avgR) + r.avgR)}R</div>
         <div class="tile-n">${esc(ciStr)} · counts one move ${esc(ep.inflation)}x on average, so this interval is too narrow</div></div>
       ${(() => { const t = +(ep.avgR * ep.count).toFixed(1); return `<div class="tile"><div class="tile-k">Total, each move once</div>
-        <div class="tile-v" style="color:${t > 0 ? 'var(--up)' : 'var(--down)'}">${esc(sign(t) + t)}R</div>
+        <div class="tile-v" style="color:${epSpansZero ? 'var(--text)' : t > 0 ? 'var(--up)' : 'var(--down)'}">${esc(sign(t) + t)}R</div>
         <div class="tile-n">${esc(sign(r.totalR) + r.totalR)}R if every repeat is counted · avg win ${esc(sign(r.avgWin) + r.avgWin)}R · avg loss ${esc(r.avgLoss)}R</div></div>`; })()}
       <div class="tile"><div class="tile-k">Payoff ratio</div><div class="tile-v">${esc(r.payoff ?? '—')}</div>
         <div class="tile-n">winners are ${esc(r.payoff ?? '?')}x the size of losers</div></div>
@@ -1920,21 +1888,6 @@ function renderLedger() {
         ${tbl(L.byConfidence, 'by confidence band')}
         ${tbl(L.byRegime, 'by regime')}
         <p style="margin-top:10px">Each row is a slice of the same book. With ${esc(L.coverage.resolved)} resolved signals spread across this many slices, individual rows carry few trades — a pair showing a strong number on 12 trades is not evidence, and the intervals will tell you so.</p>
-      </div></details>
-
-    <details class="fold"><summary>Every recorded signal (${esc((L.recent || []).length)} most recent)</summary>
-      <div class="fold-in">
-        <div class="lg-head"><span>signal</span><span>fired</span><span>reached</span><span>result</span></div>
-        ${(L.recent || []).map(x => {
-          const rr = num(x.resultR);
-          const st = rr == null ? 'open' : rr > 0 ? 'win' : 'loss';
-          return `<div class="lg-row">
-            <span class="lg-p"><b>${esc(x.pair)}</b> ${esc(String(x.direction || '').toUpperCase())}${x.confidence != null ? ` <i>conf ${esc(x.confidence)}</i>` : ''}</span>
-            <span class="lg-t">${esc(x.firedAt ? ago(Date.parse(x.firedAt)) : '—')}</span>
-            <span class="lg-t">${x.tpReached ? 'TP' + esc(x.tpReached) : (rr == null ? 'running' : 'no target')}</span>
-            <span class="lg-r ${st}">${rr == null ? '—' : esc(sign(rr) + rr.toFixed(2)) + 'R'}</span>
-          </div>`;
-        }).join('')}
       </div></details>
 
     <p style="font-size:11.5px;color:var(--text-faint);margin-top:12px;line-height:1.6">
@@ -2429,7 +2382,7 @@ function renderCommand() {
     <form id="cmd-form" autocomplete="off">
       <span class="cmd-caret">&rsaquo;</span>
       <input id="cmd-input" type="text" spellcheck="false"
-             placeholder="tell it what to do — try: only gold · confidence 70 · hide weak · sort by r · help"
+             placeholder="Filter or ask — e.g. only gold, buy only, help"
              aria-label="Give the site an order">
       <button type="submit" class="cmd-go">Run</button>
     </form>
@@ -2710,18 +2663,17 @@ function renderChrome() {
 
   const stale = ts && (Date.now() - ts) / 60000 > STALE_MIN;
   el('meta').innerHTML = ts
-    ? `feed ${esc(ago(ts))}${stale ? ' <b class="meta-stale">stale</b>' : ''} · ${esc((feed.signals || []).length)} published${feed._src ? ` · ${esc(feed._src)}` : ''}`
-    : 'feed unreadable';
+    ? `updated ${esc(ago(ts))}${stale ? ' <b class="meta-stale">late</b>' : ''}`
+    : 'could not load';
   const eng = engineLine(ts, S.engine, Date.now());
   const engBox = document.getElementById('engine-line');
   if (engBox) engBox.innerHTML = `<span class="dot ${eng.state}"></span><span class="${eng.state === 'live' ? '' : eng.state === 'stale' ? 'meta-stale' : 'meta-dead'}">${esc(eng.text)}</span>`;
 
   el('foot').innerHTML = `
-    <p>This is <strong>base II</strong>, at <a href="/">forexsight.pages.dev</a>. It reads the same
-      published files as every older copy, so the numbers cannot disagree — only the presentation differs.</p>
-    <p style="margin-top:8px">Every figure here is read from <code>${esc(FILES.join('.json, '))}.json</code>.
-      Where a measurement does not exist, this page says so instead of printing a zero.
-      Nothing on this page is a promise about future results.</p>
+    <p><strong>How ForexSight works</strong></p>
+    <p style="margin-top:6px">A program on GitHub scans ${esc(feed && feed.scanned ? feed.scanned : 19)} markets (currencies, gold, silver, two US indices and crypto) every 15 to 30 minutes and posts the setups it finds. GitHub sometimes starts it late; the line above the cards says when it last ran.</p>
+    <p style="margin-top:6px">Every setup is recorded and graded against real prices: stop, targets, or closed after 10 days. Nothing is deleted. That record is the Results tab.</p>
+    <p style="margin-top:6px">No strategy has passed testing yet, so every idea is marked UNPROVEN. Results are before spread and fees. Nothing here is a promise about future results.</p>
     ${S.errors.length ? `<p style="margin-top:8px;color:var(--warn)">Could not read: ${esc(S.errors.join(', '))}. Those sections are blank rather than guessed.</p>` : ''}
     <p style="margin-top:8px">Rendered ${esc(new Date(S.at).toUTCString())}</p>`;
 }
@@ -2733,7 +2685,7 @@ function renderChrome() {
 function render() {
   const steps = [
     ['command', renderCommand], ['voice', renderVoice], ['context', renderContext], ['cards', renderCards],
-    ['record', renderRecord], ['ledger', renderLedger], ['history', renderHistory], ['calc', renderCalc], ['trials', renderTrials], ['hist', renderHist], ['chrome', renderChrome], ['tabs', renderTabCounts], ['order', applySavedOrder],
+    ['months', renderMonths], ['ledger', renderLedger], ['history', renderHistory], ['calc', renderCalc], ['trials', renderTrials], ['chrome', renderChrome], ['tabs', renderTabCounts], ['order', applySavedOrder],
   ];
   for (const [name, fn] of steps) {
     // One failing panel must not blank the page — the old base learned this the
