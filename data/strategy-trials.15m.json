@@ -1,9 +1,9 @@
 {
-  "ts": 1798041464954,
-  "isoTime": "2026-12-23T15:57:44.954Z",
+  "ts": 1798060216480,
+  "isoTime": "2026-12-23T21:10:16.480Z",
   "builtBy": "tools/strategy-trials.mjs",
   "instruments": 19,
-  "totalDailyBars": 97154,
+  "totalDailyBars": 97549,
   "hypotheses": 288,
   "bonferroniBarT": 3.75,
   "method": "daily bars, entry at next open, v442 managed ladder, costs charged, NON-OVERLAPPING trades, three-way split with the newest 25% opened once, random-entry null at matched trade count",
@@ -16,27 +16,39 @@
     },
     {
       "name": "momentum-60 × below-200 × SL4",
-      "n": 385,
-      "avgR": 0.149,
-      "t": 2.33
+      "n": 386,
+      "avgR": 0.1523,
+      "t": 2.38
     },
     {
       "name": "donchian-20 × below-200 × SL4",
-      "n": 365,
-      "avgR": 0.1116,
-      "t": 1.68
+      "n": 368,
+      "avgR": 0.1192,
+      "t": 1.81
     },
     {
       "name": "ma-cross-20-50 × none × SL3",
-      "n": 535,
-      "avgR": 0.0892,
-      "t": 1.65
+      "n": 541,
+      "avgR": 0.0918,
+      "t": 1.71
     },
     {
       "name": "ma-cross-20-50 × vol-high × SL1.5",
-      "n": 297,
-      "avgR": 0.107,
-      "t": 1.46
+      "n": 301,
+      "avgR": 0.1156,
+      "t": 1.59
+    },
+    {
+      "name": "ma-cross-20-50 × above-200 × SL3",
+      "n": 282,
+      "avgR": 0.1043,
+      "t": 1.37
+    },
+    {
+      "name": "rsi-trend × below-200 × SL4",
+      "n": 392,
+      "avgR": 0.0832,
+      "t": 1.32
     },
     {
       "name": "donchian-20 × none × SL4",
@@ -46,27 +58,15 @@
     },
     {
       "name": "donchian-20 × below-200 × SL3",
-      "n": 546,
-      "avgR": 0.0676,
-      "t": 1.28
+      "n": 548,
+      "avgR": 0.0686,
+      "t": 1.3
     },
     {
-      "name": "rsi-trend × below-200 × SL4",
-      "n": 391,
-      "avgR": 0.0798,
-      "t": 1.27
-    },
-    {
-      "name": "ma-cross-20-50 × above-200 × SL3",
-      "n": 277,
-      "avgR": 0.0954,
-      "t": 1.25
-    },
-    {
-      "name": "rsi-trend × expanding × SL4",
-      "n": 522,
-      "avgR": 0.0605,
-      "t": 1.13
+      "name": "ma-cross-20-50 × contracting × SL3",
+      "n": 367,
+      "avgR": 0.0758,
+      "t": 1.14
     }
   ],
   "survivors": [
@@ -78,35 +78,35 @@
         "t": 2.43
       },
       "validate": {
-        "n": 136,
-        "avgR": 0.2796,
-        "t": 2.42
+        "n": 134,
+        "avgR": 0.2992,
+        "t": 2.57
       }
     },
     {
       "name": "donchian-20 × below-200 × SL4",
       "train": {
-        "n": 365,
-        "avgR": 0.1116,
-        "t": 1.68
+        "n": 368,
+        "avgR": 0.1192,
+        "t": 1.81
       },
       "validate": {
         "n": 198,
-        "avgR": 0.317,
-        "t": 3.49
+        "avgR": 0.3328,
+        "t": 3.71
       }
     },
     {
       "name": "ma-cross-20-50 × none × SL3",
       "train": {
-        "n": 535,
-        "avgR": 0.0892,
-        "t": 1.65
+        "n": 541,
+        "avgR": 0.0918,
+        "t": 1.71
       },
       "validate": {
-        "n": 294,
-        "avgR": 0.1485,
-        "t": 1.98
+        "n": 293,
+        "avgR": 0.1456,
+        "t": 1.94
       }
     }
   ],
@@ -121,17 +121,17 @@
         "t": 2.43
       },
       "validate": {
-        "n": 136,
-        "avgR": 0.2796,
-        "t": 2.42
+        "n": 134,
+        "avgR": 0.2992,
+        "t": 2.57
       },
       "sealed": {
-        "n": 141,
-        "avgR": 0.0476,
-        "t": 0.48,
-        "nullP95": 0.1312,
-        "nullMean": -0.0494,
-        "nullP05": -0.2244,
+        "n": 140,
+        "avgR": 0.0441,
+        "t": 0.44,
+        "nullP95": 0.1169,
+        "nullMean": -0.0531,
+        "nullP05": -0.1937,
         "nullTrades": 133,
         "beatsNull": false,
         "clearsBar": false,
@@ -143,22 +143,22 @@
       "entry": "donchian-20",
       "filter": "below-200",
       "train": {
-        "n": 365,
-        "avgR": 0.1116,
-        "t": 1.68
+        "n": 368,
+        "avgR": 0.1192,
+        "t": 1.81
       },
       "validate": {
         "n": 198,
-        "avgR": 0.317,
-        "t": 3.49
+        "avgR": 0.3328,
+        "t": 3.71
       },
       "sealed": {
-        "n": 202,
-        "avgR": -0.0747,
-        "t": -0.89,
-        "nullP95": 0.0944,
-        "nullMean": -0.0524,
-        "nullP05": -0.1756,
+        "n": 205,
+        "avgR": -0.0763,
+        "t": -0.91,
+        "nullP95": 0.0749,
+        "nullMean": -0.0513,
+        "nullP05": -0.1814,
         "nullTrades": 209,
         "beatsNull": false,
         "clearsBar": false,
@@ -170,22 +170,22 @@
       "entry": "ma-cross-20-50",
       "filter": "none",
       "train": {
-        "n": 535,
-        "avgR": 0.0892,
-        "t": 1.65
+        "n": 541,
+        "avgR": 0.0918,
+        "t": 1.71
       },
       "validate": {
-        "n": 294,
-        "avgR": 0.1485,
-        "t": 1.98
+        "n": 293,
+        "avgR": 0.1456,
+        "t": 1.94
       },
       "sealed": {
-        "n": 279,
-        "avgR": 0.1231,
-        "t": 1.68,
-        "nullP95": 0.0784,
-        "nullMean": -0.0608,
-        "nullP05": -0.1833,
+        "n": 286,
+        "avgR": 0.1107,
+        "t": 1.54,
+        "nullP95": 0.0454,
+        "nullMean": -0.0664,
+        "nullP05": -0.1716,
         "nullTrades": 285,
         "beatsNull": true,
         "clearsBar": false,
