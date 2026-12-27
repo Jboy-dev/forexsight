@@ -1,13 +1,13 @@
 {
-  "ts": 1798338154494,
-  "isoTime": "2026-12-27T02:22:34.494Z",
+  "ts": 1798363070860,
+  "isoTime": "2026-12-27T09:17:50.860Z",
   "builtBy": "tools/per-chart-search.mjs",
   "chartsTested": 57,
   "combinations": 42,
   "hypotheses": 2394,
   "correctedBarT": 4.26,
   "backtestsRun": 2394,
-  "survivedTrainAndValidate": 55,
+  "survivedTrainAndValidate": 54,
   "passedSealed": 0,
   "passed": [],
   "top": [
@@ -48,7 +48,7 @@
       },
       "sealed": {
         "n": 120,
-        "avgR": 0.2184,
+        "avgR": 0.2182,
         "t": 1.84
       },
       "passes": false
@@ -69,7 +69,7 @@
       },
       "sealed": {
         "n": 110,
-        "avgR": 0.2165,
+        "avgR": 0.2163,
         "t": 1.74
       },
       "passes": false
@@ -153,7 +153,7 @@
       },
       "sealed": {
         "n": 110,
-        "avgR": 0.1961,
+        "avgR": 0.196,
         "t": 1.54
       },
       "passes": false
@@ -237,29 +237,8 @@
       },
       "sealed": {
         "n": 124,
-        "avgR": 0.1704,
+        "avgR": 0.1702,
         "t": 1.45
-      },
-      "passes": false
-    },
-    {
-      "pair": "XAG/USD",
-      "tf": "daily",
-      "combo": "momentum-120 × none",
-      "train": {
-        "n": 294,
-        "avgR": 0.1526,
-        "t": 1.96
-      },
-      "validate": {
-        "n": 164,
-        "avgR": 0.0685,
-        "t": 0.71
-      },
-      "sealed": {
-        "n": 166,
-        "avgR": 0.1435,
-        "t": 1.38
       },
       "passes": false
     },
@@ -280,6 +259,27 @@
       "sealed": {
         "n": 54,
         "avgR": 0.2322,
+        "t": 1.37
+      },
+      "passes": false
+    },
+    {
+      "pair": "XAG/USD",
+      "tf": "daily",
+      "combo": "momentum-120 × none",
+      "train": {
+        "n": 294,
+        "avgR": 0.1526,
+        "t": 1.96
+      },
+      "validate": {
+        "n": 164,
+        "avgR": 0.0685,
+        "t": 0.71
+      },
+      "sealed": {
+        "n": 166,
+        "avgR": 0.143,
         "t": 1.37
       },
       "passes": false
@@ -432,27 +432,6 @@
       "passes": false
     },
     {
-      "pair": "XAG/USD",
-      "tf": "daily",
-      "combo": "rsi-trend × none",
-      "train": {
-        "n": 209,
-        "avgR": 0.153,
-        "t": 1.66
-      },
-      "validate": {
-        "n": 101,
-        "avgR": 0.1079,
-        "t": 0.83
-      },
-      "sealed": {
-        "n": 111,
-        "avgR": 0.086,
-        "t": 0.73
-      },
-      "passes": false
-    },
-    {
       "pair": "US30",
       "tf": "daily",
       "combo": "momentum-120 × with-200",
@@ -469,6 +448,27 @@
       "sealed": {
         "n": 164,
         "avgR": 0.0708,
+        "t": 0.72
+      },
+      "passes": false
+    },
+    {
+      "pair": "XAG/USD",
+      "tf": "daily",
+      "combo": "rsi-trend × none",
+      "train": {
+        "n": 209,
+        "avgR": 0.153,
+        "t": 1.66
+      },
+      "validate": {
+        "n": 101,
+        "avgR": 0.1079,
+        "t": 0.83
+      },
+      "sealed": {
+        "n": 111,
+        "avgR": 0.0847,
         "t": 0.72
       },
       "passes": false
@@ -538,5 +538,5 @@
     }
   ],
   "method": "Each instrument and timeframe tested on its own. Entry at next open, v442 managed ladder, costs charged, stop checked before targets within a bar, non-overlapping trades, three-way split with the newest 25% opened once. The significance bar is corrected for EVERY hypothesis in the sweep, not per chart — correcting per chart would be the same mistake as not correcting, only better disguised.",
-  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 55 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
+  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 54 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
 }
