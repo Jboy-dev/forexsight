@@ -1,36 +1,36 @@
 {
-  "ts": 1798363256509,
-  "isoTime": "2026-12-27T09:20:56.509Z",
+  "ts": 1798388974008,
+  "isoTime": "2026-12-27T16:29:34.008Z",
   "builtBy": "tools/build-ledger.mjs",
   "coverage": {
-    "total": 2698,
-    "resolved": 2509,
+    "total": 2699,
+    "resolved": 2510,
     "open": 188,
     "from": "2026-09-17T11:59:29.472Z",
-    "to": "2026-12-27T09:16:25.974Z",
-    "archived": 2281,
+    "to": "2026-12-27T16:29:32.239Z",
+    "archived": 2282,
     "note": "Working book plus archive, deduplicated by key. The archive exists because the book used to delete everything beyond the newest 400 outright."
   },
   "winRates": {
     "byOutcome": {
       "wins": 1165,
-      "losses": 1344,
+      "losses": 1345,
       "rate": 46.4,
       "definition": "closed with a positive R, including setups that timed out while ahead"
     },
     "byTarget": {
       "hit": 1036,
-      "missed": 1473,
+      "missed": 1474,
       "rate": 41.3,
       "definition": "actually reached TP1 or beyond"
     },
     "note": "These differ because a setup can time out slightly positive without ever reaching a target. Both are shown; quoting only the higher one would overstate the hit rate."
   },
   "returns": {
-    "avgR": 0.041,
-    "totalR": 102.87,
+    "avgR": 0.0406,
+    "totalR": 101.87,
     "ci95": [
-      -0.005,
+      -0.006,
       0.087
     ],
     "stdDev": 1.187,
@@ -40,17 +40,17 @@
     "expectancy": 0.0403
   },
   "episodes": {
-    "count": 1184,
-    "avgR": -0.0059,
+    "count": 1185,
+    "avgR": -0.0067,
     "ci95": [
-      -0.071,
+      -0.072,
       0.059
     ],
     "inflation": 2.12,
     "note": "Republications of the same move collapsed to one observation. This is the independent unit."
   },
   "risk": {
-    "maxDrawdownR": 257.96,
+    "maxDrawdownR": 258.96,
     "longestWinStreak": 32,
     "longestLossStreak": 41,
     "peakR": 360.83
@@ -148,6 +148,19 @@
       ]
     },
     {
+      "key": "SOL/USD",
+      "n": 127,
+      "wins": 55,
+      "losses": 72,
+      "winRate": 43.3,
+      "avgR": 0.032,
+      "totalR": 4.01,
+      "ci": [
+        -0.194,
+        0.257
+      ]
+    },
+    {
       "key": "AUD/USD",
       "n": 126,
       "wins": 63,
@@ -158,19 +171,6 @@
       "ci": [
         0.023,
         0.481
-      ]
-    },
-    {
-      "key": "SOL/USD",
-      "n": 126,
-      "wins": 55,
-      "losses": 71,
-      "winRate": 43.7,
-      "avgR": 0.04,
-      "totalR": 5.01,
-      "ci": [
-        -0.187,
-        0.266
       ]
     },
     {
@@ -307,15 +307,15 @@
   "byDirection": [
     {
       "key": "SELL",
-      "n": 1703,
+      "n": 1704,
       "wins": 872,
-      "losses": 831,
+      "losses": 832,
       "winRate": 51.2,
       "avgR": 0.183,
-      "totalR": 312.49,
+      "totalR": 311.49,
       "ci": [
-        0.125,
-        0.242
+        0.124,
+        0.241
       ]
     },
     {
@@ -361,15 +361,15 @@
     },
     {
       "key": "under 60",
-      "n": 637,
+      "n": 638,
       "wins": 308,
-      "losses": 329,
-      "winRate": 48.4,
-      "avgR": 0.089,
-      "totalR": 56.81,
+      "losses": 330,
+      "winRate": 48.3,
+      "avgR": 0.087,
+      "totalR": 55.81,
       "ci": [
-        -0.005,
-        0.183
+        -0.007,
+        0.182
       ]
     },
     {
@@ -402,15 +402,15 @@
   "byRegime": [
     {
       "key": "MIXED",
-      "n": 1421,
+      "n": 1422,
       "wins": 658,
-      "losses": 763,
+      "losses": 764,
       "winRate": 46.3,
-      "avgR": 0.047,
-      "totalR": 66.47,
+      "avgR": 0.046,
+      "totalR": 65.47,
       "ci": [
-        -0.016,
-        0.11
+        -0.017,
+        0.109
       ]
     },
     {
@@ -456,12 +456,12 @@
   "byOutcome": [
     {
       "key": "lost",
-      "n": 1222,
+      "n": 1223,
       "wins": 0,
-      "losses": 1222,
+      "losses": 1223,
       "winRate": 0,
       "avgR": -1,
-      "totalR": -1222,
+      "totalR": -1223,
       "ci": [
         -1,
         -1
@@ -777,6 +777,26 @@
   ],
   "history": [
     {
+      "key": "ETH/USD_BUY_2026-12-27T16",
+      "pair": "ETH/USD",
+      "direction": "BUY",
+      "firedAt": "2026-12-27T16:29:32.239Z",
+      "resolvedAt": null,
+      "status": "open",
+      "resultR": null,
+      "tpReached": 0,
+      "confidence": 97,
+      "entry": 1597.98999,
+      "sl": 1563.67281,
+      "tp1": 1639.17061,
+      "tp2": 1666.62436,
+      "tp3": 1718.10013,
+      "maeR": null,
+      "mfeR": null,
+      "regime": "BREAKOUT",
+      "barsWatched": null
+    },
+    {
       "key": "SOL/USD_BUY_2026-12-27T09",
       "pair": "SOL/USD",
       "direction": "BUY",
@@ -791,19 +811,19 @@
       "tp1": 61.82711,
       "tp2": 62.73852,
       "tp3": 64.44741,
-      "maeR": 0.01,
-      "mfeR": 0,
+      "maeR": 0.65,
+      "mfeR": 0.4,
       "regime": "MIXED",
-      "barsWatched": 1
+      "barsWatched": 8
     },
     {
       "key": "SOL/USD_SELL_2026-12-27T02",
       "pair": "SOL/USD",
       "direction": "SELL",
       "firedAt": "2026-12-27T02:21:54.510Z",
-      "resolvedAt": null,
-      "status": "open",
-      "resultR": null,
+      "resolvedAt": "2026-12-27T16:29:33.430Z",
+      "status": "lost",
+      "resultR": -1,
       "tpReached": 0,
       "confidence": 47,
       "entry": 59.78,
@@ -811,10 +831,10 @@
       "tp1": 58.44962,
       "tp2": 57.56271,
       "tp3": 55.89974,
-      "maeR": 0.68,
+      "maeR": 1.03,
       "mfeR": 0.32,
       "regime": "MIXED",
-      "barsWatched": 8
+      "barsWatched": 14
     },
     {
       "key": "SOL/USD_SELL_2026-12-26T23",
@@ -831,10 +851,10 @@
       "tp1": 58.54365,
       "tp2": 57.61275,
       "tp3": 55.86731,
-      "maeR": 0.51,
+      "maeR": 0.84,
       "mfeR": 0.46,
       "regime": "MIXED",
-      "barsWatched": 11
+      "barsWatched": 18
     },
     {
       "key": "XRP/USD_BUY_2026-12-26T23",
@@ -851,10 +871,10 @@
       "tp1": 0.8221,
       "tp2": 0.83443,
       "tp3": 0.85755,
-      "maeR": 0.43,
-      "mfeR": 0.35,
+      "maeR": 0.57,
+      "mfeR": 0.38,
       "regime": "MIXED",
-      "barsWatched": 11
+      "barsWatched": 18
     },
     {
       "key": "XRP/USD_BUY_2026-12-26T19",
@@ -871,10 +891,10 @@
       "tp1": 0.82685,
       "tp2": 0.83954,
       "tp3": 0.86335,
-      "maeR": 0.69,
-      "mfeR": 0.08,
+      "maeR": 0.82,
+      "mfeR": 0.11,
       "regime": "MIXED",
-      "barsWatched": 15
+      "barsWatched": 22
     },
     {
       "key": "SOL/USD_SELL_2026-12-26T15",
@@ -891,10 +911,10 @@
       "tp1": 57.85722,
       "tp2": 56.38203,
       "tp3": 53.61605,
-      "maeR": 0.25,
+      "maeR": 0.46,
       "mfeR": 0.36,
       "regime": "MIXED",
-      "barsWatched": 19
+      "barsWatched": 26
     },
     {
       "key": "SOL/USD_SELL_2026-12-26T14",
@@ -911,10 +931,10 @@
       "tp1": 58.12663,
       "tp2": 56.74438,
       "tp3": 54.15267,
-      "maeR": 0.19,
+      "maeR": 0.42,
       "mfeR": 0.46,
       "regime": "MIXED",
-      "barsWatched": 20
+      "barsWatched": 27
     },
     {
       "key": "ETH/USD_BUY_2026-12-26T14",
@@ -932,9 +952,9 @@
       "tp2": 1645.86571,
       "tp3": 1697.60499,
       "maeR": 0.31,
-      "mfeR": 0.69,
+      "mfeR": 0.71,
       "regime": "MIXED",
-      "barsWatched": 20
+      "barsWatched": 27
     },
     {
       "key": "XRP/USD_BUY_2026-12-26T08",
@@ -951,10 +971,10 @@
       "tp1": 0.82785,
       "tp2": 0.84334,
       "tp3": 0.8724,
-      "maeR": 0.4,
-      "mfeR": 0.23,
+      "maeR": 0.51,
+      "mfeR": 0.25,
       "regime": "MIXED",
-      "barsWatched": 26
+      "barsWatched": 33
     },
     {
       "key": "ETH/USD_BUY_2026-12-26T01",
@@ -972,9 +992,9 @@
       "tp2": 1667.66926,
       "tp3": 1727.87869,
       "maeR": 0.9,
-      "mfeR": 0.33,
+      "mfeR": 0.34,
       "regime": "RANGING",
-      "barsWatched": 33
+      "barsWatched": 40
     },
     {
       "key": "GBP/JPY_SELL_2026-12-26T01",
@@ -1694,7 +1714,7 @@
       "maeR": 0.66,
       "mfeR": 0.71,
       "regime": "MIXED",
-      "barsWatched": 67
+      "barsWatched": 74
     },
     {
       "key": "GBP/JPY_BUY_2026-12-24T15",
@@ -1894,7 +1914,7 @@
       "maeR": 0.2,
       "mfeR": 1.56,
       "regime": "MIXED",
-      "barsWatched": 74
+      "barsWatched": 81
     },
     {
       "key": "USD/CHF_SELL_2026-12-24T08",
@@ -2034,7 +2054,7 @@
       "maeR": 0.02,
       "mfeR": 3.14,
       "regime": "RANGING",
-      "barsWatched": 81
+      "barsWatched": 88
     },
     {
       "key": "AUD/JPY_BUY_2026-12-24T01",
@@ -2294,7 +2314,7 @@
       "maeR": 0,
       "mfeR": 3,
       "regime": "MIXED",
-      "barsWatched": 84
+      "barsWatched": 91
     },
     {
       "key": "NZD/USD_BUY_2026-12-23T22",
@@ -2514,7 +2534,7 @@
       "maeR": 0.09,
       "mfeR": 2.84,
       "regime": "MIXED",
-      "barsWatched": 85
+      "barsWatched": 92
     },
     {
       "key": "USD/CAD_SELL_2026-12-23T21",
@@ -3254,7 +3274,7 @@
       "maeR": 0.45,
       "mfeR": 1.56,
       "regime": "MIXED",
-      "barsWatched": 96
+      "barsWatched": 103
     },
     {
       "key": "EUR/JPY_SELL_2026-12-23T10",
@@ -3374,7 +3394,7 @@
       "maeR": 0.49,
       "mfeR": 1.45,
       "regime": "MIXED",
-      "barsWatched": 97
+      "barsWatched": 104
     },
     {
       "key": "XAG/USD_SELL_2026-12-23T09",
@@ -3614,7 +3634,7 @@
       "maeR": 0.55,
       "mfeR": 1.52,
       "regime": "MIXED",
-      "barsWatched": 98
+      "barsWatched": 105
     },
     {
       "key": "EUR/JPY_SELL_2026-12-23T08",
@@ -3794,7 +3814,7 @@
       "maeR": 0.4,
       "mfeR": 1.92,
       "regime": "TRENDING",
-      "barsWatched": 103
+      "barsWatched": 110
     },
     {
       "key": "EUR/JPY_SELL_2026-12-23T03",
@@ -3974,7 +3994,7 @@
       "maeR": 0.41,
       "mfeR": 1.86,
       "regime": "TRENDING",
-      "barsWatched": 104
+      "barsWatched": 111
     },
     {
       "key": "AUD/JPY_BUY_2026-12-23T02",
@@ -4254,7 +4274,7 @@
       "maeR": 0.78,
       "mfeR": 1.11,
       "regime": "BREAKOUT",
-      "barsWatched": 108
+      "barsWatched": 115
     },
     {
       "key": "XAG/USD_SELL_2026-12-22T22",
@@ -5294,7 +5314,7 @@
       "maeR": 0.93,
       "mfeR": 3.13,
       "regime": "TRENDING",
-      "barsWatched": 127
+      "barsWatched": 134
     },
     {
       "key": "GBP/JPY_SELL_2026-12-22T03",
@@ -7994,7 +8014,7 @@
       "maeR": 0.64,
       "mfeR": 2.33,
       "regime": "MIXED",
-      "barsWatched": 202
+      "barsWatched": 209
     },
     {
       "key": "US30_SELL_2026-12-19T00",
@@ -8334,7 +8354,7 @@
       "maeR": 0.56,
       "mfeR": 1.47,
       "regime": "BREAKOUT",
-      "barsWatched": 210
+      "barsWatched": 217
     },
     {
       "key": "XAG/USD_SELL_2026-12-18T16",
@@ -54739,6 +54759,24 @@
   ],
   "recent": [
     {
+      "key": "ETH/USD_BUY_2026-12-27T16",
+      "pair": "ETH/USD",
+      "direction": "BUY",
+      "firedAt": "2026-12-27T16:29:32.239Z",
+      "status": "open",
+      "resultR": null,
+      "tpReached": 0,
+      "confidence": 97,
+      "entry": 1597.98999,
+      "sl": 1563.67281,
+      "tp1": 1639.17061,
+      "tp2": 1666.62436,
+      "tp3": 1718.10013,
+      "maeR": null,
+      "mfeR": null,
+      "regime": "BREAKOUT"
+    },
+    {
       "key": "SOL/USD_BUY_2026-12-27T09",
       "pair": "SOL/USD",
       "direction": "BUY",
@@ -54752,8 +54790,8 @@
       "tp1": 61.82711,
       "tp2": 62.73852,
       "tp3": 64.44741,
-      "maeR": 0.01,
-      "mfeR": 0,
+      "maeR": 0.65,
+      "mfeR": 0.4,
       "regime": "MIXED"
     },
     {
@@ -54761,8 +54799,8 @@
       "pair": "SOL/USD",
       "direction": "SELL",
       "firedAt": "2026-12-27T02:21:54.510Z",
-      "status": "open",
-      "resultR": null,
+      "status": "lost",
+      "resultR": -1,
       "tpReached": 0,
       "confidence": 47,
       "entry": 59.78,
@@ -54770,7 +54808,7 @@
       "tp1": 58.44962,
       "tp2": 57.56271,
       "tp3": 55.89974,
-      "maeR": 0.68,
+      "maeR": 1.03,
       "mfeR": 0.32,
       "regime": "MIXED"
     },
@@ -54788,7 +54826,7 @@
       "tp1": 58.54365,
       "tp2": 57.61275,
       "tp3": 55.86731,
-      "maeR": 0.51,
+      "maeR": 0.84,
       "mfeR": 0.46,
       "regime": "MIXED"
     },
@@ -54806,8 +54844,8 @@
       "tp1": 0.8221,
       "tp2": 0.83443,
       "tp3": 0.85755,
-      "maeR": 0.43,
-      "mfeR": 0.35,
+      "maeR": 0.57,
+      "mfeR": 0.38,
       "regime": "MIXED"
     },
     {
@@ -54824,8 +54862,8 @@
       "tp1": 0.82685,
       "tp2": 0.83954,
       "tp3": 0.86335,
-      "maeR": 0.69,
-      "mfeR": 0.08,
+      "maeR": 0.82,
+      "mfeR": 0.11,
       "regime": "MIXED"
     },
     {
@@ -54842,7 +54880,7 @@
       "tp1": 57.85722,
       "tp2": 56.38203,
       "tp3": 53.61605,
-      "maeR": 0.25,
+      "maeR": 0.46,
       "mfeR": 0.36,
       "regime": "MIXED"
     },
@@ -54860,7 +54898,7 @@
       "tp1": 58.12663,
       "tp2": 56.74438,
       "tp3": 54.15267,
-      "maeR": 0.19,
+      "maeR": 0.42,
       "mfeR": 0.46,
       "regime": "MIXED"
     },
@@ -54879,7 +54917,7 @@
       "tp2": 1645.86571,
       "tp3": 1697.60499,
       "maeR": 0.31,
-      "mfeR": 0.69,
+      "mfeR": 0.71,
       "regime": "MIXED"
     },
     {
@@ -54896,8 +54934,8 @@
       "tp1": 0.82785,
       "tp2": 0.84334,
       "tp3": 0.8724,
-      "maeR": 0.4,
-      "mfeR": 0.23,
+      "maeR": 0.51,
+      "mfeR": 0.25,
       "regime": "MIXED"
     },
     {
@@ -54915,7 +54953,7 @@
       "tp2": 1667.66926,
       "tp3": 1727.87869,
       "maeR": 0.9,
-      "mfeR": 0.33,
+      "mfeR": 0.34,
       "regime": "RANGING"
     },
     {
@@ -56879,25 +56917,7 @@
       "maeR": 1.02,
       "mfeR": 0,
       "regime": "MIXED"
-    },
-    {
-      "key": "EUR/USD_SELL_2026-12-23T15",
-      "pair": "EUR/USD",
-      "direction": "SELL",
-      "firedAt": "2026-12-23T15:57:06.127Z",
-      "status": "lost",
-      "resultR": -1,
-      "tpReached": 0,
-      "confidence": 89,
-      "entry": 1.06667,
-      "sl": 1.07093,
-      "tp1": 1.06155,
-      "tp2": 1.05813,
-      "tp3": 1.05173,
-      "maeR": 1.1,
-      "mfeR": 0,
-      "regime": "MIXED"
     }
   ],
-  "verdict": "Counted once per real move, 1184 moves average -0.0059R, interval [-0.071, 0.059], which includes zero — the record does not show an edge either way. Counting every republication separately reads +0.041R per signal, but that counts the same move 2.12x on average."
+  "verdict": "Counted once per real move, 1185 moves average -0.0067R, interval [-0.072, 0.059], which includes zero — the record does not show an edge either way. Counting every republication separately reads +0.0406R per signal, but that counts the same move 2.12x on average."
 }
