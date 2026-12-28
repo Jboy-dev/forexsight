@@ -1,9 +1,9 @@
 {
-  "ts": 1798444449604,
-  "isoTime": "2026-12-28T07:54:09.604Z",
+  "ts": 1798483749109,
+  "isoTime": "2026-12-28T18:49:09.109Z",
   "builtBy": "tools/strategy-trials.mjs",
   "instruments": 19,
-  "totalDailyBars": 297218,
+  "totalDailyBars": 296539,
   "hypotheses": 288,
   "bonferroniBarT": 3.75,
   "method": "daily bars, entry at next open, v442 managed ladder, costs charged, NON-OVERLAPPING trades, three-way split with the newest 25% opened once, random-entry null at matched trade count",
@@ -28,9 +28,15 @@
     },
     {
       "name": "pullback-trend × contracting × SL2.25",
-      "n": 702,
-      "avgR": 0.1107,
-      "t": 2.35
+      "n": 700,
+      "avgR": 0.114,
+      "t": 2.42
+    },
+    {
+      "name": "pullback-trend × none × SL3",
+      "n": 1133,
+      "avgR": 0.089,
+      "t": 2.4
     },
     {
       "name": "pullback-trend × vol-low × SL3",
@@ -39,28 +45,22 @@
       "t": 2.34
     },
     {
-      "name": "pullback-trend × none × SL3",
-      "n": 1133,
-      "avgR": 0.0862,
-      "t": 2.32
-    },
-    {
       "name": "rsi-trend × above-200 × SL3",
-      "n": 1844,
-      "avgR": 0.0657,
-      "t": 2.3
-    },
-    {
-      "name": "ma-cross-20-50 × with-200 × SL4",
-      "n": 1040,
-      "avgR": 0.0793,
-      "t": 2.08
+      "n": 1839,
+      "avgR": 0.0662,
+      "t": 2.31
     },
     {
       "name": "pullback-trend × below-200 × SL3",
-      "n": 566,
-      "avgR": 0.1097,
-      "t": 2.05
+      "n": 565,
+      "avgR": 0.1174,
+      "t": 2.19
+    },
+    {
+      "name": "ma-cross-20-50 × with-200 × SL4",
+      "n": 1036,
+      "avgR": 0.0798,
+      "t": 2.09
     },
     {
       "name": "pullback-trend × none × SL2.25",
@@ -78,35 +78,48 @@
         "t": 2.75
       },
       "validate": {
-        "n": 688,
-        "avgR": 0.0886,
-        "t": 1.88
+        "n": 683,
+        "avgR": 0.088,
+        "t": 1.86
       }
     },
     {
       "name": "pullback-trend × none × SL3",
       "train": {
         "n": 1133,
-        "avgR": 0.0862,
-        "t": 2.32
+        "avgR": 0.089,
+        "t": 2.4
       },
       "validate": {
-        "n": 532,
-        "avgR": 0.0695,
-        "t": 1.31
+        "n": 530,
+        "avgR": 0.0588,
+        "t": 1.11
       }
     },
     {
       "name": "rsi-trend × above-200 × SL3",
       "train": {
-        "n": 1844,
-        "avgR": 0.0657,
-        "t": 2.3
+        "n": 1839,
+        "avgR": 0.0662,
+        "t": 2.31
       },
       "validate": {
-        "n": 928,
-        "avgR": 0.0985,
-        "t": 2.41
+        "n": 930,
+        "avgR": 0.0998,
+        "t": 2.44
+      }
+    },
+    {
+      "name": "pullback-trend × against-200 × SL2.25",
+      "train": {
+        "n": 420,
+        "avgR": 0.1186,
+        "t": 1.93
+      },
+      "validate": {
+        "n": 202,
+        "avgR": 0.1484,
+        "t": 1.68
       }
     },
     {
@@ -117,22 +130,22 @@
         "t": 1.92
       },
       "validate": {
-        "n": 935,
-        "avgR": 0.1116,
-        "t": 2.71
+        "n": 928,
+        "avgR": 0.1155,
+        "t": 2.8
       }
     },
     {
-      "name": "pullback-trend × against-200 × SL2.25",
+      "name": "pullback-trend × against-200 × SL3",
       "train": {
-        "n": 421,
-        "avgR": 0.1159,
-        "t": 1.88
+        "n": 410,
+        "avgR": 0.1103,
+        "t": 1.76
       },
       "validate": {
-        "n": 201,
-        "avgR": 0.1542,
-        "t": 1.74
+        "n": 194,
+        "avgR": 0.1815,
+        "t": 2.06
       }
     },
     {
@@ -143,22 +156,22 @@
         "t": 1.69
       },
       "validate": {
-        "n": 571,
-        "avgR": 0.132,
-        "t": 2.53
+        "n": 568,
+        "avgR": 0.1289,
+        "t": 2.46
       }
     },
     {
-      "name": "pullback-trend × against-200 × SL3",
+      "name": "rsi-trend × above-200 × SL4",
       "train": {
-        "n": 411,
-        "avgR": 0.0997,
-        "t": 1.6
+        "n": 1260,
+        "avgR": 0.0531,
+        "t": 1.55
       },
       "validate": {
-        "n": 193,
-        "avgR": 0.2044,
-        "t": 2.3
+        "n": 635,
+        "avgR": 0.051,
+        "t": 1.09
       }
     }
   ],
@@ -173,17 +186,17 @@
         "t": 2.75
       },
       "validate": {
-        "n": 688,
-        "avgR": 0.0886,
-        "t": 1.88
+        "n": 683,
+        "avgR": 0.088,
+        "t": 1.86
       },
       "sealed": {
-        "n": 731,
-        "avgR": -0.0785,
-        "t": -1.81,
-        "nullP95": 0.042,
-        "nullMean": -0.024,
-        "nullP05": -0.0887,
+        "n": 715,
+        "avgR": -0.0463,
+        "t": -1.04,
+        "nullP95": 0.0491,
+        "nullMean": -0.0224,
+        "nullP05": -0.0911,
         "nullTrades": 722,
         "beatsNull": false,
         "clearsBar": false,
@@ -196,22 +209,22 @@
       "filter": "none",
       "train": {
         "n": 1133,
-        "avgR": 0.0862,
-        "t": 2.32
+        "avgR": 0.089,
+        "t": 2.4
       },
       "validate": {
-        "n": 532,
-        "avgR": 0.0695,
-        "t": 1.31
+        "n": 530,
+        "avgR": 0.0588,
+        "t": 1.11
       },
       "sealed": {
-        "n": 566,
-        "avgR": -0.0778,
-        "t": -1.57,
-        "nullP95": 0.0583,
-        "nullMean": -0.0382,
-        "nullP05": -0.129,
-        "nullTrades": 570,
+        "n": 555,
+        "avgR": -0.056,
+        "t": -1.1,
+        "nullP95": 0.0359,
+        "nullMean": -0.0368,
+        "nullP05": -0.1041,
+        "nullTrades": 551,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -222,23 +235,50 @@
       "entry": "rsi-trend",
       "filter": "above-200",
       "train": {
-        "n": 1844,
-        "avgR": 0.0657,
-        "t": 2.3
+        "n": 1839,
+        "avgR": 0.0662,
+        "t": 2.31
       },
       "validate": {
-        "n": 928,
-        "avgR": 0.0985,
-        "t": 2.41
+        "n": 930,
+        "avgR": 0.0998,
+        "t": 2.44
       },
       "sealed": {
-        "n": 863,
-        "avgR": -0.1,
-        "t": -2.51,
-        "nullP95": 0.0173,
-        "nullMean": -0.0386,
-        "nullP05": -0.0972,
+        "n": 846,
+        "avgR": -0.0995,
+        "t": -2.49,
+        "nullP95": 0.0337,
+        "nullMean": -0.0398,
+        "nullP05": -0.1112,
         "nullTrades": 855,
+        "beatsNull": false,
+        "clearsBar": false,
+        "passes": false
+      }
+    },
+    {
+      "name": "pullback-trend × against-200 × SL2.25",
+      "entry": "pullback-trend",
+      "filter": "against-200",
+      "train": {
+        "n": 420,
+        "avgR": 0.1186,
+        "t": 1.93
+      },
+      "validate": {
+        "n": 202,
+        "avgR": 0.1484,
+        "t": 1.68
+      },
+      "sealed": {
+        "n": 233,
+        "avgR": -0.2578,
+        "t": -3.61,
+        "nullP95": 0.1038,
+        "nullMean": -0.0254,
+        "nullP05": -0.1587,
+        "nullTrades": 228,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -254,17 +294,17 @@
         "t": 1.92
       },
       "validate": {
-        "n": 935,
-        "avgR": 0.1116,
-        "t": 2.71
+        "n": 928,
+        "avgR": 0.1155,
+        "t": 2.8
       },
       "sealed": {
-        "n": 1015,
-        "avgR": -0.0537,
-        "t": -1.46,
-        "nullP95": 0.0181,
-        "nullMean": -0.0403,
-        "nullP05": -0.0955,
+        "n": 1008,
+        "avgR": -0.044,
+        "t": -1.19,
+        "nullP95": 0.0306,
+        "nullMean": -0.0386,
+        "nullP05": -0.1054,
         "nullTrades": 1007,
         "beatsNull": false,
         "clearsBar": false,
@@ -272,26 +312,26 @@
       }
     },
     {
-      "name": "pullback-trend × against-200 × SL2.25",
+      "name": "pullback-trend × against-200 × SL3",
       "entry": "pullback-trend",
       "filter": "against-200",
       "train": {
-        "n": 421,
-        "avgR": 0.1159,
-        "t": 1.88
+        "n": 410,
+        "avgR": 0.1103,
+        "t": 1.76
       },
       "validate": {
-        "n": 201,
-        "avgR": 0.1542,
-        "t": 1.74
+        "n": 194,
+        "avgR": 0.1815,
+        "t": 2.06
       },
       "sealed": {
-        "n": 234,
-        "avgR": -0.2393,
-        "t": -3.33,
-        "nullP95": 0.0983,
-        "nullMean": -0.0391,
-        "nullP05": -0.1847,
+        "n": 227,
+        "avgR": -0.2194,
+        "t": -2.95,
+        "nullP95": 0.1208,
+        "nullMean": -0.0308,
+        "nullP05": -0.1601,
         "nullTrades": 228,
         "beatsNull": false,
         "clearsBar": false,
@@ -308,45 +348,45 @@
         "t": 1.69
       },
       "validate": {
-        "n": 571,
-        "avgR": 0.132,
-        "t": 2.53
+        "n": 568,
+        "avgR": 0.1289,
+        "t": 2.46
       },
       "sealed": {
-        "n": 581,
-        "avgR": -0.0563,
-        "t": -1.15,
-        "nullP95": 0.0443,
-        "nullMean": -0.0299,
-        "nullP05": -0.1102,
-        "nullTrades": 589,
+        "n": 574,
+        "avgR": -0.0244,
+        "t": -0.49,
+        "nullP95": 0.0533,
+        "nullMean": -0.0177,
+        "nullP05": -0.0973,
+        "nullTrades": 570,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
       }
     },
     {
-      "name": "pullback-trend × against-200 × SL3",
-      "entry": "pullback-trend",
-      "filter": "against-200",
+      "name": "rsi-trend × above-200 × SL4",
+      "entry": "rsi-trend",
+      "filter": "above-200",
       "train": {
-        "n": 411,
-        "avgR": 0.0997,
-        "t": 1.6
+        "n": 1260,
+        "avgR": 0.0531,
+        "t": 1.55
       },
       "validate": {
-        "n": 193,
-        "avgR": 0.2044,
-        "t": 2.3
+        "n": 635,
+        "avgR": 0.051,
+        "t": 1.09
       },
       "sealed": {
-        "n": 230,
-        "avgR": -0.2039,
-        "t": -2.74,
-        "nullP95": 0.0965,
-        "nullMean": -0.0346,
-        "nullP05": -0.1586,
-        "nullTrades": 228,
+        "n": 548,
+        "avgR": -0.0305,
+        "t": -0.61,
+        "nullP95": 0.058,
+        "nullMean": -0.0251,
+        "nullP05": -0.1073,
+        "nullTrades": 551,
         "beatsNull": false,
         "clearsBar": false,
         "passes": false
@@ -354,6 +394,6 @@
     }
   ],
   "passed": [],
-  "verdict": "Nothing cleared. 288 combinations tested, 7 repeated on validation, 7 reached the sealed set, 0 passed it. On this evidence no combination here earns a place in the signal path.",
+  "verdict": "Nothing cleared. 288 combinations tested, 8 repeated on validation, 8 reached the sealed set, 0 passed it. On this evidence no combination here earns a place in the signal path.",
   "timeframe": "1h"
 }
