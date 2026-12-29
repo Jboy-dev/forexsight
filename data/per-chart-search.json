@@ -1,13 +1,13 @@
 {
-  "ts": 1798538103662,
-  "isoTime": "2026-12-29T09:55:03.662Z",
+  "ts": 1798566562886,
+  "isoTime": "2026-12-29T17:49:22.886Z",
   "builtBy": "tools/per-chart-search.mjs",
   "chartsTested": 57,
   "combinations": 42,
   "hypotheses": 2394,
   "correctedBarT": 4.26,
   "backtestsRun": 2394,
-  "survivedTrainAndValidate": 51,
+  "survivedTrainAndValidate": 50,
   "passedSealed": 0,
   "passed": [],
   "top": [
@@ -69,8 +69,8 @@
       },
       "sealed": {
         "n": 112,
-        "avgR": 0.2189,
-        "t": 1.8
+        "avgR": 0.2161,
+        "t": 1.77
       },
       "passes": false
     },
@@ -327,27 +327,6 @@
       "passes": false
     },
     {
-      "pair": "EUR/USD",
-      "tf": "15m",
-      "combo": "rsi-trend × against-200",
-      "train": {
-        "n": 32,
-        "avgR": 0.4034,
-        "t": 1.66
-      },
-      "validate": {
-        "n": 17,
-        "avgR": 0.0248,
-        "t": 0.08
-      },
-      "sealed": {
-        "n": 28,
-        "avgR": 0.2851,
-        "t": 1.09
-      },
-      "passes": false
-    },
-    {
       "pair": "USD/JPY",
       "tf": "daily",
       "combo": "momentum-60 × none",
@@ -535,8 +514,29 @@
         "t": 0.56
       },
       "passes": false
+    },
+    {
+      "pair": "XAG/USD",
+      "tf": "daily",
+      "combo": "rsi-trend × vol-high",
+      "train": {
+        "n": 114,
+        "avgR": 0.2348,
+        "t": 1.88
+      },
+      "validate": {
+        "n": 36,
+        "avgR": 0.0051,
+        "t": 0.02
+      },
+      "sealed": {
+        "n": 64,
+        "avgR": 0.086,
+        "t": 0.55
+      },
+      "passes": false
     }
   ],
   "method": "Each instrument and timeframe tested on its own. Entry at next open, v442 managed ladder, costs charged, stop checked before targets within a bar, non-overlapping trades, three-way split with the newest 25% opened once. The significance bar is corrected for EVERY hypothesis in the sweep, not per chart — correcting per chart would be the same mistake as not correcting, only better disguised.",
-  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 51 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
+  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 50 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
 }
