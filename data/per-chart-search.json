@@ -1,13 +1,13 @@
 {
-  "ts": 1798602058085,
-  "isoTime": "2026-12-30T03:40:58.086Z",
+  "ts": 1798630849816,
+  "isoTime": "2026-12-30T11:40:49.816Z",
   "builtBy": "tools/per-chart-search.mjs",
   "chartsTested": 57,
   "combinations": 42,
   "hypotheses": 2394,
   "correctedBarT": 4.26,
   "backtestsRun": 2394,
-  "survivedTrainAndValidate": 50,
+  "survivedTrainAndValidate": 49,
   "passedSealed": 0,
   "passed": [],
   "top": [
@@ -90,8 +90,8 @@
       },
       "sealed": {
         "n": 113,
-        "avgR": 0.2159,
-        "t": 1.79
+        "avgR": 0.2245,
+        "t": 1.85
       },
       "passes": false
     },
@@ -349,27 +349,6 @@
     },
     {
       "pair": "SOL/USD",
-      "tf": "1h",
-      "combo": "rsi-trend × vol-high",
-      "train": {
-        "n": 229,
-        "avgR": 0.1286,
-        "t": 1.55
-      },
-      "validate": {
-        "n": 134,
-        "avgR": 0.0098,
-        "t": 0.09
-      },
-      "sealed": {
-        "n": 89,
-        "avgR": 0.1226,
-        "t": 0.89
-      },
-      "passes": false
-    },
-    {
-      "pair": "SOL/USD",
       "tf": "daily",
       "combo": "donchian-20 × with-200",
       "train": {
@@ -407,6 +386,27 @@
         "n": 60,
         "avgR": 0.1336,
         "t": 0.84
+      },
+      "passes": false
+    },
+    {
+      "pair": "SOL/USD",
+      "tf": "1h",
+      "combo": "rsi-trend × vol-high",
+      "train": {
+        "n": 229,
+        "avgR": 0.1286,
+        "t": 1.55
+      },
+      "validate": {
+        "n": 135,
+        "avgR": 0.0201,
+        "t": 0.18
+      },
+      "sealed": {
+        "n": 88,
+        "avgR": 0.108,
+        "t": 0.78
       },
       "passes": false
     },
@@ -538,5 +538,5 @@
     }
   ],
   "method": "Each instrument and timeframe tested on its own. Entry at next open, v442 managed ladder, costs charged, stop checked before targets within a bar, non-overlapping trades, three-way split with the newest 25% opened once. The significance bar is corrected for EVERY hypothesis in the sweep, not per chart — correcting per chart would be the same mistake as not correcting, only better disguised.",
-  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 50 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
+  "verdict": "No individual chart has a strategy that survives its own sealed test at a bar corrected for 2,394 hypotheses. 49 looked good through training and validation and then did not hold — which is what overfitting looks like when you search hard enough."
 }
