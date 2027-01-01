@@ -1,6 +1,6 @@
 {
-  "ts": 1798798026420,
-  "isoTime": "2027-01-01T10:07:06.420Z",
+  "ts": 1798826849189,
+  "isoTime": "2027-01-01T18:07:29.189Z",
   "builtBy": "tools/adaptive-engine.mjs",
   "instruments": 19,
   "rules": 8,
@@ -9,41 +9,41 @@
   "absoluteBarR": 0,
   "adaptive": {
     "train": {
-      "n": 7852,
-      "avgR": -0.0513,
-      "t": -3.74,
+      "n": 7831,
+      "avgR": -0.0522,
+      "t": -3.81,
       "ci": [
-        -0.0781,
-        -0.0244
+        -0.0791,
+        -0.0254
       ],
       "winRate": 44.6
     },
     "validate": {
-      "n": 3860,
-      "avgR": -0.0345,
-      "t": -1.77,
+      "n": 3863,
+      "avgR": -0.0338,
+      "t": -1.74,
       "ci": [
-        -0.0727,
-        0.0037
+        -0.072,
+        0.0044
       ],
       "winRate": 45.8
     },
     "sealed": {
-      "n": 3587,
-      "avgR": -0.0658,
-      "t": -3.27,
+      "n": 3568,
+      "avgR": -0.0647,
+      "t": -3.2,
       "ci": [
-        -0.1052,
-        -0.0264
+        -0.1043,
+        -0.0251
       ],
       "winRate": 44.9
     },
     "all": {
-      "n": 15299,
-      "avgR": -0.0504,
+      "n": 15262,
+      "avgR": -0.0505,
       "t": -5.15,
       "ci": [
-        -0.0696,
+        -0.0697,
         -0.0313
       ],
       "winRate": 45
@@ -51,37 +51,37 @@
   },
   "staticBaseline": {
     "sealed": {
-      "n": 218749,
-      "avgR": -0.0421,
-      "t": -16.15,
+      "n": 218122,
+      "avgR": -0.0428,
+      "t": -16.42,
       "ci": [
-        -0.0472,
-        -0.037
+        -0.048,
+        -0.0377
       ],
       "winRate": 45.6
     },
     "all": {
-      "n": 909542,
-      "avgR": -0.0343,
-      "t": -26.78,
+      "n": 907258,
+      "avgR": -0.0342,
+      "t": -26.68,
       "ci": [
-        -0.0368,
-        -0.0318
+        -0.0367,
+        -0.0317
       ],
       "winRate": 45.5
     }
   },
-  "selectionGainR": -0.0237,
+  "selectionGainR": -0.0219,
   "ruleUsage": {
-    "momentum-60": 6810,
-    "momentum-120": 1991,
-    "ma-cross": 938,
-    "rsi-reversion": 1634,
-    "rsi-trend": 1253,
-    "donchian-20": 1320,
-    "pullback": 402,
-    "trend-with-vol": 951
+    "momentum-60": 6807,
+    "momentum-120": 1996,
+    "ma-cross": 926,
+    "rsi-reversion": 1625,
+    "rsi-trend": 1250,
+    "donchian-20": 1316,
+    "pullback": 398,
+    "trend-with-vol": 944
   },
   "method": "Online learning with no lookahead. At each bar a rule is traded only if its own recently RESOLVED trades (closed strictly before that bar) average above an ABSOLUTE positive bar. Non-overlapping. Compared against the same rules with no selection at all.",
-  "verdict": "Adapting does not rescue it. On the sealed quarter the adaptive engine returned -0.0658R against -0.0421R for no selection at all — a difference of -0.0237R with the interval [-0.1052, -0.0264] including zero. Choosing rules by their recent record does not predict their next trade."
+  "verdict": "Adapting does not rescue it. On the sealed quarter the adaptive engine returned -0.0647R against -0.0428R for no selection at all — a difference of -0.0219R with the interval [-0.1043, -0.0251] including zero. Choosing rules by their recent record does not predict their next trade."
 }

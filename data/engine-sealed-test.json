@@ -1,74 +1,74 @@
 {
-  "ts": 1798798004304,
-  "isoTime": "2027-01-01T10:06:44.304Z",
+  "ts": 1798826819502,
+  "isoTime": "2027-01-01T18:06:59.502Z",
   "builtBy": "tools/engine-sealed-test.mjs",
   "instruments": 19,
-  "barsScanned": 286951,
-  "signalsFired": 3711,
-  "fireRatePct": 1.293,
+  "barsScanned": 286166,
+  "signalsFired": 3708,
+  "fireRatePct": 1.296,
   "train": {
-    "n": 1852,
-    "avgR": 0.0208,
-    "t": 0.74,
+    "n": 1846,
+    "avgR": 0.024,
+    "t": 0.85,
     "ci": [
-      -0.0342,
-      0.0759
+      -0.0312,
+      0.0792
     ],
-    "winRate": 46.3
+    "winRate": 46.4
   },
   "validate": {
-    "n": 1007,
-    "avgR": -0.0052,
-    "t": -0.14,
+    "n": 1010,
+    "avgR": -0.0111,
+    "t": -0.3,
     "ci": [
-      -0.0785,
-      0.0681
+      -0.0841,
+      0.0619
     ],
-    "winRate": 46
+    "winRate": 45.8
   },
   "sealed": {
     "n": 852,
-    "avgR": 0.0223,
-    "t": 0.54,
+    "avgR": 0.007,
+    "t": 0.17,
     "ci": [
-      -0.059,
-      0.1036
+      -0.0738,
+      0.0877
+    ],
+    "winRate": 45.9
+  },
+  "overall": {
+    "n": 3708,
+    "avgR": 0.0105,
+    "t": 0.53,
+    "ci": [
+      -0.0281,
+      0.0492
     ],
     "winRate": 46.1
   },
-  "overall": {
-    "n": 3711,
-    "avgR": 0.0141,
-    "t": 0.71,
-    "ci": [
-      -0.0246,
-      0.0528
-    ],
-    "winRate": 46.2
-  },
   "confidenceSplit": {
     "low": {
-      "n": 1855,
-      "avgR": 0.0066,
-      "t": 0.23,
+      "n": 1854,
+      "avgR": 0.006,
+      "t": 0.21,
       "ci": [
-        -0.0486,
-        0.0618
+        -0.0491,
+        0.0612
       ],
       "winRate": 45.1
     },
     "high": {
-      "n": 1856,
-      "avgR": 0.0216,
-      "t": 0.78,
+      "n": 1854,
+      "avgR": 0.015,
+      "t": 0.54,
       "ci": [
-        -0.0327,
-        0.0759
+        -0.0391,
+        0.0692
       ],
-      "winRate": 47.3
+      "winRate": 47.1
     },
     "separates": false
   },
   "method": "strictAnalyze replayed bar by bar over hourly history with a 300-bar rolling window. The engine never sees a bar after the one it is judging. Resolved with ITS OWN entry, stop and targets under the managed ladder, costs charged, stop checked before targets within a bar, non-overlapping. Train 0-50%, validate 50-75%, sealed 75-100%.",
-  "verdict": "The engine does not establish an edge on held-out data. Sealed: 0.0223R over 852 signals, interval [-0.059, 0.1036], which includes zero."
+  "verdict": "The engine does not establish an edge on held-out data. Sealed: 0.007R over 852 signals, interval [-0.0738, 0.0877], which includes zero."
 }
