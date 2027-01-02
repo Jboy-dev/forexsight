@@ -1,87 +1,86 @@
 {
-  "ts": 1798886226299,
-  "isoTime": "2027-01-02T10:37:06.299Z",
+  "ts": 1798888448660,
+  "isoTime": "2027-01-02T11:14:08.660Z",
   "count": 1,
   "signals": [
     {
-      "pair": "ETH/USD",
+      "pair": "XRP/USD",
       "direction": "SELL",
-      "confidence": 83,
+      "confidence": 97,
       "tier": "best",
       "chartStudy": {
-        "score": 49,
+        "score": 63,
         "reasons": [
-          "Trend clean: 15/20 bars in direction (+20)",
-          "Pullback to EMA20 (+0)",
-          "Candle conviction: 21% body (+5)",
+          "Trend clean: 10/20 bars in direction (+14)",
+          "Pullback to EMA20 (+8)",
+          "Candle conviction: 36% body (+8)",
           "Compression 18% (+10)",
-          "HTF alignment (EMA50 vs EMA200) (+-5)",
-          "Rejection wicks (+9)",
-          "Momentum (RSI) (+10)"
+          "HTF alignment (EMA50 vs EMA200) (+20)",
+          "Rejection wicks (+3)",
+          "Momentum (RSI) (+0)"
         ]
       },
       "htfStudy": {
-        "direction": "NEUTRAL",
-        "strength": 32,
-        "alignment": "neutral",
-        "score": 50,
-        "adx4h": 18,
+        "direction": "SELL",
+        "strength": 77,
+        "alignment": "aligned",
+        "score": 92,
+        "adx4h": 27,
         "reasons": [
-          "4H ranging (ADX 18)"
+          "4H trend DOWN (price < EMA20 < EMA50, ADX 27)",
+          "✓ Signal direction matches 4H trend (+41.95842497937646)"
         ]
       },
       "dailyHtf": {
-        "aligned": "neutral",
-        "trend": "neutral",
-        "bias": 0,
+        "aligned": "aligned",
+        "trend": "down",
+        "bias": 10,
         "daysAnalysed": 20
       },
       "regime": {
         "label": "MIXED",
-        "adx": 43,
-        "atrRatio": 0.73,
-        "compression": 0.74
+        "adx": 36,
+        "atrRatio": 0.72,
+        "compression": 0.72
       },
-      "entry": 1519.56006,
-      "sl": 1580.46521,
-      "tp1": 1446.47387,
-      "tp2": 1397.74975,
-      "tp3": 1306.39202,
-      "adx": 43,
-      "agreement": 86,
-      "indicators": 7,
-      "strategies": 4,
+      "entry": 0.7199,
+      "sl": 0.74418,
+      "tp1": 0.69076,
+      "tp2": 0.67133,
+      "tp3": 0.63491,
+      "adx": 36,
+      "agreement": 100,
+      "indicators": 6,
+      "strategies": 3,
       "namedStrategies": [
-        "MOMENTUM",
-        "ICT",
+        "TREND",
+        "VWAP",
         "ICHIMOKU"
       ],
-      "comboKey": "SELL_ICHIMOKU+ICT+MOMENTUM",
-      "independentFamilies": 2,
+      "comboKey": "SELL_ICHIMOKU+TREND+VWAP",
+      "independentFamilies": 1,
       "familyBreakdown": {
         "moving-average": [
-          "MOMENTUM",
+          "TREND",
+          "VWAP",
           "ICHIMOKU"
-        ],
-        "structure": [
-          "ICT"
         ]
       },
       "dominantFamily": "moving-average",
-      "redundantCount": 1,
+      "redundantCount": 2,
       "isEliteBrainPattern": false,
       "eliteBrainWR": null,
       "inKillzone": false,
       "weakSignal": false,
       "bigMove": false,
       "bigMoveHunt": false,
-      "atrExpansion": 1.01,
-      "pipPotential": 2132,
-      "pipsToTp1": 731,
-      "pipsToTp2": 1218,
-      "pipsToTp3": 2132,
-      "pipsToSl": 609,
-      "atrV": 13.534478800761372,
+      "atrExpansion": 0.98,
+      "pipPotential": 850,
+      "pipsToTp1": 291,
+      "pipsToTp2": 486,
+      "pipsToTp3": 850,
+      "pipsToSl": 243,
+      "atrV": 0.005396275113445188,
       "slDistAtr": 4.5,
       "tp1DistAtr": 5.4,
       "tp2DistAtr": 9,
@@ -89,36 +88,36 @@
       "slMethod": "capped",
       "slSavedPips": 0,
       "trailStops": {
-        "afterTp1": 1519.56006,
-        "afterTp2": 1446.47387,
+        "afterTp1": 0.7199,
+        "afterTp2": 0.69076,
         "protocol": "After TP1 → SL to breakeven. After TP2 → SL to TP1. After TP3 → closed."
       },
-      "detectedAt": "2027-01-02T10:37:06.170Z",
+      "detectedAt": "2027-01-02T11:14:08.538Z",
       "monteCarloOutcome": {
         "runs": 1000,
-        "expectedR": -0.01,
-        "hitTp1Pct": 29,
+        "expectedR": 0.06,
+        "hitTp1Pct": 32,
         "hitTp2Pct": 10,
         "hitTp3Pct": 1,
-        "hitSlPct": 41,
-        "undecidedPct": 54,
-        "winProbability": 29,
+        "hitSlPct": 38,
+        "undecidedPct": 58,
+        "winProbability": 32,
         "models": "the graded ladder — thirds at each target, stop to entry after TP1, nothing more"
       },
       "generatedOffline": true,
       "barAgeMinutes": 0,
       "probabilityAnalysis": {
-        "pWin": 40,
-        "samples": 86,
-        "avgR": 0.067,
+        "pWin": 56,
+        "samples": 52,
+        "avgR": 0.371,
         "ci": [
-          -0.205,
-          0.343
+          0.038,
+          0.7
         ],
         "proven": false,
-        "basis": "pair ETH/USD",
+        "basis": "combo SELL_ICHIMOKU+TREND+VWAP",
         "source": "offline-brain",
-        "caveat": "Measured rate only. The interval includes zero, so this is not evidence of an edge."
+        "caveat": "Measured rate only. Its interval clears zero, but so do others by luck when hundreds of slices are measured, so this is not evidence of an edge."
       },
       "newsCheck": {
         "verdict": "uncovered",
@@ -131,43 +130,43 @@
         }
       },
       "costProfile": {
-        "spreadPips": 15,
-        "riskPips": 609.1,
-        "spreadAsPctOfRisk": 2.5,
-        "tp1NetR": 1.15,
+        "spreadPips": 1.5,
+        "riskPips": 242.8,
+        "spreadAsPctOfRisk": 0.6,
+        "tp1NetR": 1.19,
         "grade": "low",
-        "note": "The spread costs 2.5% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
+        "note": "The spread costs 0.6% of what you are risking on this trade. This is charged whether it wins or loses, and it is one of the few things separating these setups that is actually measurable."
       },
       "repeatOf": {
-        "count": 2,
-        "runningForHours": 7.4,
-        "stillOpen": 2,
+        "count": 3,
+        "runningForHours": 17.6,
+        "stillOpen": 3,
         "alreadyResolved": 0,
         "alreadyLost": 0,
-        "note": "Same ETH/USD SELL has been signalled 2 time(s) over the last 7.4h and 2 is still open. This is that setup continuing, not a new one."
+        "note": "Same XRP/USD SELL has been signalled 3 time(s) over the last 17.6h and 3 is still open. This is that setup continuing, not a new one."
       }
     }
   ],
   "source": "offline-generator",
   "scanned": 19,
   "faults": 0,
-  "correlationFiltered": 3,
+  "correlationFiltered": 2,
   "note": "Generated by tools/generate-signals.mjs on GitHub, the only thing that looks for signals. Markets in `errors` marked \"not a fault\" were closed, not broken.",
   "errors": [
+    "AUD/JPY: closed for the weekend (last price 13h old) — not a fault",
     "NAS100: closed for the weekend (last price 38h old) — not a fault",
     "US30: closed for the weekend (last price 38h old) — not a fault",
-    "EUR/USD: closed for the weekend (last price 13h old) — not a fault",
     "XAG/USD: closed for the weekend (last price 38h old) — not a fault",
+    "EUR/JPY: closed for the weekend (last price 13h old) — not a fault",
+    "AUD/USD: closed for the weekend (last price 12h old) — not a fault",
     "EUR/GBP: closed for the weekend (last price 13h old) — not a fault",
     "XAU/USD: closed for the weekend (last price 38h old) — not a fault",
-    "GBP/USD: closed for the weekend (last price 13h old) — not a fault",
     "GBP/JPY: closed for the weekend (last price 13h old) — not a fault",
-    "AUD/JPY: closed for the weekend (last price 13h old) — not a fault",
-    "USD/JPY: closed for the weekend (last price 14h old) — not a fault",
-    "EUR/JPY: closed for the weekend (last price 13h old) — not a fault",
-    "NZD/USD: closed for the weekend (last price 12h old) — not a fault",
-    "USD/CHF: closed for the weekend (last price 32h old) — not a fault",
     "USD/CAD: closed for the weekend (last price 12h old) — not a fault",
-    "AUD/USD: closed for the weekend (last price 12h old) — not a fault"
+    "USD/JPY: closed for the weekend (last price 14h old) — not a fault",
+    "NZD/USD: closed for the weekend (last price 12h old) — not a fault",
+    "GBP/USD: closed for the weekend (last price 13h old) — not a fault",
+    "USD/CHF: closed for the weekend (last price 32h old) — not a fault",
+    "EUR/USD: closed for the weekend (last price 13h old) — not a fault"
   ]
 }
