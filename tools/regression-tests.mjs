@@ -42,23 +42,22 @@ t('regime detector reads a real ADX, not a stand-in zero', () => {
   return true;
 });
 
-t('TRENDING is reachable across the instrument set', () => {
-  if (!existsSync('data/deep')) return 'skipped: needs data/deep';
+// Until 2 Jan 2027 this asked today's 19 markets for at least one TRENDING
+// label. On a quiet New Year night none was trending, the check failed, and
+// two scans were thrown away for a market fact, not a code fault. It now
+// builds the prices itself: a steady climb and a steady fall must read
+// TRENDING (the branch adx >= 30 once made unreachable), and a sideways
+// market must not.
+t('TRENDING is reachable, and only for a real trend', () => {
   const fn = new Function(grab('adx') + grab('_detectRegime') + '; return _detectRegime;')();
-  const regimes = readdirSync('data/deep').filter(f => f.endsWith('.json')).map(f => {
-    try { return fn(JSON.parse(readFileSync(`data/deep/${f}`, 'utf8')).slice(-300)).regime; } catch { return null; }
-  }).filter(Boolean);
-  const distinct = new Set(regimes);
-  // Asserting "at least two labels" is NOT enough: with adx pinned at 0 the
-  // atrRatio and compression branches still produce several labels, so that
-  // weaker assertion passed with the bug in place and proved nothing. TRENDING
-  // is the branch that adx >= 30 made unreachable, so TRENDING is what this
-  // test has to demand.
-  if (!distinct.has('TRENDING')) {
-    return `no instrument classified TRENDING across ${regimes.length} markets (saw: ${[...distinct].join(', ')})`
-         + ' — the adx >= 30 branch is unreachable again';
-  }
-  if (distinct.size < 2) return `only one regime label across ${regimes.length} instruments`;
+  const series = (step, wiggle) => Array.from({ length: 160 }, (_, i) => {
+    const c = 100 + step * i + (i % 2 ? wiggle : -wiggle);
+    return { t: i * 864e5, o: c - step / 2, h: c + 0.6, l: c - 0.6, c };
+  });
+  const up = fn(series(0.5, 0.05)), down = fn(series(-0.5, 0.05)), side = fn(series(0, 0.5));
+  if (up.regime !== 'TRENDING') return `a steady climb reads ${up.regime} (adx ${up.adx}) — the adx >= 30 branch is unreachable again`;
+  if (down.regime !== 'TRENDING') return `a steady fall reads ${down.regime} (adx ${down.adx})`;
+  if (side.regime === 'TRENDING') return `a sideways market reads TRENDING (adx ${side.adx})`;
   return true;
 });
 
